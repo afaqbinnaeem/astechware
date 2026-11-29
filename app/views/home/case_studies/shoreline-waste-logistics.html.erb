@@ -15,6 +15,11 @@
 
 <div class="inner-sections">
 
+  <%= render "home/case_studies/in_short",
+            problem: "Static route sheets left fuel unmonitored and pickup disputes without visual proof.",
+            built: "Route planning, live dispatch and geofence-verified proof of service.",
+            result: "Completion events can trigger billing automatically." %>
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
@@ -62,7 +67,7 @@
         <ul class="service-page-list mb-4">
           <li><strong>Heuristic routing:</strong> Google Maps Fleet Engine recalculates routes based on real time traffic, vehicle constraints, and service window SLAs.</li>
           <li><strong>Geofence verification:</strong> Photo capture triggers only when GPS intersects the customer&rsquo;s service polygon to produce defensible proof of work.</li>
-          <li><strong>Architecture:</strong> React Native (mobile) → Node.js microservices → PostgreSQL + PostGIS.</li>
+          <li><strong>Architecture:</strong> React Native on mobile, then Node.js microservices, then PostgreSQL and PostGIS.</li>
           <li><strong>Integrations:</strong> Samsara/Geotab for engine diagnostics; Stripe for automated pay-per-lift billing.</li>
           <li><strong>Reliability:</strong> Event driven route updates, idempotent job completion events, queue backed photo and billing processing, RBAC and audit trails.</li>
         </ul>

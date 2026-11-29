@@ -15,6 +15,11 @@
 
 <div class="inner-sections">
 
+  <%= render "home/case_studies/in_short",
+            problem: "Rent payments had to be split between owners, reserves and platform fees, and manual reconciliation caused accounting errors.",
+            built: "A payment orchestration layer that automates ledgering and split payouts at the point of transaction.",
+            result: "Instant payouts rather than 3 to 5 day ACH waits." %>
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
@@ -67,7 +72,7 @@
           <li><strong>Idempotency protection:</strong> Every request is tagged with a unique key to prevent duplicate charges or split errors during timeouts.</li>
           <li><strong>Architecture:</strong> Next.js &rarr; NestJS &rarr; Stripe Connect (Custom/Express).</li>
           <li><strong>Integrations:</strong> Plaid API for instant ACH verification (KYC/KYB) + Stripe for cards/wallets.</li>
-          <li><strong>Security:</strong> Designed to support PCI DSS; AES 256 bank level encryption; automated SAR flagging; multi sig approvals for large withdrawals.</li>
+          <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; AES 256 bank level encryption; automated SAR flagging; multi sig approvals for large withdrawals.</li>
           <li><strong>AI features:</strong> Anomaly detection monitors transaction velocity and pauses suspected account takeover (ATO) attempts.</li>
         </ul>
         <p class="large-para mb-3"><strong>Ledger first correctness:</strong> Every transaction produces balanced entries before settlement; split logic is deterministic and versioned; reconciliation is a query, not a manual month end process; dispute/chargeback workflows maintain an auditable trail.</p>

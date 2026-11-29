@@ -15,6 +15,11 @@
 
 <div class="inner-sections">
 
+  <%= render "home/case_studies/in_short",
+            problem: "Underwriting a property took too long when a seller was on the phone.",
+            built: "An analyzer that pulls comps, runs the numbers and explains the offer price.",
+            result: "From a property address to an offer price in minutes." %>
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
@@ -63,11 +68,11 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
         <ul class="service-page-list mb-4">
-          <li><strong>Step 1 — Property data ingestion:</strong> The investor provides the property address and basic condition notes. The system pulls public records, tax history, and comparable sales data automatically via ATTOM Data API.</li>
-          <li><strong>Step 2 — ARV with justified comp selection:</strong> Comparable sales are selected using appraiser-style criteria (radius, size, beds/baths, recency, condition adjustments), with narrative explaining which comps were included or excluded.</li>
-          <li><strong>Step 3 — Four exit strategies:</strong> Wholesale (MAO), fix and flip, subject-to, and seller finance projections run side by side with profit, ROI, and risk flags against investor thresholds.</li>
-          <li><strong>Step 4 — Plain English recommendation:</strong> The system recommends the strongest exit strategy, flags risk level, and outputs a natural language summary an acquisitions manager would give on a call.</li>
-          <li><strong>Deterministic math layer:</strong> Python calculates every number using fixed, auditable formulas; Claude receives pre-calculated numbers and generates explanation only — offer prices cannot be hallucinated.</li>
+          <li><strong>Step 1, property data ingestion:</strong> The investor provides the property address and basic condition notes. The system pulls public records, tax history, and comparable sales data automatically via ATTOM Data API.</li>
+          <li><strong>Step 2, ARV with justified comp selection:</strong> Comparable sales are selected using appraiser-style criteria (radius, size, beds/baths, recency, condition adjustments), with narrative explaining which comps were included or excluded.</li>
+          <li><strong>Step 3, four exit strategies:</strong> Wholesale (MAO), fix and flip, subject-to, and seller finance projections run side by side with profit, ROI, and risk flags against investor thresholds.</li>
+          <li><strong>Step 4, plain English recommendation:</strong> The system recommends the strongest exit strategy, flags risk level, and outputs a natural language summary an acquisitions manager would give on a call.</li>
+          <li><strong>Deterministic math layer:</strong> Python calculates every number using fixed, auditable formulas. Claude receives pre-calculated numbers and generates the explanation only. Offer prices cannot be hallucinated.</li>
           <li><strong>Comp scoring:</strong> Weighted filtering (distance, recency, size similarity, condition) before comps reach the AI narrative layer.</li>
           <li><strong>Investor configuration:</strong> Per-user thresholds (minimum flip margin, wholesale fee, cash-on-cash return) calibrate recommendations to each investor&rsquo;s strategy.</li>
           <li><strong>Stack:</strong> FastAPI backend, Claude reasoning layer, Next.js dashboard, structured JSON + PDF export, ATTOM and county assessor data sources.</li>

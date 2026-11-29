@@ -15,6 +15,11 @@
 
 <div class="inner-sections">
 
+  <%= render "home/case_studies/in_short",
+            problem: "Agents, sellers and buyers coordinated showings and offers across SMS, email and calls.",
+            built: "A centralized scheduling and offer ledger for the listing.",
+            result: "Faster offer to contract cycles." %>
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
@@ -68,7 +73,7 @@
           <li><strong>Event driven feedback loop:</strong> Automated showing to feedback transition (including geofenced triggers) to drive higher response rates.</li>
           <li><strong>Architecture:</strong> React &rarr; Ruby on Rails &rarr; PostgreSQL.</li>
           <li><strong>Integrations:</strong> RESO Web API (MLS), DocuSign (offers), Twilio (SMS alerts).</li>
-          <li><strong>Security:</strong> AES 256 encryption for offer docs; SOC 2 aligned handling; strict audit logs for every offer view; 2FA for agents.</li>
+          <li><strong>Security:</strong> AES 256 encryption for offer docs; audit logs, access control and encryption; strict audit logs for every offer view; 2FA for agents.</li>
           <li><strong>AI features:</strong> Sentiment aggregator scans agent feedback and produces a &ldquo;market sentiment report&rdquo; highlighting recurring concerns.</li>
         </ul>
       </div>

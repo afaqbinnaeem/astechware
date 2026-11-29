@@ -15,6 +15,11 @@
 
 <div class="inner-sections">
 
+  <%= render "home/case_studies/in_short",
+            problem: "Tee-time drops caused race conditions, double bookings and lost revenue.",
+            built: "Tee-time booking and payments that guarantee atomic bookings under peak traffic.",
+            result: "Shifted the majority of bookings from phone to web and app." %>
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
@@ -68,7 +73,7 @@
           <li><strong>Edge optimized availability:</strong> CloudFront Functions serve tee sheet availability from the nearest edge location, reducing latency globally.</li>
           <li><strong>Architecture:</strong> Next.js (Frontend) &rarr; AWS Lambda &rarr; DynamoDB (NoSQL for sub millisecond lookups).</li>
           <li><strong>Integrations:</strong> Clover/Square POS SDKs; Stripe Terminal for card present transactions; Twilio Programmable Messaging.</li>
-          <li><strong>Security:</strong> Designed to support PCI DSS; strict per tenant isolation; JWT based RBAC.</li>
+          <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; strict per tenant isolation; JWT based RBAC.</li>
           <li><strong>AI features:</strong> Dynamic yield management suggests real time price surges/discounts using weather data and historical no show rates.</li>
         </ul>
       </div>
