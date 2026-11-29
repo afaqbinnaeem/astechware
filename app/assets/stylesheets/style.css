@@ -612,12 +612,21 @@ h1.display-5 {
   transform: translateY(-1px);
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1280px) {
   #wrapper {
     padding-top: 64px;
     padding-right: 0;
   }
 }
+
+/* 992–1279px: desktop links wrap under the logo and collide with the button.
+   Keep the mobile header until the row fits on one line. */
+@media (max-width: 1279.98px) {
+  .enterprise-nav {
+    display: none !important;
+  }
+}
+
 
 .main-header {
   position: fixed;
@@ -15061,5 +15070,37 @@ body:not(.home-page) :is(
   .what-we-do .card
 ) :is(h1, h2, h3, h4, h5, h6, .h3, .h4, .h5, .h6, .contact-side-title, .tools-platform-card-title, .service-card-title, strong) {
   padding-right: 0;
+}
+
+/* Mid widths: same chrome as the mobile header, until the desktop row fits. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  header.main-header,
+  a.share-btn,
+  .right-header {
+    display: block !important;
+  }
+
+  #wrapper {
+    padding: 80px 0 0 0;
+  }
+
+  .hc_dec_color {
+    display: none !important;
+  }
+
+  .main-header {
+    width: calc(100% - 125px) !important;
+  }
+
+  .open-dropdown .nav-holder {
+    right: 125px;
+  }
+
+  .right-header {
+    top: 80px;
+    right: -225px;
+    bottom: auto;
+    width: 225px;
+  }
 }
 
