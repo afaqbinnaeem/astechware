@@ -2,7 +2,7 @@
   home_faq = [
     {
       q: "What industries do you work with?",
-      a: "Mainly legal, healthcare, construction and logistics, and we also build for real estate, fintech, HVAC and home services, B2B SaaS and hospitality. If your industry isn't listed, we still build custom software, web and mobile apps, automation and AI for it."
+      a: "Mainly legal, healthcare, construction and logistics, and we also build for real estate, fintech, HVAC and home services, B2B SaaS, wholesale distribution and fitness studios. If your industry isn't listed, we still build custom software, web and mobile apps, automation and AI for it."
     },
     {
       q: "Do we have to switch software?",
@@ -103,7 +103,7 @@
           AI, AUTOMATION &amp; CUSTOM SOFTWARE
         </p>
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software that takes the busywork off <span class="hero-word-slot" data-longest="construction"><span class="hero-word" aria-live="off">legal</span></span> teams
+          Software that takes the busywork off <span class="hero-line-keep"><span class="hero-word-slot" data-longest="construction"><span class="hero-word" aria-live="off">legal</span></span> teams</span>
         </h1>
         <p class="lead mb-4 hero-lead" style="max-width: 42rem;">
           We automate the work that eats your team's day: intake, scheduling, estimates, dispatch, invoicing, follow-ups and paperwork. It runs on the tools you already use, and your team just reviews it.
@@ -186,17 +186,31 @@
     <div class="row g-3 justify-content-center branch-lines-grid">
       <% [
         ["Legal", "Intake, dispatch, affidavits and invoicing.", industry_legal_path],
-        ["Healthcare & private clinics", "AI receptionist, AI scribe and EHR sync. Patient data stays out of the model.", industry_private_clinics_path],
+        ["Healthcare & private clinics", "Online booking, reminders and an AI scribe that drafts visit notes for the provider to sign, synced with your EHR.", industry_private_clinics_path],
         ["Construction", "Estimates from plan PDFs, subcontracts and QuickBooks.", industry_construction_path],
-        ["Logistics & field service", "Routes, photo proof and billing when a stop is done.", industry_logistics_path],
-        ["Real estate", "Showings, offers and deal analysis.", industry_real_estate_path],
-        ["Fintech & payments", "Split payouts, earned wage access and processor moves.", industry_financial_path],
-        ["HVAC & home services", "Job photos and business texting.", industry_home_services_path],
-        ["B2B SaaS", "Rebuilds and AI features on products that already have customers.", industry_b2b_saas_path],
-        ["Fitness studios", "Branded booking app with an AI instructor.", industry_fitness_studios_path],
-        ["Restaurants & hospitality", "Inventory search, booking and payments.", case_study_path("restaurant-resource-rescue")]
+        ["Logistics & field service", "Routes, photo proof and billing when a stop is done.", industry_logistics_path]
       ].each do |title, text, path| %>
-        <div class="col-6 col-md-4 col-lg-3 d-flex branch-lines-card">
+        <div class="col-6 col-lg-3 d-flex branch-lines-card">
+          <%= link_to path, class: "text-decoration-none text-dark d-flex w-100 h-100 ajax" do %>
+            <div class="build-system-card p-4 h-100 w-100 d-flex flex-column">
+              <h3 class="h5 mb-2"><%= title %></h3>
+              <p class="mb-3 small flex-grow-1"><%= text %></p>
+              <span class="what-we-build-more mt-auto">See how &rarr;</span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+    <div class="row g-3 justify-content-center branch-lines-grid mt-1">
+      <% [
+        ["Real estate", "Showings, offers and deal analysis.", industry_real_estate_path],
+        ["Wholesale distribution", "Orders from emails and PDFs drafted into your ERP, and proof at every delivery.", industry_wholesale_distribution_path],
+        ["HVAC & home services", "After-hours jobs, tech notes and invoices, plus job photos turned into Google posts.", industry_home_services_path],
+        ["Fintech & payments", "Split payouts, earned wage access and processor moves.", industry_financial_path],
+        ["B2B SaaS", "Rebuilds and AI features on products that already have customers.", industry_b2b_saas_path],
+        ["Fitness studios", "Booking, waitlists, payments and a branded app with an AI instructor.", industry_fitness_studios_path]
+      ].each do |title, text, path| %>
+        <div class="col-6 col-md-4 d-flex branch-lines-card">
           <%= link_to path, class: "text-decoration-none text-dark d-flex w-100 h-100 ajax" do %>
             <div class="build-system-card p-4 h-100 w-100 d-flex flex-column">
               <h3 class="h5 mb-2"><%= title %></h3>
@@ -235,12 +249,12 @@
         <div class="metric-label">people on the team</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="metric-number">35+</div>
-        <div class="metric-label">projects delivered</div>
+        <div class="metric-number">Own it</div>
+        <div class="metric-label">code, repo, and docs</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="metric-number">99%</div>
-        <div class="metric-label">client retention</div>
+        <div class="metric-number">Stop</div>
+        <div class="metric-label">anytime, you keep the work</div>
       </div>
       <div class="col-6 col-md-3">
         <div class="metric-number">4</div>
@@ -263,7 +277,7 @@
         <%= link_to case_study_path("construction-management-platform"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
           <div class="build-system-card p-4 h-100">
             <span class="case-pill">Construction</span>
-            <h3 class="h5 mb-2">One platform for three companies</h3>
+            <h3 class="h5 mb-2">Construction platform with QuickBooks</h3>
             <p class="fw-bold mb-2 small">Each company syncs to its own QuickBooks.</p>
             <p class="mb-0 small">A Las Vegas general contractor running three companies on disconnected tools. We built one platform for estimating from plan PDFs, subcontracts, invoices and payments, with each company synced to its own QuickBooks.</p>
           </div>
@@ -273,7 +287,7 @@
         <%= link_to case_study_path("flss-legal-process-serving"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
           <div class="build-system-card p-4 h-100">
             <span class="case-pill">Legal</span>
-            <h3 class="h5 mb-2">Process serving, off gmail and spreadsheets</h3>
+            <h3 class="h5 mb-2">Process serving software</h3>
             <p class="fw-bold mb-2 small">GPS proof, affidavits and invoices in one system.</p>
             <p class="mb-0 small">A Canadian process serving company running on Gmail and spreadsheets. We built a platform that reads incoming jobs from email, dispatches servers with GPS and photo proof, and generates court-ready affidavits and invoices.</p>
           </div>
@@ -283,8 +297,8 @@
         <%= link_to case_study_path("shoreline-waste-logistics"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
           <div class="build-system-card p-4 h-100">
             <span class="case-pill">Logistics</span>
-            <h3 class="h5 mb-2">Routes and proof of service for Shoreline Waste</h3>
-            <p class="fw-bold mb-2 small">Billing starts when a stop is completed.</p>
+            <h3 class="h5 mb-2">Route and proof-of-service platform</h3>
+            <p class="fw-bold mb-2 small">Completion events can trigger billing automatically.</p>
             <p class="mb-0 small">Shoreline Waste, a route-based service company working from static route sheets. We built route planning, a driver app with photo proof at every stop, and billing that triggers when a stop is completed.</p>
           </div>
         <% end %>
@@ -296,7 +310,7 @@
   </div>
 </section>
 
-<%= render "home/tools_platforms", section_class: "py-5 section-tone-gradient", section_id: "tools-we-work-with" %>
+<%= render "home/tools_platforms", section_class: "py-5 section-tone-gradient", section_id: "tools-we-work-with", collapse_on_mobile: true %>
 
 <%# 6b. Founder video: add click-to-play YouTube here later with transcript + VideoObject schema %>
 
@@ -347,7 +361,7 @@
         <div class="row g-4 mb-4">
           <div class="col-12 col-md-4">
             <div class="workflow-card p-4 h-100">
-              <h3 class="h6 mb-2">Milestones, not blank cheques</h3>
+              <h3 class="h6 mb-2">Milestones, not blank checks</h3>
               <p class="mb-0 small">Work is split into milestones. You pay per milestone and review before moving on.</p>
             </div>
           </div>
@@ -507,7 +521,7 @@
           A&apos;sTechware (AsTechware LLC) is a software and automation company led by founder Ahmad Kamran, with a team of 20–25 people. We build the systems behind legal, healthcare, construction and logistics businesses: the intake, scheduling, estimating, dispatch and billing work that usually eats up a team&apos;s day.
         </p>
         <p class="mb-3">
-          We don&apos;t build demos. We build systems that run every day with real customers, connected to the tools our clients already use, and we stay with them after launch.
+          We build systems that run every day with real customers, connected to the tools our clients already use, and we stay with them after launch.
         </p>
         <p class="mb-0">
           <%= link_to "More about us →", about_path, class: "home-about-more ajax" %>
@@ -524,12 +538,12 @@
                 <div class="metric-label">people</div>
               </div>
               <div>
-                <div class="metric-number">35+</div>
-                <div class="metric-label">projects</div>
+                <div class="metric-number">Own it</div>
+                <div class="metric-label">the code</div>
               </div>
               <div>
-                <div class="metric-number">99%</div>
-                <div class="metric-label">retention</div>
+                <div class="metric-number">Stop</div>
+                <div class="metric-label">anytime</div>
               </div>
               <div>
                 <div class="metric-number metric-number-markets">US, UK, Canada, Australia</div>

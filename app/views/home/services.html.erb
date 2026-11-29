@@ -12,7 +12,8 @@
        ["Platform modernization", platform_modernization_path],
        ["Integrations and APIs", api_integrations_path],
        ["Machine learning", machine_learning_path],
-       ["DevOps and cloud", devops_engineering_path]
+       ["DevOps and cloud", devops_engineering_path],
+       ["Dedicated engineers", hire_dedicated_developers_path]
      ] %>
   <% services_list_items = hub.each_with_index.map do |(name, path), index|
        { "@type" => "ListItem", "position" => index + 1, "name" => name, "url" => "#{services_base}#{path}" }
@@ -61,17 +62,22 @@
         ["Platform modernization", ["Fix slow or fragile systems", "Step by step, without downtime", "Weekly demos as we go"], platform_modernization_path],
         ["Integrations and APIs", ["QuickBooks, Stripe, Twilio, Outlook and more", "Data moves without retyping", "Webhooks and error handling"], api_integrations_path],
         ["Machine learning", ["Document reading and classification", "Predictions inside a workflow", "A person reviews what matters"], machine_learning_path],
-        ["DevOps and cloud", ["Cloud setup and CI/CD", "Monitoring and alerts", "A security review before launch"], devops_engineering_path]
+        ["DevOps and cloud", ["Cloud setup and CI/CD", "Monitoring and alerts", "A security review before launch"], devops_engineering_path],
+        ["Dedicated engineers", ["Add AI, web or mobile engineers to your team, backed by ours."], hire_dedicated_developers_path]
       ].each do |title, bullets, path| %>
-        <div class="col-12 col-md-6 col-lg-4 d-flex">
+        <div class="col-12 col-md-6 col-lg-3 d-flex">
           <%= link_to path, class: "text-decoration-none text-dark d-flex w-100 ajax what-we-build-card" do %>
             <div class="build-system-card p-4 h-100 w-100">
               <h2 class="h5 mb-3"><%= title %></h2>
+              <% if bullets.length == 1 %>
+                <p class="mb-3"><%= bullets.first %></p>
+              <% else %>
               <ul class="mb-3 ps-3">
                 <% bullets.each do |bullet| %>
                   <li><%= bullet %></li>
                 <% end %>
               </ul>
+              <% end %>
               <span class="what-we-build-more">See how &rarr;</span>
             </div>
           <% end %>

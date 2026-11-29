@@ -13871,6 +13871,12 @@ section#problems .row.g-4 {
 }
 
 /* Rotating industry word — width locked to longest label ("construction") */
+.hero-line-keep {
+  display: inline-block;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
 .hero-word-slot {
   display: inline-grid;
   vertical-align: baseline;
@@ -14325,10 +14331,14 @@ section#problems .row.g-4 {
 
 /* Prose fills its column; no extra reading-width clamp on marketing pages */
 .inner-sections p,
-.inner-sections .large-para,
+.inner-sections .large-para {
+  max-width: none;
+  line-height: 1.7;
+}
+
 .case-study-page .inner-sections p,
 .case-study-page .inner-sections .large-para {
-  max-width: none;
+  max-width: 680px;
   line-height: 1.7;
 }
 
@@ -15101,6 +15111,183 @@ body:not(.home-page) :is(
     right: -225px;
     bottom: auto;
     width: 225px;
+  }
+}
+
+/* Mobile header: small yellow "Book a call" instead of the red calendar block. */
+@media (max-width: 1279.98px) {
+  .hc_dec_color {
+    display: none !important;
+  }
+
+  .main-header {
+    width: 100% !important;
+  }
+
+  .nav-button {
+    margin-right: 148px;
+  }
+
+  a.share-btn.mobile-book-call {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 22px;
+    right: 12px;
+    width: auto !important;
+    height: auto !important;
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--site-color);
+    color: #1a1f2e;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    border-radius: 999px;
+    text-decoration: none;
+    z-index: 10001;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-section h1.display-4 {
+    font-size: clamp(1.65rem, 6.6vw, 2rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.home-page #main-content > .py-5,
+  body.home-page .hero-section.py-5,
+  body.home-page .inner-sections > section.py-5,
+  body.home-page .inner-sections > .py-5,
+  body.home-page .clients-logos-section,
+  body.home-page #company-metrics,
+  body.home-page .home-reviews-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  body.home-page footer .footer-links {
+    columns: 2;
+    column-gap: 16px;
+  }
+
+  body.home-page footer .footer-links li {
+    break-inside: avoid;
+  }
+
+  body.home-page .hero-industry-stage {
+    height: 200px;
+    min-height: 180px;
+  }
+
+  body.home-page #tools-we-work-with .tools-platforms-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body.home-page .review-feature-media {
+    max-height: 160px;
+  }
+
+  body.home-page .review-feature-media img {
+    max-height: 160px;
+    object-fit: cover;
+  }
+
+  body.home-page .text-center.mb-5 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  body.home-page #what-we-build .build-system-card p,
+  body.home-page #featured-work .build-system-card p.mb-0,
+  body.home-page #tools-we-work-with .tools-platform-card-tools {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  body.home-page #who-we-work-with .row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  body.home-page #what-we-build .build-system-card,
+  body.home-page #featured-work .build-system-card,
+  body.home-page #two-ways .workflow-card,
+  body.home-page #who-we-work-with .workflow-card {
+    padding: 14px !important;
+  }
+
+  body.home-page .hero-aside {
+    margin-top: 1.5rem !important;
+  }
+
+  body.home-page footer .footer-main .row {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  #how-we-derisk .workflow-card {
+    cursor: pointer;
+    padding: 14px 16px !important;
+  }
+
+  #how-we-derisk .workflow-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+  #how-we-derisk .workflow-card h3::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: #1a1f2e;
+    font-weight: 700;
+  }
+
+  #how-we-derisk .workflow-card.is-open h3::after {
+    content: "\2013";
+  }
+
+  #industries-we-serve .branch-lines-grid > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  #industries-we-serve .build-system-card {
+    padding: 12px !important;
+  }
+
+  #industries-we-serve .build-system-card h3 {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  #industries-we-serve .build-system-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 8px !important;
+  }
+
+  #astechware_logos .logos-track .logo-item:nth-child(n + 13) {
+    display: none;
+  }
+
+  #astechware_logos .logos-track {
+    animation: none;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
   }
 }
 
