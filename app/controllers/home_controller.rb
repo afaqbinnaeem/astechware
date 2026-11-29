@@ -162,6 +162,9 @@ class HomeController < ApplicationController
   def industry_fitness_studios
   end
 
+  def industry_wholesale_distribution
+  end
+
   def privacy_policy
   end
 

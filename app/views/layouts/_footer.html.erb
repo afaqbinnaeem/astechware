@@ -63,6 +63,9 @@
             <% if route_helper_defined?(:industry_real_estate_path) %>
               <li><%= link_to "Real Estate", industry_real_estate_path, class: "footer-link" %></li>
             <% end %>
+            <% if route_helper_defined?(:industry_wholesale_distribution_path) %>
+              <li><%= link_to "Wholesale distribution", industry_wholesale_distribution_path, class: "footer-link" %></li>
+            <% end %>
             <li><%= link_to "Fintech", industry_financial_path, class: "footer-link" %></li>
             <li><%= link_to "B2B SaaS", industry_b2b_saas_path, class: "footer-link" %></li>
             <li><%= link_to "EdTech", industry_edtech_path, class: "footer-link" %></li>
@@ -89,7 +92,7 @@
               <li><%= link_to "Integrations", integrations_path, class: "footer-link" %></li>
             <% end %>
             <li><%= link_to "Blog", blogs_path, class: "footer-link" %></li>
-            <li><%= link_to "GCC", gcc_path, class: "footer-link" %></li>
+            <li><%= link_to "Gulf (GCC)", gcc_path, class: "footer-link" %></li>
             <li><%= link_to "Contact", contact_path, class: "footer-link" %></li>
           </ul>
         </div>

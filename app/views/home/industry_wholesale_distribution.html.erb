@@ -1,0 +1,231 @@
+<% wholesale_faq = [
+       { q: "Which ERPs can it work with?", a: "Any ERP or accounting system with an API or import, such as NetSuite or QuickBooks." },
+       { q: "Do customers have to change how they order?", a: "No. They keep emailing POs the way they do now." },
+       { q: "What about text and phone orders?", a: "Texts can be read the same way as emails. Phone orders are still entered by your team, in the same review screen." },
+       { q: "Does it replace our inside sales team?", a: "No. It does the typing, and your team checks and handles the customers." }
+     ] %>
+
+<% content_for :head do %>
+  <% set_meta_tags(
+    title: "Wholesale Distribution Software",
+    description: "Software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP for your team to check, plus proof of delivery from the driver's phone.",
+    keywords: "wholesale distribution software, ERP order entry, proof of delivery, wholesale order intake, NetSuite order automation, QuickBooks wholesale"
+  ) %>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "Service",
+    "name" => "Wholesale Distribution Software",
+    "url" => industry_wholesale_distribution_url,
+    "description" => "Software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP for your team to check, plus proof of delivery from the driver's phone.",
+    "provider" => { "@id" => "https://astechware.com/#organization" },
+    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "serviceType" => "Wholesale Distribution Software",
+    "category" => "Wholesale Distribution"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => wholesale_faq.map { |item|
+      {
+        "@type" => "Question",
+        "name" => item[:q],
+        "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] }
+      }
+    }
+  }.to_json) %>
+  </script>
+<% end %>
+
+<div class="hero-section py-5 service-page-hero professional-services-hero industry-landing-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-4 fw-bold mb-3" data-page-h1>
+          Software for wholesale distributors
+        </h1>
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          Orders from emails, PDFs and texts drafted into your ERP, and proof of delivery from the driver&rsquo;s phone. Your inside sales team checks orders instead of typing them.
+        </p>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections wholesale-distribution-industry-page">
+
+  <section class="py-5 bg-white" id="problems">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Every order typed twice</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Once by the customer on their PO, and again by your team to get it into the system.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Orders arrive every way</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Emailed POs, PDFs, early-morning texts from contractors and phone calls, all landing on the order desk.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Customer-specific pricing</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">The right price for each customer often lives in a spreadsheet or in someone&rsquo;s head.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Paper delivery tickets</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Proof of delivery comes back at the end of the day, and billing waits for it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-we-build">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <ul class="service-page-list mb-0">
+            <li>Order intake that reads emailed POs and PDFs and drafts the order in your ERP</li>
+            <li>A review screen: the customer&rsquo;s original PO on one side, the drafted order on the other</li>
+            <li>Item matching and customer-specific pricing checked before an order goes in</li>
+            <li>Order confirmations sent once your team approves</li>
+            <li>A driver app with photo and GPS proof of delivery, and invoices when the delivery is done</li>
+            <li>All connected to the ERP or accounting system you already use, such as NetSuite or QuickBooks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Nothing goes in on a guess</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">If a product code or price doesn&rsquo;t match, the line is flagged for your team instead of filled in.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">The original stays beside the draft</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Your team checks every order against the customer&rsquo;s own PO, side by side.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Works with no signal</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Drivers can close deliveries out of range, and proof uploads when signal returns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey track-lines-section" id="where-this-comes-from">
+    <%= render "shared/track_lines_background", tone: "white" %>
+    <div class="container track-lines-content">
+      <div class="row track-lines-grid">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Where this comes from</h2>
+          <div class="workflow-card p-4 p-lg-5">
+            <p class="mb-0" style="line-height: 1.7;">
+              We built the same intake for a legal services business: requests arrive as emails and PDFs, and a person approves each drafted record against the original. And we built the delivery side for a route-based service company: a driver app with photo proof at every stop and billing that follows.
+            </p>
+            <p class="mt-4 mb-0">
+              <%= link_to "Intake case study", case_study_path("flss-legal-process-serving"), class: "fw-semibold ajax" %>
+              <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
+              <%= link_to "Driver app case study", case_study_path("shoreline-waste-logistics"), class: "fw-semibold ajax" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="two-ways">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Two ways to work with us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Build it with our team</h3>
+            <p class="mb-3">We scope it, design it, build it, and put it into production. You get weekly demos, milestone-based payments, and full code ownership.</p>
+            <%= link_to "See our services", services_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Add an engineer to your team</h3>
+            <p class="mb-3">A dedicated engineer who works in your tools, backed by our senior team for code review and cover.</p>
+            <% if route_helper_defined?(:hire_dedicated_developers_path) %>
+              <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
+            <% else %>
+              <%= link_to "Book a 30-min call", contact_path, class: "service-card-link ajax" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%= render "blogs/niche_guides", category_slug: "wholesale" %>
+
+  <section class="py-5 bg-light-grey" id="faq">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">FAQ</h2>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="accordion wholesale-industry-faq" id="wholesaleIndustryFaq">
+            <% wholesale_faq.each_with_index do |item, idx| %>
+              <% collapse_id = "wsfaq#{idx + 1}" %>
+              <div class="accordion-item border rounded mb-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
+                </h3>
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#wholesaleIndustryFaq">
+                  <div class="accordion-body"><%= item[:a] %></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%= render "shared/hire_cta" %>
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+    </div>
+  </section>
+
+</div>

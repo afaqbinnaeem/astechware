@@ -87,6 +87,7 @@ class SitemapController < ApplicationController
       industry_real_estate_path
       industry_private_clinics_path
       industry_fitness_studios_path
+      industry_wholesale_distribution_path
     ]
 
     named.filter_map do |helper|

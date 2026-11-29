@@ -7,10 +7,33 @@ Rails.application.routes.draw do
   resources :dashboard, only: [:index]
   get 'blogs', to: 'blogs#index', as: 'blogs'
   get 'blogs/rails-7-and-turbo', to: redirect('/services/platform-modernization', status: 301)
-  get 'blogs/five-startup-mistakes', to: redirect('/blogs/production-ai-vs-prototype-ai-why-projects-fail', status: 301)
+  get 'blogs/five-startup-mistakes', to: redirect('/blogs', status: 301)
   get 'blogs/four-reason-for-new-web', to: redirect('/services/custom-software', status: 301)
   get 'blogs/impact-of-ai-ml-on-food-industry', to: redirect('/case-studies/restaurant-resource-rescue', status: 301)
   get 'blogs/vestra-app-case-study', to: redirect('/case-studies/vestra-payments', status: 301)
+  {
+    "hipaa-compliant-ai-healthcare-companies-guide" => "/blogs/hipaa-ready-software-vendor-questions",
+    "ai-chatbot-death-spiral" => "/services/ai-agent-development",
+    "agentic-ai-governance" => "/services/ai-agent-development",
+    "multimodal-ai-pitfalls" => "/services/ai-agent-development",
+    "how-to-evaluate-ai-agent-development-company-2026" => "/services/ai-agent-development",
+    "building-production-ai-agents-langgraph-complete-guide" => "/services/ai-agent-development",
+    "reduced-customer-support-tickets-90-percent-ai-agents" => "/services/ai-agent-development",
+    "modular-ai-agents-case-study" => "/services/ai-agent-development",
+    "whatsapp-voice-ai-agent-demo" => "/services/ai-agent-development",
+    "what-to-look-for-hiring-fractional-engineering-team" => "/hire-dedicated-developers",
+    "a-laymans-guide-for-hiring-a-top-software-company-in-pakistan" => "/hire-dedicated-developers",
+    "ai-cost-explosion" => "/blogs",
+    "prompt-injection-security" => "/blogs",
+    "rag-implementation-mistakes" => "/blogs",
+    "fine-tuning-vs-prompting" => "/blogs",
+    "context-window-lost-in-middle" => "/blogs",
+    "synthetic-data-trap" => "/blogs",
+    "testing-ai-systems" => "/blogs",
+    "production-ai-vs-prototype-ai-why-projects-fail" => "/blogs"
+  }.each do |slug, target|
+    get "blogs/#{slug}", to: redirect(target, status: 301)
+  end
   get 'blogs/:slug', to: 'blogs#show', as: 'blog_show'
   get 'sitemap.xml', to: 'sitemap#index', format: 'xml', as: 'sitemap'
   root 'home#index'
@@ -56,17 +79,18 @@ Rails.application.routes.draw do
   get '/solutions/real-estate', to: 'home#industry_real_estate', as: 'industry_real_estate'
   get '/solutions/private-clinics', to: 'home#industry_private_clinics', as: 'industry_private_clinics'
   get '/solutions/fitness-studios', to: 'home#industry_fitness_studios', as: 'industry_fitness_studios'
+  get '/solutions/wholesale-distribution', to: 'home#industry_wholesale_distribution', as: 'industry_wholesale_distribution'
   get '/privacy-policy', to: 'home#privacy_policy', as: 'privacy_policy'
   get '/terms-of-service', to: 'home#terms_of_service', as: 'terms_of_service'
   get '/unsubscribe', to: 'home#unsubscribe', as: 'unsubscribe'
   get '/unsubscribe_me', to: 'home#unsubscribe_me', as: 'unsubscribe_me'
   # Redirect old blog URLs to /blogs/:slug (prevents 500s, preserves SEO)
   get 'vestra-app-case-study', to: redirect('/case-studies/vestra-payments', status: 301)
-  get 'whatsapp-voice-ai-agent-demo', to: redirect('/blogs/whatsapp-voice-ai-agent-demo')
-  get 'modular-ai-agents-case-study', to: redirect('/blogs/modular-ai-agents-case-study')
-  get 'a-laymans-guide-for-hiring-a-top-software-company-in-pakistan', to: redirect('/blogs/a-laymans-guide-for-hiring-a-top-software-company-in-pakistan')
+  get 'whatsapp-voice-ai-agent-demo', to: redirect('/services/ai-agent-development', status: 301)
+  get 'modular-ai-agents-case-study', to: redirect('/services/ai-agent-development', status: 301)
+  get 'a-laymans-guide-for-hiring-a-top-software-company-in-pakistan', to: redirect('/hire-dedicated-developers', status: 301)
   get 'exploring-the-latest-web-development-trends-a-dive-into-rails-7-and-turbo', to: redirect('/services/platform-modernization', status: 301)
-  get 'top-5-startup-mistakes-to-avoid-learn-from-the-lessons-of-others', to: redirect('/blogs/production-ai-vs-prototype-ai-why-projects-fail', status: 301)
+  get 'top-5-startup-mistakes-to-avoid-learn-from-the-lessons-of-others', to: redirect('/blogs', status: 301)
   get '4-reasons-why-you-should-invest-in-a-new-website', to: redirect('/services/custom-software', status: 301)
   get 'the-impact-of-ai-and-machine-learning-on-the-food-products-business', to: redirect('/case-studies/restaurant-resource-rescue', status: 301)
 end

@@ -26,6 +26,20 @@ RSpec.describe "SEO audit", type: :request do
     end
   end
 
+  it "includes the wholesale distribution industry page" do
+    get "/solutions/wholesale-distribution"
+    expect(response).to have_http_status(:ok)
+
+    doc = Nokogiri::HTML(response.body)
+    expect(doc.css("h1[data-page-h1]").map { |node| node.text.strip }).to eq(["Software for wholesale distributors"])
+    expect(doc.css("h1").length).to eq(1)
+    expect(doc.at_css("title").text).to include("Wholesale Distribution Software")
+    expect(doc.at_css('meta[name="description"]')["content"]).to eq(
+      "Software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP for your team to check, plus proof of delivery from the driver's phone."
+    )
+    expect(sitemap_paths).to include("/solutions/wholesale-distribution")
+  end
+
   it "checks titles, descriptions, H1s, and placeholders across sitemap URLs" do
     descriptions = {}
     paths = sitemap_paths
