@@ -633,8 +633,19 @@ module ApplicationHelper
         integration_path: "/integrations/stripe",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
-    ].each_with_index.map { |article, index|
-      publish_on = blog_publish_date(index)
+    ].then { |articles|
+      launch_slugs = %w[
+        ai-scribe-for-clinics-soap-notes
+        process-server-software-guide
+        construction-estimating-automation
+      ]
+      by_slug = articles.index_by { |article| article[:slug] }
+      launch = launch_slugs.map { |slug| by_slug.fetch(slug) }
+      rest = articles.reject { |article| launch_slugs.include?(article[:slug]) || article[:slug] == "ai-receptionist-for-clinics" }
+      rest << by_slug.fetch("ai-receptionist-for-clinics")
+      launch + rest
+    }.each_with_index.map { |article, index|
+      publish_on = blog_publish_date(article, index)
       article.merge(
         publish_on: publish_on.iso8601,
         date_iso: publish_on.iso8601,
@@ -651,12 +662,30 @@ module ApplicationHelper
   end
 
 
-  # First guide publishes on launch day, then three a week (launch day, +2 days, +4 days).
+  # Three guides share launch day. Everything else is three a week, starting the following week.
   BLOG_LAUNCH_ON = Date.new(2026, 11, 29)
+  BLOG_LAUNCH_SLUGS = %w[
+    ai-scribe-for-clinics-soap-notes
+    process-server-software-guide
+    construction-estimating-automation
+  ].freeze
 
-  def blog_publish_date(index)
-    week, slot = index.divmod(3)
-    BLOG_LAUNCH_ON + (week * 7) + [0, 2, 4][slot]
+  def blog_publish_date(article, index)
+    return BLOG_LAUNCH_ON if BLOG_LAUNCH_SLUGS.include?(article[:slug])
+
+    week, slot = (index - BLOG_LAUNCH_SLUGS.length).divmod(3)
+    BLOG_LAUNCH_ON + 7 + (week * 7) + [0, 2, 4][slot]
+  end
+
+  # Old URLs whose target is a guide that is not live yet go to that guide's niche page.
+  def blog_legacy_redirect_target(target)
+    path = target.to_s
+    return path unless path.start_with?("/blogs/") && path != "/blogs"
+
+    article = blog_article_by_slug(path.split("/").last)
+    return path if article.blank? || blog_article_published?(article)
+
+    blog_category(article[:category_slug])&.dig(:path) || "/blogs"
   end
 
   def blog_article_published?(article)

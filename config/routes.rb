@@ -32,7 +32,9 @@ Rails.application.routes.draw do
     "testing-ai-systems" => "/blogs",
     "production-ai-vs-prototype-ai-why-projects-fail" => "/blogs"
   }.each do |slug, target|
-    get "blogs/#{slug}", to: redirect(target, status: 301)
+    get "blogs/#{slug}", to: redirect(status: 301) { |_params, _request|
+      ApplicationController.helpers.blog_legacy_redirect_target(target)
+    }
   end
   get 'blogs/:slug', to: 'blogs#show', as: 'blog_show'
   get 'sitemap.xml', to: 'sitemap#index', format: 'xml', as: 'sitemap'
