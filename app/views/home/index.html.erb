@@ -103,7 +103,7 @@
           AI, AUTOMATION &amp; CUSTOM SOFTWARE
         </p>
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software that takes the busywork off <span class="hero-line-keep"><span class="hero-word-slot" data-longest="construction"><span class="hero-word" aria-live="off">legal</span></span> teams</span>
+          Software that takes the busywork off <span class="hero-word" aria-live="off">legal teams</span>
         </h1>
         <p class="lead mb-4 hero-lead" style="max-width: 42rem;">
           We automate the work that eats your team's day: intake, scheduling, estimates, dispatch, invoicing, follow-ups and paperwork. It runs on the tools you already use, and your team just reviews it.
@@ -118,11 +118,10 @@
       </div>
       <div class="col-12 col-lg-6 mt-4 mt-lg-0">
         <div class="hero-industry-stage" aria-hidden="true">
-          <% backdrop_variants = %w[ice blue yellow navy] %>
           <% hero_industries.each_with_index do |item, idx| %>
             <div class="hero-industry-slide<%= idx.zero? ? ' is-active' : '' %>" data-industry="<%= item[:key] %>">
               <%= render "shared/image_backdrop",
-                    variant: backdrop_variants[idx % backdrop_variants.length],
+                    variant: "soft",
                     src: item[:src],
                     alt: item[:label],
                     loading: idx.zero? ? "eager" : "lazy",
@@ -249,12 +248,12 @@
         <div class="metric-label">people on the team</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="metric-number">Own it</div>
-        <div class="metric-label">code, repo, and docs</div>
+        <div class="metric-number">35+</div>
+        <div class="metric-label">projects delivered</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="metric-number">Stop</div>
-        <div class="metric-label">anytime, you keep the work</div>
+        <div class="metric-number">99%</div>
+        <div class="metric-label">client retention</div>
       </div>
       <div class="col-6 col-md-3">
         <div class="metric-number">4</div>
@@ -535,15 +534,15 @@
             <div class="home-about-stats">
               <div>
                 <div class="metric-number">20–25</div>
-                <div class="metric-label">people</div>
+                <div class="metric-label">people on the team</div>
               </div>
               <div>
-                <div class="metric-number">Own it</div>
-                <div class="metric-label">the code</div>
+                <div class="metric-number">35+</div>
+                <div class="metric-label">projects delivered</div>
               </div>
               <div>
-                <div class="metric-number">Stop</div>
-                <div class="metric-label">anytime</div>
+                <div class="metric-number">99%</div>
+                <div class="metric-label">client retention</div>
               </div>
               <div>
                 <div class="metric-number metric-number-markets">US, UK, Canada, Australia</div>

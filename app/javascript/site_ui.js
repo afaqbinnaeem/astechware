@@ -121,12 +121,13 @@ function initMainSwiper() {
 }
 
 const HERO_WORDS = [
-  "legal",
-  "healthcare",
-  "construction",
-  "logistics",
-  "real estate",
-  "field service"
+  { text: "legal teams", industry: "legal" },
+  { text: "clinics", industry: "healthcare" },
+  { text: "contractors", industry: "construction" },
+  { text: "wholesalers", industry: "logistics" },
+  { text: "field crews", industry: "field-service" },
+  { text: "brokerages", industry: "real-estate" },
+  { text: "ops teams", industry: "logistics" }
 ]
 const HERO_TYPE_MS = 70
 const HERO_DELETE_MS = 45
@@ -154,13 +155,12 @@ function clearHeroWordTimer() {
   }
 }
 
-function showHeroIndustry(index) {
+function showHeroIndustry(key) {
   const slides = document.querySelectorAll(".hero-industry-slide")
   if (!slides.length) return
 
-  const nextIndex = ((index % slides.length) + slides.length) % slides.length
   const current = document.querySelector(".hero-industry-slide.is-active")
-  const next = slides[nextIndex]
+  const next = document.querySelector('.hero-industry-slide[data-industry="' + key + '"]')
   if (!next || next === current) return
 
   if (heroIndustryLeaveTimer) {
@@ -199,10 +199,10 @@ function destroyHeroWordTypewriter() {
     heroWordEl.removeEventListener("mouseleave", resumeHeroWord)
     heroWordEl.removeEventListener("focus", pauseHeroWord)
     heroWordEl.removeEventListener("blur", resumeHeroWord)
-    heroWordEl.textContent = "legal"
+    heroWordEl.textContent = "legal teams"
     heroWordEl = null
   }
-  showHeroIndustry(0)
+  showHeroIndustry("legal")
 }
 
 function pauseHeroWord() {
@@ -251,9 +251,9 @@ function deleteHeroWord(word) {
     return
   }
   heroWordIndex = (heroWordIndex + 1) % HERO_WORDS.length
-  showHeroIndustry(heroWordIndex)
+  showHeroIndustry(HERO_WORDS[heroWordIndex].industry)
   scheduleHeroWord(HERO_GAP_MS, function () {
-    typeHeroWord(HERO_WORDS[heroWordIndex], 0)
+    typeHeroWord(HERO_WORDS[heroWordIndex].text, 0)
   })
 }
 
@@ -264,9 +264,9 @@ function initHeroWordTypewriter() {
   if (!el) return
 
   heroWordEl = el
-  heroWordEl.textContent = "legal"
+  heroWordEl.textContent = "legal teams"
   heroWordIndex = 0
-  showHeroIndustry(0)
+  showHeroIndustry("legal")
 
   if (prefersReducedMotion()) return
 
@@ -277,9 +277,8 @@ function initHeroWordTypewriter() {
   heroWordEl.addEventListener("blur", resumeHeroWord)
 
   heroWordRunning = true
-  // Hold the SSR "legal" before cycling so first paint is stable
   scheduleHeroWord(HERO_HOLD_MS, function () {
-    deleteHeroWord("legal")
+    deleteHeroWord("legal teams")
   })
 }
 

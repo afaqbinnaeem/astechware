@@ -23,6 +23,9 @@
   --backdrop-navy-panel: linear-gradient(160deg, #23253a, #1a2340);
   --backdrop-navy-stripes: rgba(91, 140, 255, 0.35);
   --backdrop-navy-lines: rgba(245, 200, 0, 0.6);
+  --backdrop-soft-panel: #E9EDF6;
+  --backdrop-soft-stripes: rgba(26, 35, 64, 0.16);
+  --backdrop-soft-lines: rgba(26, 35, 64, 0.28);
 
   --card-border-on-gradient: 1px solid rgba(61, 90, 241, 0.10);
   --card-border-on-white: 1px solid #e6e9ef;
@@ -13737,6 +13740,8 @@ section#problems .row.g-4 {
 
 .case-pill {
   display: inline-block;
+  align-self: flex-start;
+  width: auto;
   margin-bottom: 0.5rem;
   padding: 2px 10px;
   border-radius: 999px;
@@ -13870,34 +13875,22 @@ section#problems .row.g-4 {
   word-break: normal;
 }
 
-/* Rotating industry word — width locked to longest label ("construction") */
-.hero-line-keep {
-  display: inline-block;
-  white-space: nowrap;
-  max-width: 100%;
+/* Rotating phrase sits on its own line, only as wide as the current text */
+.hero-section h1.display-4 {
+  min-height: calc(1.23em * 3);
 }
 
-.hero-word-slot {
-  display: inline-grid;
-  vertical-align: baseline;
-  justify-items: start;
-  max-width: 100%;
-}
-
-.hero-word-slot::before {
-  content: attr(data-longest);
-  grid-area: 1 / 1;
-  visibility: hidden;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
+@media (min-width: 700px) and (max-width: 991.98px) {
+  .hero-section h1.display-4 {
+    min-height: calc(1.23em * 2);
+  }
 }
 
 .hero-word {
-  grid-area: 1 / 1;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: baseline;
   outline: none;
   color: var(--site-color);
 }
@@ -13930,12 +13923,6 @@ section#problems .row.g-4 {
   }
 }
 
-@media (max-width: 575.98px) {
-  .hero-word-slot {
-    /* Keep the typed word on one line; allow the H1 to wrap around the slot */
-    white-space: nowrap;
-  }
-}
 
 /* ===== Image backdrop (decorative panel behind cutout images) ===== */
 .image-backdrop {
@@ -13971,6 +13958,12 @@ section#problems .row.g-4 {
   --backdrop-panel: var(--backdrop-navy-panel);
   --backdrop-stripes: var(--backdrop-navy-stripes);
   --backdrop-lines: var(--backdrop-navy-lines);
+}
+
+.image-backdrop--soft {
+  --backdrop-panel: var(--backdrop-soft-panel);
+  --backdrop-stripes: var(--backdrop-soft-stripes);
+  --backdrop-lines: var(--backdrop-soft-lines);
 }
 
 .image-backdrop__stripes,
@@ -14339,7 +14332,28 @@ section#problems .row.g-4 {
 .case-study-page .inner-sections p,
 .case-study-page .inner-sections .large-para {
   max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
   line-height: 1.7;
+}
+
+.case-study-page .inner-sections > section .container > .col-12.col-lg-10,
+.case-study-page .inner-sections > section .container > .row {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case-study-page .inner-sections > section .container > .row > [class*="col-"],
+.case-study-page .inner-sections .col-lg-10 > .row > [class*="col-"] {
+  flex: 0 0 100%;
+  max-width: 680px;
+}
+
+.case-study-page .at-a-glance-card {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Keep case-study headings on the same left edge as the prose */

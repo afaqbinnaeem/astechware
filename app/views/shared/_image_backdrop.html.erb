@@ -1,10 +1,10 @@
 <%# Decorative colored backdrop behind a cutout image.
     locals:
-      variant: "ice" | "blue" | "yellow" | "navy" (default "ice")
+      variant: "ice" | "blue" | "yellow" | "navy" | "soft" (default "ice")
       src:, alt:, loading:, decoding: — passed to image_tag
       image_class: optional extra class on the <img>
 %>
-<% variants = %w[ice blue yellow navy] %>
+<% variants = %w[ice blue yellow navy soft] %>
 <% variant = local_assigns.fetch(:variant, "ice").to_s %>
 <% variant = "ice" unless variants.include?(variant) %>
 <% img_class = ["image-backdrop__img", local_assigns[:image_class]].compact.join(" ") %>
