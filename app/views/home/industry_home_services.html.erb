@@ -1,23 +1,23 @@
 <% home_services_faq = [
-       { q: "Do technicians need to install an app to post job photos?", a: "On the Red Dragon HVAC build, technicians text photos via MMS. The pipeline strips metadata, enriches location context, drafts captions with Vision AI, and management approves before anything publishes." },
-       { q: "Which platforms can you publish to?", a: "We have shipped publishing to Google Business Profile and Meta (Facebook and Instagram) with human approval before posts go live." },
-       { q: "Can you work alongside ServiceTitan or Jobber?", a: "We can integrate with field service platforms you already use when their APIs expose customers, jobs, and scheduling data. We describe that as integration capability, not a guarantee every endpoint exists on your plan." },
-       { q: "Do you build route and dispatch software too?", a: "Yes for teams that run trucks on fixed routes. Our logistics page covers dispatch, proof of service, and billing for route-based fleets." }
+       { q: "Do we have to replace ServiceTitan or Housecall Pro?", a: "No. We connect to what you run and build the missing pieces around it." },
+       { q: "Will techs actually use it?", a: "For photos they just send a text. The close-out app is a few taps and works offline." },
+       { q: "Is automatic posting allowed on Google?", a: "Yes, through Google's official API, as long as posts show your real work." },
+       { q: "Can it help cut down callbacks?", a: "Yes. Every visit's notes, photos and parts are on the customer's record, so the tech on a callback sees exactly what was done last time." }
      ] %>
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "HVAC & Home Services Software",
-    description: "Job photos turned into Google Business Profile posts, customer texting and portals for HVAC, plumbing, roofing, electrical and other home service businesses.",
+    title: "HVAC & Home Service Software",
+    description: "Software for HVAC and home service companies: after-hours jobs booked, tech notes and photos captured on the phone, invoices ready to send, plus Google posts.",
     keywords: "HVAC software development, home services software, field service automation, Google Business Profile API, home service customer portal, ServiceTitan integration"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "HVAC & Home Services Software",
+    "name" => "HVAC & Home Service Software",
     "url" => industry_home_services_url,
-    "description" => "Job photos turned into Google Business Profile posts, customer texting and portals for HVAC, plumbing, roofing, electrical and other home service businesses.",
+    "description" => "Software for HVAC and home service companies: after-hours jobs booked, tech notes and photos captured on the phone, invoices ready to send, plus Google posts.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
     "serviceType" => "Home Services Software Development",
@@ -44,13 +44,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software and automation for HVAC and home service businesses
+          Software for HVAC and home service companies
         </h1>
-        <p class="fw-semibold mb-3 hero-lead" style="max-width: 36rem">
-          Job-site photos become local SEO content&nbsp;&mdash; without asking techs to write captions.
-        </p>
-        <p class="mb-4 hero-lead" style="max-width: 36rem">
-          We build automation for HVAC, plumbing, roofing, electrical, and other home service companies in the US, UK, Canada, and Australia&nbsp;&mdash; owners who need consistent local presence, customer texting, and lightweight portals without adding friction for field crews.
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          Jobs that come in after hours get booked, techs close jobs on their phone with notes and photos, and invoices are ready for the office to send.
         </p>
         <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
           Book a 30-min call
@@ -70,34 +67,40 @@
         </div>
       </div>
       <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Great work, stale google presence</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Technicians complete jobs daily but rarely document them. Map pack rankings suffer when profiles go quiet.</p>
+            <h3 class="h6 mb-2">The 9pm job</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">A lot of service calls come in after the office closes. They wait until morning, and by then the customer may have called the next company.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Field staff will not adopt heavy apps</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Marketing asks for photos; ops asks for speed. If the workflow needs logins, forms, or caption writing, adoption dies on the first hot day.</p>
+            <h3 class="h6 mb-2">Chasing techs for notes and photos</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">The office spends the day collecting what happened on each job.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Unapproved posts create brand risk</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Auto-publishing without a management kill switch can put the wrong photo or wording on a public profile.</p>
+            <h3 class="h6 mb-2">Invoices days after the work</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Finished jobs turn into invoices late, so cash comes in late.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Customer texting scattered across phones</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Dispatch, techs, and the office each text from personal numbers. There is no shared thread, template, or audit trail for the customer.</p>
+            <h3 class="h6 mb-2">Everything goes through the owner</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Scheduling, pricing and sign-offs all wait on one phone.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Disconnected from the FSM you already pay for</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Marketing automation and customer portals should respect jobs and customers in ServiceTitan, Jobber, or Housecall Pro instead of duplicating them.</p>
+            <h3 class="h6 mb-2">Callbacks nobody saw coming</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">A return visit for the same job, with no notes or photos from the first visit to show what went wrong.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Great work, quiet Google profile</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Techs finish good jobs every day, but none of it shows up where local customers are looking.</p>
           </div>
         </div>
       </div>
@@ -109,24 +112,49 @@
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
-          <% if route_helper_defined?(:industry_logistics_path) %>
-            <p class="large-para mb-4">
-              <%= link_to "Running routes for hauling or delivery?", industry_logistics_path, class: "service-card-link ajax" %>
-            </p>
-          <% end %>
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <ul class="service-page-list mb-0">
-            <li><strong>MMS-to-social pipelines</strong> that turn job photos into draft Google Business Profile and Meta posts.</li>
-            <li><strong>Vision AI captions</strong> with equipment-aware language and management approval before publish.</li>
-            <li><strong>Google Business Profile API</strong> scheduling with observability when posts fail or rate-limit.</li>
-            <li><strong>Customer texting</strong> via Twilio with shared numbers and templates for dispatch and office staff.</li>
-            <li><strong>Customer portals</strong> for appointments, status, and lightweight document exchange.</li>
-            <li><strong>Stripe payment flows</strong> for deposits, invoices, or card-on-file where your ops model needs them.</li>
-            <li><strong>Integration layers</strong> that sync customers and jobs from field service tools instead of re-keying.</li>
+            <li>Online booking at night, with new jobs waiting in the morning for the office to confirm</li>
+            <li>A tech app to close jobs with notes, photos and signatures, even with no signal</li>
+            <li>Every job&rsquo;s notes and photos saved on the customer&rsquo;s record, so a callback starts with the full history</li>
+            <li>Invoices drafted from finished jobs, ready to review and send with a payment link</li>
+            <li>Simple rules so routine decisions don&rsquo;t need the owner</li>
+            <li>Job photos turned into Google Business Profile posts, approved with one tap</li>
+            <li>All plugged into the software you already run, like ServiceTitan, Housecall Pro or QuickBooks</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">The software prepares, the office approves</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Night bookings come in ready to confirm, so nobody&rsquo;s schedule gets surprised.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Works with no signal</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">The jobs where a photo matters most are often out of range.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Nothing goes public without a yes</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Job photos only become posts after a manager approves them, and never show house numbers or faces.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -139,11 +167,14 @@
         <div class="col-12 col-lg-10 mx-auto">
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Featured case study</h2>
           <div class="workflow-card p-4 p-lg-5">
-            <h3 class="h5 mb-3">Red dragon HVAC: MMS photos to google and meta posts</h3>
+            <h3 class="h5 mb-3">Red Dragon HVAC: MMS photos to Google and Meta posts</h3>
             <p class="mb-0" style="line-height: 1.7;">
-              Technicians text photos from the truck. The pipeline ingests MMS, drafts localized captions with Vision AI, and waits for management approval before publishing to Google Business Profile and Meta&nbsp;&mdash; no app install and no caption writing in the field.
+              Technicians text photos from the truck. The pipeline ingests MMS, drafts localized captions with Vision AI, and waits for management approval before publishing to Google Business Profile and Meta, with no app install and no caption writing in the field.
             </p>
             <%= link_to "Read the full case study &rarr;".html_safe, case_study_path("red-dragon-hvac"), class: "d-inline-block mt-4 fw-semibold ajax" %>
+            <p class="mt-3 mb-0 small">
+              <%= link_to "Field app with photo proof and billing: Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
+            </p>
           </div>
         </div>
       </div>
@@ -238,9 +269,7 @@
   <%= render "shared/hire_cta" %>
   <section class="py-5 bg-white">
     <div class="container text-center">
-      <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-        Book a discovery call &rarr;
-      </a>
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
     </div>
   </section>
 

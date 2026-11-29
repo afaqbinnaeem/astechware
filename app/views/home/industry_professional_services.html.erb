@@ -1,20 +1,39 @@
+<% professional_services_faq = [
+       { q: "Will it work with our practice management software?", a: "If it has an API or accepts imports, yes." },
+       { q: "Is client information sent to an AI provider?", a: "Only what's needed to read a document, through providers that don't train on your data. Names can be masked first if your rules require it." },
+       { q: "Does this replace our staff?", a: "No. It changes their work from typing to reviewing." }
+     ] %>
+
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Software for Operations-Heavy Businesses",
-    description: "An overview of the software we build for businesses whose work happens in the field and on job sites, with links to each of the industries we serve.",
-    keywords: "construction software development, trucking dispatch automation, logistics route optimization, real estate operations software, HVAC field service automation, operations heavy software, field service software"
+    title: "Software for Professional Services Firms",
+    description: "Software for law, accounting and consulting firms: client intake from email and documents, QuickBooks automation and paperwork drafted for your team to check.",
+    keywords: "professional services software, law firm intake software, accounting firm automation, QuickBooks automation, consulting firm software, engagement letters"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "Software for Field and Operations-Heavy Businesses",
+    "name" => "Software for Professional Services Firms",
     "url" => industry_professional_services_url,
-    "description" => "An overview of the software we build for businesses whose work happens in the field and on job sites.",
+    "description" => "Software for law, accounting and consulting firms: client intake from email and documents, QuickBooks automation and paperwork drafted for your team to check.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "serviceType" => "Field Operations & Dispatch Automation",
-    "category" => "Operational Technology"
+    "serviceType" => "Professional Services Software",
+    "category" => "Professional Services"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => professional_services_faq.map { |item|
+      {
+        "@type" => "Question",
+        "name" => item[:q],
+        "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] }
+      }
+    }
   }.to_json) %>
   </script>
 <% end %>
@@ -24,17 +43,12 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software for field and operations-heavy businesses
+          Software for law, accounting and consulting firms
         </h1>
-        <p class="fw-semibold mb-3 hero-lead" style="max-width: 36rem">
-          AI Driven Dispatching, Route Optimization, and Field Service Automation
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          New client requests read from email and documents, routine QuickBooks work drafted for review, and paperwork prepared for your team to check.
         </p>
-        <p class="mb-4 hero-lead" style="max-width: 36rem">
-          Software for businesses whose work happens in the field and on job sites, with links to each of the industries we serve.
-        </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
       </div>
     </div>
   </div>
@@ -42,111 +56,133 @@
 
 <div class="inner-sections professional-services-industry-page">
 
-  <section class="py-5 bg-white branch-lines-section" id="industries">
-    <%= render "shared/branch_lines_background", tone: "white" %>
-    <div class="container branch-lines-content">
+  <section class="py-5 bg-white" id="problems">
+    <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block branch-lines-heading">Industries we serve<span class="branch-lines-underline-ref" aria-hidden="true"></span></h2>
-          <p class="large-para mb-0">
-            Software for businesses whose work happens in the field and on job sites. Each card opens the dedicated industry page when it ships.
-          </p>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
         </div>
       </div>
-      <div class="row g-4 branch-lines-grid">
-        <% if route_helper_defined?(:industry_construction_path) %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <%= link_to industry_construction_path, class: "workflow-card p-4 p-lg-5 h-100 d-block text-decoration-none text-dark ajax" do %>
-              <h3 class="h5 mb-3">Construction</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Estimating, subcontracting, invoicing, and multi-company job site operations.</p>
-            <% end %>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Whoever replies first wins the client</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Most people go with the firm that gets back to them first, and many inquiries never get a follow-up at all.</p>
           </div>
-        <% else %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <div class="workflow-card p-4 p-lg-5 h-100">
-              <h3 class="h5 mb-3">Construction</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Estimating, subcontracting, invoicing, and multi-company job site operations.</p>
-            </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Hours lost to admin</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Non-billable admin eats hours from every week.</p>
           </div>
-        <% end %>
-
-        <% if route_helper_defined?(:industry_logistics_path) %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <%= link_to industry_logistics_path, class: "workflow-card p-4 p-lg-5 h-100 d-block text-decoration-none text-dark ajax" do %>
-              <h3 class="h5 mb-3">Logistics</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Route optimization, dispatch, and fleet orchestration for hauling and delivery ops.</p>
-            <% end %>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Retyping the same details</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Inquiry, intake form, practice system and engagement letter, all typed by hand.</p>
           </div>
-        <% else %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <div class="workflow-card p-4 p-lg-5 h-100">
-              <h3 class="h5 mb-3">Logistics</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Route optimization, dispatch, and fleet orchestration for hauling and delivery ops.</p>
-            </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Month-end by hand</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Sorting transactions, matching receipts and chasing clients for what&rsquo;s missing.</p>
           </div>
-        <% end %>
-
-        <% if route_helper_defined?(:industry_home_services_path) %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <%= link_to industry_home_services_path, class: "workflow-card p-4 p-lg-5 h-100 d-block text-decoration-none text-dark ajax" do %>
-              <h3 class="h5 mb-3">Home services</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">HVAC and field service automation, photo to post workflows, and job site proof.</p>
-            <% end %>
-          </div>
-        <% else %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <div class="workflow-card p-4 p-lg-5 h-100">
-              <h3 class="h5 mb-3">Home services</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">HVAC and field service automation, photo to post workflows, and job site proof.</p>
-            </div>
-          </div>
-        <% end %>
-
-        <% if route_helper_defined?(:industry_real_estate_path) %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <%= link_to industry_real_estate_path, class: "workflow-card p-4 p-lg-5 h-100 d-block text-decoration-none text-dark ajax" do %>
-              <h3 class="h5 mb-3">Real estate</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Showing schedules, transaction coordination, and property operations software.</p>
-            <% end %>
-          </div>
-        <% else %>
-          <div class="col-12 col-md-6 branch-lines-card">
-            <div class="workflow-card p-4 p-lg-5 h-100">
-              <h3 class="h5 mb-3">Real estate</h3>
-              <p class="mb-0 small" style="line-height: 1.7;">Showing schedules, transaction coordination, and property operations software.</p>
-            </div>
-          </div>
-        <% end %>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="spotlights">
+  <section class="py-5 bg-light-grey" id="what-we-build">
     <div class="container">
-      <div class="text-center mb-5">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Featured work</h2>
-        <p class="text-muted mb-0">Short teasers. Full stories live on the case study pages and, once they ship, the child industry pages.</p>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <ul class="service-page-list mb-0">
+            <li>Intake from emails, web forms and documents: the details land in a new record and a reply goes out the same hour</li>
+            <li>Follow-ups that go out on their own until a new inquiry gets a reply or a booked call</li>
+            <li>Duplicate and conflict flags for a person to decide</li>
+            <li>Engagement letters sent for e-signature once approved</li>
+            <li>QuickBooks Online work drafted for the accountant: categorized transactions, matched receipts and reminders to clients</li>
+            <li>Documents drafted from your templates and your data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
       </div>
       <div class="row g-4">
         <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h5 mb-3">Shoreline waste logistics</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Route and dispatch automation for waste hauling operations.</p>
-            <%= link_to "Read the case study &rarr;".html_safe, case_study_path("shoreline-waste-logistics"), class: "d-inline-block mt-3 fw-semibold small ajax" %>
+            <h3 class="h6 mb-2">The software types, your people decide</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Taking a client, clearing a conflict and setting a price always stay with your team.</p>
           </div>
         </div>
         <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h5 mb-3">Construction management platform</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">AI estimating, subcontracts, invoicing, and QuickBooks sync for a multi-company builder.</p>
-            <%= link_to "Read the case study &rarr;".html_safe, case_study_path("construction-management-platform"), class: "d-inline-block mt-3 fw-semibold small ajax" %>
+            <h3 class="h6 mb-2">Drafts, not postings</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Nothing goes into the books or out to a client without someone approving it.</p>
           </div>
         </div>
         <div class="col-12 col-lg-4">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h5 mb-3">InstaShowing real estate</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Showing schedules and real estate operations automation.</p>
-            <%= link_to "Read the case study &rarr;".html_safe, case_study_path("instashowing-real-estate"), class: "d-inline-block mt-3 fw-semibold small ajax" %>
+            <h3 class="h6 mb-2">A reason on every suggestion</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Your team sees why, not just what.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey track-lines-section" id="proof">
+    <%= render "shared/track_lines_background", tone: "white" %>
+    <div class="container track-lines-content">
+      <div class="row track-lines-grid">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Proof</h2>
+          <div class="workflow-card p-4 p-lg-5">
+            <p class="mb-0" style="line-height: 1.7;">
+              We built intake that reads requests from emails and PDFs, with a side-by-side check before anything goes live, for a legal services business. And we push approved invoices and bills into each company&rsquo;s own QuickBooks on a multi-company construction platform.
+            </p>
+            <p class="mt-4 mb-0">
+              <%= link_to "Legal intake case study", case_study_path("flss-legal-process-serving"), class: "fw-semibold ajax" %>
+              <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
+              <%= link_to "Construction QuickBooks case study", case_study_path("construction-management-platform"), class: "fw-semibold ajax" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="two-ways">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Two ways to work with us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Build it with our team</h3>
+            <p class="mb-3">We scope it, design it, build it, and put it into production. You get weekly demos, milestone-based payments, and full code ownership.</p>
+            <%= link_to "See our services", services_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Add an engineer to your team</h3>
+            <p class="mb-3">A dedicated engineer who works in your tools, backed by our senior team for code review and cover.</p>
+            <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
           </div>
         </div>
       </div>
@@ -155,22 +191,36 @@
 
   <%= render "blogs/niche_guides", category_slug: "professional-services" %>
 
-  <section class="py-5 bg-white" id="engage">
+  <section class="py-5 bg-light-grey" id="faq">
     <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">FAQ</h2>
+      </div>
       <div class="row">
-        <div class="col-12 col-lg-10 mx-auto text-center">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How we engage</h2>
-          <p class="large-para mb-4">
-            Start with a paid scoping week. We map your field workflows, identify where software actually helps, and give you a phased plan you own.
-          </p>
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-            Book a 30-min call
-          </a>
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="accordion professional-services-industry-faq" id="professionalServicesIndustryFaq">
+            <% professional_services_faq.each_with_index do |item, idx| %>
+              <% collapse_id = "psfaq#{idx + 1}" %>
+              <div class="accordion-item border rounded mb-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
+                </h3>
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#professionalServicesIndustryFaq">
+                  <div class="accordion-body"><%= item[:a] %></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <%= render "shared/hire_cta" %>
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+    </div>
+  </section>
 
 </div>

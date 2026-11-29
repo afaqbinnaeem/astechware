@@ -1,27 +1,25 @@
-<%# [[AHMAD: launch Fitness Studios now, yes/no]] — page kept until confirmed no %>
 <% fitness_faq = [
-       { q: "What have you built for fitness studios?", a: "A branded booking app with an AI instructor, plus membership, scheduling and member experience systems for studio operators." },
-       { q: "Do you only build for one studio brand?", a: "No. We build custom membership, scheduling and member experience systems for studio and boutique gym operators." },
-       { q: "Who is this for?", a: "Fitness studio owners, boutique gym operators, and founders building studio software in the US, UK, Canada, and Australia." },
-       { q: "Can you include an AI instructor?", a: "Yes. We build branded booking experiences with an AI instructor when it fits how your studio coaches members." }
+       { q: "Can clients book on the web too?", a: "Yes. The same system powers the app and a booking page on your site." },
+       { q: "Can we move our clients and their remaining credits?", a: "Yes. We import clients, memberships and credits from your current platform and check a sample by hand before launch." },
+       { q: "Can different classes have different rules?", a: "Yes. A reformer class can have a stricter late-cancel window than a mat class." }
      ] %>
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Fitness Studio Software",
-    description: "Custom software for fitness studios and boutique gyms: branded booking apps with an AI instructor, membership and scheduling for the US, UK, Canada and Australia.",
-    keywords: "fitness studio software, boutique gym software, fitness studio platform, studio membership software, branded booking app, class booking software"
+    title: "Booking Software for Fitness Studios",
+    description: "Booking software for boutique fitness and Pilates studios: class packs, memberships, waitlists that fill themselves, late-cancel rules and a branded app.",
+    keywords: "fitness studio booking software, Pilates studio software, class pack software, waitlist booking, branded fitness app, late cancel rules"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "Fitness Studio Software",
+    "name" => "Booking Software for Fitness Studios",
     "url" => industry_fitness_studios_url,
-    "description" => "Custom software for fitness studios and boutique gyms: branded booking apps with an AI instructor, membership and scheduling.",
+    "description" => "Booking software for boutique fitness and Pilates studios: class packs, memberships, waitlists that fill themselves, late-cancel rules and a branded app.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "serviceType" => "Fitness Studio Software Development",
+    "serviceType" => "Fitness Studio Booking Software",
     "category" => "Fitness Technology"
   }.to_json) %>
   </script>
@@ -45,17 +43,12 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software for fitness studios and boutique gyms
+          Booking software for boutique fitness and Pilates studios
         </h1>
-        <p class="fw-semibold mb-3 hero-lead" style="max-width: 36rem">
-          Branded booking app with an AI instructor
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          Class packs, memberships and waitlists that fill themselves, late-cancel rules applied fairly, and a branded app with your name on it.
         </p>
-        <p class="mb-4 hero-lead" style="max-width: 36rem">
-          Custom membership, scheduling, and member experience systems for studio operators in the US, UK, Canada, and Australia&nbsp;&mdash; built to run day to day operations, not just look good in a demo.
-        </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
       </div>
     </div>
   </div>
@@ -71,81 +64,122 @@
         </div>
       </div>
       <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Membership and billing friction</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Plans, pauses, upgrades, and failed payments get handled in spreadsheets or disconnected tools. Staff chase members instead of coaching them.</p>
+            <h3 class="h6 mb-2">The owner teaches and runs the desk</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Many owners teach most of the week&rsquo;s classes, and admin, billing and upkeep happen in the gaps.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Class booking that breaks at peak hours</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Waitlists, no-shows, and capacity rules are hard to keep consistent when front desk tools and mobile booking disagree.</p>
+            <h3 class="h6 mb-2">Every late cancel is an empty spot</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Spots are limited, so a late cancel or a no-show is money lost.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Member experience split across apps</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Scheduling in one product, payments in another, messaging in a third. Members and staff lose context every time they switch tools.</p>
+            <h3 class="h6 mb-2">Pricing that doesn&rsquo;t fit the platform</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Intro offers, packs and memberships get forced into someone else&rsquo;s options.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Off-the-shelf tools that do not fit boutique ops</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Generic gym software forces workarounds for boutique formats, multi-location rules, and studio-specific packaging.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">No path from ops data to decisions</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Owners cannot see retention, class fill rates, or instructor load without exporting and rebuilding reports every week.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Launch risk on a new studio product</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Founders need a production platform with real payments and scheduling, not a clickable prototype that fails on day one of open enrollment.</p>
+            <h3 class="h6 mb-2">Your brand inside someone else&rsquo;s app</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Clients see other studios listed right next to you.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey track-lines-section" id="featured-build">
-    <%= render "shared/track_lines_background", tone: "gradient" %>
-    <div class="container track-lines-content">
-      <div class="row track-lines-grid">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Featured build</h2>
-          <div class="workflow-card p-4 p-lg-5">
-            <h3 class="h5 mb-3">Branded booking app with an AI instructor</h3>
-            <p class="mb-3" style="line-height: 1.7;">
-              We build branded booking experiences with an AI instructor for studio operators who want membership, scheduling and coaching support in one product.
-            </p>
-            <p class="mb-0 small text-muted" style="line-height: 1.7;">
-              If you run a studio or are building studio software and want the same production approach, we can scope a build around your brand and workflow.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="what-we-build">
+  <section class="py-5 bg-light-grey" id="what-we-build">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build for studios</h2>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <ul class="service-page-list mb-0">
-            <li>Branded booking apps with an AI instructor</li>
-            <li>Membership, billing and class scheduling</li>
-            <li>Member portals and staff tools</li>
-            <li>Integrations with payments and messaging</li>
+            <li>Booking down to the reformer or spot</li>
+            <li>Class packs, memberships and intro offers, the way you actually sell them</li>
+            <li>Waitlists that offer a freed spot automatically, with a set time to confirm</li>
+            <li>Late-cancel and no-show rules set per class type</li>
+            <li>Payments and check-in</li>
+            <li>A branded iPhone and Android app plus web booking, with guidance for clients between sessions</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">A busy class can&rsquo;t be double-booked</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Browsing and booking are kept separate, so a rush at release time never gives the last spot to two people.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Every credit adds up</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Each credit added, used, refunded or expired is recorded, so a client&rsquo;s balance can always be explained.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey track-lines-section" id="proof">
+    <%= render "shared/track_lines_background", tone: "white" %>
+    <div class="container track-lines-content">
+      <div class="row track-lines-grid">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Proof</h2>
+          <div class="workflow-card p-4 p-lg-5">
+            <p class="mb-0" style="line-height: 1.7;">
+              We built booking down to the reformer, with payments and check-in, for a Pilates business. And for a golf booking platform, we kept browsing and booking separate so a rush can never double-book a slot.
+            </p>
+            <p class="mt-4 mb-0">
+              <%= link_to "Booking case study: GolfPay360", case_study_path("golfpay360-saas"), class: "fw-semibold ajax" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="two-ways">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Two ways to work with us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Build it with our team</h3>
+            <p class="mb-3">We scope it, design it, build it, and put it into production. You get weekly demos, milestone-based payments, and full code ownership.</p>
+            <%= link_to "See our services", services_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Add an engineer to your team</h3>
+            <p class="mb-3">A dedicated engineer who works in your tools, backed by our senior team for code review and cover.</p>
+            <% if route_helper_defined?(:hire_dedicated_developers_path) %>
+              <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
+            <% else %>
+              <%= link_to "Book a 30-min call", contact_path, class: "service-card-link ajax" %>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>
@@ -153,21 +187,21 @@
 
   <%= render "blogs/niche_guides", category_slug: "fitness" %>
 
-  <section class="py-5 bg-light-grey" id="faqs">
+  <section class="py-5 bg-light-grey" id="faq">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Frequently asked questions</h2>
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">FAQ</h2>
       </div>
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
-          <div class="accordion" id="fitnessFaqAccordion">
+          <div class="accordion fitness-industry-faq" id="fitnessIndustryFaq">
             <% fitness_faq.each_with_index do |item, idx| %>
               <% collapse_id = "fitfaq#{idx + 1}" %>
               <div class="accordion-item border rounded mb-2">
                 <h3 class="accordion-header">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
                 </h3>
-                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#fitnessFaqAccordion">
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#fitnessIndustryFaq">
                   <div class="accordion-body"><%= item[:a] %></div>
                 </div>
               </div>
@@ -178,13 +212,11 @@
     </div>
   </section>
 
-  <%= render "shared/related_links", page_key: "solutions/fitness-studios" %>
-
+  <%= render "shared/hire_cta" %>
   <section class="py-5 bg-white">
     <div class="container text-center">
-      <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-        Book a 30-min call
-      </a>
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
     </div>
   </section>
+
 </div>

@@ -1,20 +1,39 @@
+<% healthcare_faq = [
+       { q: "Which EHRs have you integrated with?", a: "athenahealth over FHIR R4 in production. Other EHRs follow the same pattern once their API access is approved." },
+       { q: "Do you sign a BAA?", a: "Yes. Where we handle patient data, we sign a BAA with you, and every vendor in the chain signs one too." },
+       { q: "Do you claim HIPAA compliance?", a: "No. We build HIPAA-ready systems; your policies, training and agreements complete compliance." }
+     ] %>
+
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "HIPAA-Ready Healthcare AI Development",
-    description: "EHR and FHIR integration, patient data protection and AI scribes for healthcare companies in the US, UK, Canada and Australia. Patient data never reaches AI.",
-    keywords: "healthcare AI engineering partner, HIPAA-ready automation, hire healthcare software engineers, healthcare AI, AI medical scribe, voice AI healthcare, FHIR EHR integration, PHI de identification"
+    title: "Healthcare Software & EHR Integration",
+    description: "HIPAA-ready healthcare software: EHR integration over FHIR, booking, visit notes and AI features built so patient identifiers never reach the model.",
+    keywords: "healthcare software development, FHIR EHR integration, HIPAA-ready healthcare software, SMART on FHIR, clinic booking software, AI visit notes"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "Healthcare AI Engineering Partner",
+    "name" => "Healthcare Software & EHR Integration",
     "url" => industry_healthcare_url,
-    "description" => "Healthcare AI engineering partner for HIPAA-ready voice booking, AI medical scribes, FHIR EHR sync, and clinical workflow automation.",
+    "description" => "HIPAA-ready healthcare software: EHR integration over FHIR, booking, visit notes and AI features built so patient identifiers never reach the model.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "serviceType" => "Healthcare AI Engineering",
+    "serviceType" => "Healthcare Software & EHR Integration",
     "category" => "Healthcare Technology"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => healthcare_faq.map { |item|
+      {
+        "@type" => "Question",
+        "name" => item[:q],
+        "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] }
+      }
+    }
   }.to_json) %>
   </script>
 <% end %>
@@ -24,17 +43,12 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          HIPAA-ready healthcare AI development
+          Healthcare software and EHR integration, built HIPAA-ready
         </h1>
-        <p class="fw-semibold mb-3 hero-lead" style="max-width: 36rem">
-          Healthcare AI, built to a standard a compliance auditor would respect.
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          For healthtech teams and clinic groups: EHR integration over FHIR, booking and visit notes, and AI features designed so patient identifiers never reach the model.
         </p>
-        <p class="mb-4 hero-lead" style="max-width: 36rem">
-          We help digital health teams and clinical operators ship AI systems that survive a HIPAA review, a security questionnaire, and a year in production.
-        </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
       </div>
     </div>
   </div>
@@ -42,214 +56,109 @@
 
 <div class="inner-sections healthcare-industry-page">
 
-  <section class="py-5 bg-white flow-lines-section" id="what-we-do">
-    <%= render "shared/flow_lines_background", tone: "white" %>
-    <div class="container flow-lines-content">
-      <div class="row">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we actually do<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-          <p class="large-para mb-4 flow-lines-subtitle">
-            Most healthcare AI work falls apart at one of three places: a data flow that quietly sends PHI to a model that shouldn&rsquo;t see it, an audit log the application can edit, or an integration with the EHR that double books patients or drops sync. We build systems where none of those failures are possible by design, not by policy.
-          </p>
-          <p class="large-para mb-5">
-            We focus on a narrow slice of healthcare AI work where we have shipped production systems and where the architectural decisions matter most:
-          </p>
-        </div>
-      </div>
-      <div class="row g-4 flow-lines-cards">
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Voice AI for patient interaction</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Booking, rescheduling, cancellations, after hours triage, and warm transfers. Built on HIPAA eligible telephony and transcription with BAAs in place, and a PHI de identification layer between the transcript and any LLM so the model never sees a patient identifier.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">AI medical scribes</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Provider patient conversation to draft SOAP note in seconds, with structural safeguards against fabricated findings, ICD 10 codes validated locally before display, no audio storage, and provider approval required before any note reaches the EHR.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">EHR integrations</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Bi directional FHIR R4 sync, proven with athenahealth, extensible to other FHIR capable EHRs through an adapter pattern. Real time push plus reconciliation sync, conflict detection, and full audit trail on every record touched.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">HIPAA architecture review for teams mid build</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              A focused two week engagement for digital health teams who have an AI product in development and need a senior team to audit the data flow, identify compliance gaps, and produce a remediation plan they can hand to their engineers. Useful before a security review, before a BAA negotiation, or before a launch.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="row mt-4">
-        <div class="col-12 col-lg-10 mx-auto">
-          <p class="large-para mb-0 text-muted">
-            If your build doesn&rsquo;t fit one of these, we will tell you on the first call. We have turned down more healthcare engagements than we have taken.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="principles">
+  <section class="py-5 bg-white" id="problems">
     <div class="container">
-      <div class="text-center mb-5">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">How we think about healthcare AI builds</h2>
-        <p class="text-muted mb-0">A few principles that show up in every system we ship.</p>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
+        </div>
       </div>
       <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">PHI never reaches an LLM that doesn&rsquo;t need it</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">The default architecture for AI products is to send conversation text to a model and let it figure out what to do. In healthcare, that default is a violation waiting to be discovered. We design data flows so that patient identifiers are stripped before any text leaves controlled infrastructure, and re associated server side after. This is provable from the API logs.</p>
+            <h3 class="h6 mb-2">EHR access takes longer than the build</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Developer programs, app review and per-practice setup all come before the first write works.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Audit logs are enforced at the database, not the application</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">A logging table the application can write to is also a logging table the application can be tricked into modifying. We use append only database permissions so the worst a compromised credential can do is add false entries, never remove real ones.</p>
+            <h3 class="h6 mb-2">Reads are easy, writes are not</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Many EHRs let you read almost everything but write very little.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Vendor baas are required before any data flows</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Calling a vendor &ldquo;HIPAA-ready&rdquo; with no signed BAA is not enough. We will not integrate a vendor into a healthcare build without a BAA in writing naming the specific service.</p>
+            <h3 class="h6 mb-2">Patient data in prompts</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">One leaked transcript or prompt is a reportable incident.</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Audio is not stored unless there is a clinical reason</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Every byte of PHI stored is a byte that has to be defended in an audit and disclosed in a breach. The right question before storing anything is &ldquo;do we actually need this?&rdquo; In most AI scribe builds, the answer is no.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Scheduling concurrency is handled at the database layer</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Double booking is the most embarrassing failure mode for a clinical scheduling system and the most commonly skipped fix. Row level database locks on the slot, tested on every deploy with concurrent booking scripts.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Clinical AI is provider in the loop, always</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Any AI generated content that touches the EHR requires explicit provider approval. No auto push, no background sync, no &ldquo;approve all.&rdquo; Every clinical note is a conscious decision.</p>
+            <h3 class="h6 mb-2">Two systems that drift apart</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Bookings and notes that don&rsquo;t match the chart create work and risk.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="standards">
+  <section class="py-5 bg-light-grey" id="what-we-build">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Standards, frameworks, and controls</h2>
-          <p class="large-para mb-4">
-            The platforms we build are designed against an insider threat model: any single compromised application credential cannot exfiltrate or modify the audit log, and no LLM provider receives identifiable patient data.
-          </p>
-          <div class="workflow-card p-4 p-lg-5">
-            <ul class="mb-0 ps-3" style="line-height: 2;">
-              <li><strong>HIPAA Security Rule:</strong> administrative, physical, and technical safeguards across 45 CFR &sect;164.308, &sect;164.310, &sect;164.312</li>
-              <li><strong>HIPAA Privacy Rule:</strong> minimum necessary access enforced via RBAC at the API layer</li>
-              <li><strong>HITECH breach notification:</strong> audit trail sufficient to identify scope of any PHI exposure within the 60 day notification window</li>
-              <li><strong>FHIR R4</strong> with SMART on FHIR authorization, proven with athenahealth, adapter pattern for other FHIR capable EHRs</li>
-              <li><strong>PHI de identification</strong> before any data reaches the LLM, re identification handled server side under the covered entity&rsquo;s control</li>
-              <li><strong>BAAs:</strong> We set up Business Associate Agreements with every vendor that touches patient data (telephony, transcription, voice synthesis, hosting, and EHR).</li>
-              <li><strong>Encryption:</strong> TLS 1.2+ in transit, AES 256 at rest via field level encryption on PHI columns</li>
-              <li><strong>Access control:</strong> TOTP based MFA, short lived JWT access tokens, RBAC enforced in middleware, session inactivity timeout</li>
-              <li><strong>Audit logging:</strong> append only at the database permission level, covering every PHI access event with actor, timestamp, resource, action, IP, and result</li>
-              <li><strong>Multi tenant isolation:</strong> PostgreSQL Row Level Security enforced at the database layer</li>
-              <li><strong>Data residency:</strong> US region infrastructure only</li>
-            </ul>
-          </div>
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="baa">
-    <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">BAA and security posture</h2>
-          <p class="large-para mb-4">For covered entities and business associates evaluating us as a sub processor:</p>
-          <div class="workflow-card p-4 p-lg-5">
-            <ul class="mb-4 ps-3" style="line-height: 2;">
-              <li>We sign Business Associate Agreements before any PHI flows. No exceptions.</li>
-              <li>We set up BAAs with every vendor that touches patient data (telephony, transcription, voice synthesis, hosting, EHR integration) and can provide the BAA chain on request.</li>
-              <li>Data residency is US region only for healthcare engagements. No cross border data flows.</li>
-              <li>We maintain a written information security program covering access control, encryption, audit logging, incident response, vendor management, and employee security training.</li>
-              <li>Security questionnaires (SIG, CAIQ, HECVAT) completed within 5&ndash;10 business days of receipt during active procurement.</li>
-            </ul>
-            <p class="mb-0 small text-muted">
-              If your security team needs to review our posture before a build conversation, contact <a href="mailto:ahmad@astechware.com" class="text-decoration-none">ahmad@astechware.com</a> and we will send the relevant documentation under NDA.
-            </p>
+          <ul class="service-page-list mb-0">
+            <li>FHIR R4 integrations that read and write, with SMART on FHIR sign-in</li>
+            <li>Patient booking and scheduling synced to the EHR</li>
+            <li>AI visit notes with clinician approval</li>
+            <li>A de-identification step between transcription and the model</li>
+            <li>Audit logs of every read and write of patient data</li>
+            <li>Provider and admin dashboards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Write access confirmed first</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">We check every write permission with the EHR vendor before designing features around it.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Identifiers never reach the model</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">They&rsquo;re replaced with tokens before any text leaves our servers, and put back afterwards.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">AI output is a draft</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Nothing an AI writes enters the chart until a clinician approves it.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-white track-lines-section" id="case-study">
-    <%= render "shared/track_lines_background", tone: "white" %>
+  <section class="py-5 bg-light-grey track-lines-section" id="case-study">
+    <%= render "shared/track_lines_background", tone: "gradient" %>
     <div class="container track-lines-content">
       <div class="row track-lines-grid">
         <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Case study</h2>
-          <div class="workflow-card p-4 p-lg-5">
-            <h3 class="h5 mb-3">Voice booking and AI scribe platform for a US multi-location private clinic group</h3>
-            <p class="mb-0" style="line-height: 1.7;">
-              One platform handling voice booking, web booking, provider dashboard, AI medical scribe, and bi directional athenahealth FHIR sync. Built so the LLM never sees a patient identifier, the audit log cannot be edited, and audio is never stored. Delivered in eight weeks across two phases.
-            </p>
-            <%= link_to "Read the full case study &rarr;".html_safe, case_study_path("medical-voice-ai"), class: "d-inline-block mt-4 fw-semibold ajax" %>
-            <% if route_helper_defined?(:industry_private_clinics_path) %>
-              <p class="mt-3 mb-0">
-                <%= link_to "Running a private clinic? See the AI receptionist and scribe we build for clinics →", industry_private_clinics_path, class: "service-card-link ajax" %>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Featured case study</h2>
+          <%= link_to case_study_path("medical-voice-ai"), class: "text-decoration-none text-dark d-block ajax" do %>
+            <div class="workflow-card p-4 p-lg-5">
+              <h3 class="h5 mb-3">Booking and visit notes for a private clinic group</h3>
+              <p class="mb-0" style="line-height: 1.7;">
+                A US multi-location private clinic group. We built booking, reminders, provider-approved visit notes and two-way EHR sync with athenahealth.
               </p>
-            <% end %>
-            <% if route_helper_defined?(:integration_path) %>
-              <p class="mt-2 mb-0">
-                <%= link_to "FHIR & EHR integration →", integration_path("fhir-ehr"), class: "service-card-link ajax" %>
-              </p>
-            <% end %>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="engage">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How we engage</h2>
-          <p class="large-para mb-4">
-            We start every healthcare engagement with a paid one week scoping call. You get a written deliverable you own whether or not you continue with us:
-          </p>
-          <div class="workflow-card p-4 p-lg-5 mb-4">
-            <ul class="mb-0 ps-3" style="line-height: 2;">
-              <li>A data flow map of your proposed or existing system, with every PHI touchpoint identified</li>
-              <li>A compliance risk register covering HIPAA Security Rule, HITECH, and relevant state requirements</li>
-              <li>An architecture recommendation with vendor selection, BAA requirements, and integration approach</li>
-              <li>A phased build plan with milestones</li>
-            </ul>
-          </div>
-          <p class="large-para mb-4">
-            Most teams find this is the cheapest way to know what they actually need before committing to a full build. It also gives both sides a low risk way to see if we work well together before signing a larger engagement.
-          </p>
-          <div class="text-center">
-            <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-              Book a 30-min call
-            </a>
-          </div>
+              <span class="d-inline-block mt-4 fw-semibold">Read the full case study &rarr;</span>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>
@@ -265,36 +174,43 @@
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <div class="accordion healthcare-industry-faq" id="healthcareIndustryFaq">
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <Button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hcfaq1" aria-expanded="false" aria-controls="hcfaq1">how do you handle PHI when using llms like claude or GPT?</button>
-              </h3>
-              <div id="hcfaq1" class="accordion-collapse collapse" data-bs-parent="#healthcareIndustryFaq">
-                <div class="accordion-body">We de identify patient text before it leaves our infrastructure. Names, dates of birth, MRNs, phone numbers, addresses, and other identifiers are replaced with opaque tokens. The LLM receives only de identified text. Tokens are re associated server side after the model responds. Every LLM API call is logged and auditable. This is provable to a compliance reviewer from the logs alone.</div>
+            <% healthcare_faq.each_with_index do |item, idx| %>
+              <% collapse_id = "hcfaq#{idx + 1}" %>
+              <div class="accordion-item border rounded mb-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
+                </h3>
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#healthcareIndustryFaq">
+                  <div class="accordion-body"><%= item[:a] %></div>
+                </div>
               </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <Button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hcfaq2" aria-expanded="false" aria-controls="hcfaq2">which ehrs have you integrated with?</button>
-              </h3>
-              <div id="hcfaq2" class="accordion-collapse collapse" data-bs-parent="#healthcareIndustryFaq">
-                <div class="accordion-body">We have shipped production bi directional FHIR R4 sync with athenahealth. Our integration layer uses an adapter pattern, so adding Epic, Cerner, eClinicalWorks, or any other FHIR capable EHR is an adapter implementation, not a rebuild.</div>
-              </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hcfaq3" aria-expanded="false" aria-controls="hcfaq3">Do you offer ongoing maintenance and support?</button>
-              </h3>
-              <div id="hcfaq3" class="accordion-collapse collapse" data-bs-parent="#healthcareIndustryFaq">
-                <div class="accordion-body">Yes. Most healthcare clients move to a monthly retainer after the initial build for monitoring, compliance updates, vendor BAA renewals, and feature work. We do not take on healthcare builds without a clear post launch support plan.</div>
-              </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hcfaq4" aria-expanded="false" aria-controls="hcfaq4">What if we&rsquo;re already mid build and need help?</button>
-              </h3>
-              <div id="hcfaq4" class="accordion-collapse collapse" data-bs-parent="#healthcareIndustryFaq">
-                <div class="accordion-body">Our two week HIPAA architecture review is designed for exactly this. We audit your existing system, identify compliance and architectural gaps, and produce a remediation plan you can hand to your team. About a third of these engagements expand into us doing the remediation work; the other two thirds get a written plan and run it internally.</div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="technical">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="accordion" id="healthcareTechnicalAccordion">
+            <div class="accordion-item border rounded">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#healthcareTechnicalBody" aria-expanded="false" aria-controls="healthcareTechnicalBody">
+                  For your technical team
+                </button>
+              </h2>
+              <div id="healthcareTechnicalBody" class="accordion-collapse collapse" data-bs-parent="#healthcareTechnicalAccordion">
+                <div class="accordion-body">
+                  <ul class="mb-0 ps-3" style="line-height: 1.8;">
+                    <li>BAAs with every vendor that touches patient data (hosting, transcription, texting, model provider)</li>
+                    <li>Encryption in transit and at rest; sensitive fields encrypted separately</li>
+                    <li>Row-level security so each location only sees its own records</li>
+                    <li>Every read and change of patient data logged</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -304,5 +220,10 @@
   </section>
 
   <%= render "shared/hire_cta" %>
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+    </div>
+  </section>
 
 </div>

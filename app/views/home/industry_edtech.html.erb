@@ -1,20 +1,39 @@
+<% edtech_faq = [
+       { q: "Do we need SCORM?", a: "Only if you use courses packaged by authoring tools, or your clients require it." },
+       { q: "How do we avoid being locked in again?", a: "You own the code, the hosting account and the data from day one." },
+       { q: "Can we move our current learners and progress?", a: "Yes. We export, map and test with a copy before switching." }
+     ] %>
+
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Custom EdTech Software Development",
-    description: "Custom learning platforms, booking and scheduling, multi-tenant portals and AI tutoring features for training companies and education startups.",
-    keywords: "education technology development partner, LMS development, EdTech development, learning management system, AI tutoring, online learning platform, training company software"
+    title: "Education Software Development",
+    description: "We build learning platforms, course apps and teacher tools: custom LMS builds, cohort and payment logic, and feedback tools that keep teachers in charge.",
+    keywords: "education software development, custom LMS, learning platform development, cohort payments, teacher feedback tools, SCORM LTI xAPI"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "Custom EdTech Software Development",
+    "name" => "Education Software Development",
     "url" => industry_edtech_url,
-    "description" => "Custom learning platforms, booking and scheduling, multi-tenant portals and AI tutoring features for training companies and education startups.",
+    "description" => "We build learning platforms, course apps and teacher tools: custom LMS builds, cohort and payment logic, and feedback tools that keep teachers in charge.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "serviceType" => "EdTech Engineering",
+    "serviceType" => "Education Software Development",
     "category" => "Education Technology"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => edtech_faq.map { |item|
+      {
+        "@type" => "Question",
+        "name" => item[:q],
+        "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] }
+      }
+    }
   }.to_json) %>
   </script>
 <% end %>
@@ -24,17 +43,12 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Custom edtech software development
+          Learning platforms and tools for education teams
         </h1>
-        <p class="fw-semibold mb-3 hero-lead" style="max-width: 36rem">
-          Scalable LMS, AI Tutoring, and Automated Grading Engines for Modern Learning
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          Custom course platforms, cohort and payment logic, and feedback tools that keep teachers in charge.
         </p>
-        <p class="mb-4 hero-lead" style="max-width: 36rem">
-          Custom learning platforms, booking and scheduling, multi-tenant portals and AI tutoring features for training companies and education startups in the US, UK, Canada and Australia.
-        </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
       </div>
     </div>
   </div>
@@ -42,123 +56,105 @@
 
 <div class="inner-sections edtech-industry-page">
 
-  <section class="py-5 bg-white flow-lines-section" id="what-we-can-build">
-    <%= render "shared/flow_lines_background", tone: "white" %>
-    <div class="container flow-lines-content">
-      <div class="row">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we can build for you<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-          <p class="large-para mb-4 flow-lines-subtitle">
-            We do not claim a long list of past EdTech clients. We do ship multi-tenant SaaS, document AI, booking systems, and AI features on live products, and we apply that same engineering to learning platforms.
-          </p>
-          <p class="large-para mb-5">
-            Honest offer for two buyers: training and certification companies that need a custom portal, and EdTech founders building a first product.
-          </p>
-        </div>
-      </div>
-      <div class="row g-4 flow-lines-cards">
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Custom learning platforms and LMS</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Course catalogs, progress tracking, assessments, certificates, and admin tools shaped to your program, not a generic LMS you fight every week.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Booking and scheduling for training</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Class schedules, instructor assignment, capacity rules, and reminders for cohort based or one to one training businesses.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Multi-tenant portals</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Separate orgs, white label experiences, and tenant isolated data for companies that sell training to other businesses.
-            </p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">AI tutoring and content assist</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">
-              Draft feedback, practice Q&amp;A, and content helpers with human review where grades or credentials are on the line. Numbers and pass/fail rules stay deterministic.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey track-lines-section"  id="related-work">
-  <%= render "shared/track_lines_background", tone: "gradient" %>
-    <div class="container track-lines-content">
-      <div class="text-center mb-5">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Related work</h2>
-        <p class="text-muted mb-0">Transferable builds we have already shipped, not EdTech client claims.</p>
-      </div>
-      <div class="row g-4 track-lines-grid">
-        <div class="col-12 col-lg-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Multi-tenant SaaS: process serving platform</h3>
-            <p class="mb-0" style="line-height: 1.7;">
-              Production multi-tenant SaaS with database level isolation, document intake, and audit grade workflows. The same isolation and portal patterns apply to training companies selling to multiple client orgs.
-            </p>
-            <%= link_to "Read the full case study &rarr;".html_safe, case_study_path("flss-legal-process-serving"), class: "d-inline-block mt-4 fw-semibold ajax" %>
-          </div>
-        </div>
-        <div class="col-12 col-lg-6">
-          <div class="workflow-card p-4 p-lg-5 h-100">
-            <h3 class="h5 mb-3">Document AI: construction estimator</h3>
-            <p class="mb-0" style="line-height: 1.7;">
-              AI estimating from site walk notes and plan PDFs into structured line items. Same document to structured data approach as curriculum parsing, assignment intake, or certification paperwork.
-            </p>
-            <%= link_to "Read the full case study &rarr;".html_safe, case_study_path("construction-management-platform"), class: "d-inline-block mt-4 fw-semibold ajax" %>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="who-we-work-with">
+  <section class="py-5 bg-white" id="problems">
     <div class="container">
       <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Workarounds around the LMS</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Key processes run in spreadsheets because the platform can&rsquo;t do them.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Per-user fees growing faster than revenue</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">The platform gets more expensive every time you grow.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Grading eats the week</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Teachers spend evenings writing the same feedback.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Learner data you don&rsquo;t fully own</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Exports are limited, and moving is hard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-we-build">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
+        </div>
+      </div>
+      <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Who we work with</h2>
-          <ul class="mb-0 ps-3 large-para" style="line-height: 2;">
-            <li>Training and certification companies that need a custom portal, booking, or multi-tenant delivery</li>
-            <li>EdTech founders building a first learning product</li>
+          <ul class="service-page-list mb-0">
+            <li>Custom course platforms and learner portals</li>
+            <li>Cohorts, company seats, bundles and payments</li>
+            <li>Progress tracking, assessments and certificates</li>
+            <li>Feedback drafted against your rubric for teachers to edit</li>
+            <li>LTI, SCORM or xAPI support where you need it</li>
           </ul>
-          <p class="large-para mt-4 mb-0 text-muted">
-            We are not pitching K-12 districts, universities, or Fortune 500 L&amp;D as past clients. If that is your buyer, we will say so on the first call and decide together whether the fit is real.
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="engage">
+  <section class="py-5 bg-white" id="calls-we-make">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How we engage</h2>
-          <p class="large-para mb-4">
-            Paid one week scoping call. You own the written deliverable either way:
-          </p>
-          <div class="workflow-card p-4 p-lg-5 mb-4">
-            <ul class="mb-0 ps-3" style="line-height: 2;">
-              <li>A product map of learners, admins, content, and credentialing touchpoints</li>
-              <li>An architecture recommendation for multi-tenant vs single org, booking, and AI scope</li>
-              <li>A phased build plan with milestones</li>
-            </ul>
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Teachers own the grade</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">AI drafts feedback; a teacher approves every result.</p>
           </div>
-          <div class="text-center">
-            <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-              Book a 30-min call
-            </a>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">You own the code and the data</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">From day one, with exports in standard formats.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="two-ways">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Two ways to work with us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Build it with our team</h3>
+            <p class="mb-3">We scope it, design it, build it, and put it into production. You get weekly demos, milestone-based payments, and full code ownership.</p>
+            <%= link_to "See our services", services_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Add an engineer to your team</h3>
+            <p class="mb-3">A dedicated engineer who works in your tools, backed by our senior team for code review and cover.</p>
+            <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
           </div>
         </div>
       </div>
@@ -175,38 +171,17 @@
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <div class="accordion edtech-industry-faq" id="edtechIndustryFaq">
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edufaq1" aria-expanded="false" aria-controls="edufaq1">Have you built an LMS before?</button>
-              </h3>
-              <div id="edufaq1" class="accordion-collapse collapse" data-bs-parent="#edtechIndustryFaq">
-                <div class="accordion-body">We have not published a dedicated EdTech case study. What we have shipped is multi-tenant SaaS, document AI, booking platforms, and AI features on live products. We will be explicit about what is proven vs transferable on the first call.</div>
+            <% edtech_faq.each_with_index do |item, idx| %>
+              <% collapse_id = "edufaq#{idx + 1}" %>
+              <div class="accordion-item border rounded mb-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
+                </h3>
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#edtechIndustryFaq">
+                  <div class="accordion-body"><%= item[:a] %></div>
+                </div>
               </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edufaq2" aria-expanded="false" aria-controls="edufaq2">Can AI grade assignments automatically?</button>
-              </h3>
-              <div id="edufaq2" class="accordion-collapse collapse" data-bs-parent="#edtechIndustryFaq">
-                <div class="accordion-body">AI can draft feedback and score rubrics where a human still approves. Pass/fail rules, certificate issuance, and any credential that must hold up under audit should stay deterministic code with a clear audit trail.</div>
-              </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edufaq3" aria-expanded="false" aria-controls="edufaq3">Who owns the code?</button>
-              </h3>
-              <div id="edufaq3" class="accordion-collapse collapse" data-bs-parent="#edtechIndustryFaq">
-                <div class="accordion-body">You do. Milestone delivery, repositories in your accounts. No lock in.</div>
-              </div>
-            </div>
-            <div class="accordion-item border rounded mb-2">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edufaq4" aria-expanded="false" aria-controls="edufaq4">Do you integrate with existing LMS tools?</button>
-              </h3>
-              <div id="edufaq4" class="accordion-collapse collapse" data-bs-parent="#edtechIndustryFaq">
-                <div class="accordion-body">We can integrate with tools you already use when the APIs support it. We describe that as integration capability, not as a past EdTech project list.</div>
-              </div>
-            </div>
+            <% end %>
           </div>
         </div>
       </div>
@@ -214,5 +189,10 @@
   </section>
 
   <%= render "shared/hire_cta" %>
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+    </div>
+  </section>
 
 </div>
