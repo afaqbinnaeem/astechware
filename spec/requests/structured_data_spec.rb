@@ -43,10 +43,10 @@ RSpec.describe "Structured data", type: :request do
   end
 
   it "parses ld+json on a blog post with one Organization" do
-    get "/blogs/ai-chatbot-death-spiral"
+    get "/blogs/ai-receptionist-for-clinics"
     expect(response).to have_http_status(:ok)
     blocks = ld_blocks(response.body)
     expect(blocks).not_to be_empty
-    expect_one_organization(blocks, "/blogs/ai-chatbot-death-spiral")
+    expect_one_organization(blocks, "/blogs/ai-receptionist-for-clinics")
   end
 end

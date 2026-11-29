@@ -15,6 +15,7 @@ module ApplicationHelper
     "professional-services" => { name: "Professional services", path: "/solutions/professional-services" },
     "edtech" => { name: "Education technology", path: "/solutions/education-technology" },
     "fitness" => { name: "Fitness studios", path: "/solutions/fitness-studios" },
+    "wholesale" => { name: "Wholesale distribution", path: "/solutions/wholesale-distribution" },
     "general" => { name: "General", path: "/services" }
   }.freeze
 
@@ -119,7 +120,7 @@ module ApplicationHelper
     ENV['RECAPTCHA_SITE_KEY'] || Rails.application.credentials.dig(:recaptcha, :site_key)
   end
   # Blog articles for Insights & Resources landing (path, metadata). Replace with DB later.
-  def blog_articles_list
+  def blog_articles_catalog
     [
       {
         slug: "ai-receptionist-for-clinics",
@@ -134,7 +135,6 @@ module ApplicationHelper
         excerpt_long: "A clinic's phone rings most when the front desk is busiest. Calls after 5pm go to voicemail, and many of those patients book somewhere else. An AI receptionist for clinics answers every call, books into your real schedule and hands anything clinical to a person. Here is what it does, what it costs to run and what to check before you buy or build one.",
         read_time: "6 min",
         date: "8 Feb 2026", date_iso: "2026-02-08",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Clinic front desk phone with an AI receptionist booking an appointment",
         faq: [
         { q: "Is an AI receptionist HIPAA compliant?", a: "No software is compliant on its own. A system can be HIPAA-ready, with BAAs, encryption, audit logs and access controls. Your clinic's own policies and staff training complete the picture." },
@@ -157,7 +157,6 @@ module ApplicationHelper
         excerpt_long: "Providers spend hours each evening writing notes from memory. An AI scribe for clinics listens to the visit, drafts a SOAP note in your template, and waits for the provider to approve it before anything enters the chart. Here is how the flow works and what to check before you pick one.",
         read_time: "6 min",
         date: "15 Sep 2026", date_iso: "2026-09-15",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Provider reviewing an AI-drafted SOAP note before it goes into the EHR",
         faq: [
         { q: "Does an AI scribe keep the visit recording?", a: "It shouldn't need to. In our design, audio is streamed for transcription and then discarded." },
@@ -180,7 +179,6 @@ module ApplicationHelper
         excerpt_long: "Most process serving companies start on email, spreadsheets and a phone. It works until the volume grows. Then jobs get missed, servers chase the office for details, and affidavits take longer than the serve itself. Here is what good process server software needs to do, and how to decide between buying a product and building your own.",
         read_time: "6 min",
         date: "27 Jul 2026", date_iso: "2026-07-27",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Process server app showing a job with GPS-stamped service attempts",
         faq: [
         { q: "Can the software read service requests straight from email?", a: "Yes. It reads the email and the attached PDFs and fills the job record for someone to check." },
@@ -202,7 +200,6 @@ module ApplicationHelper
         excerpt_long: "An affidavit of service is often the slowest part of a serve. Someone copies job details, attempt dates and notes into a court form, formats it and chases a signature. All of that information already exists in your system. Affidavit of service automation puts it in the right template so the server only has to review and sign.",
         read_time: "5 min",
         date: "12 Jan 2026", date_iso: "2026-01-12",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Affidavit of service generated from job data and ready for e-signature",
         faq: [
         { q: "Can an affidavit of service be signed electronically?", a: "Many jurisdictions accept e-signatures, but some still need a notary or commissioner." },
@@ -222,10 +219,9 @@ module ApplicationHelper
         category: "Construction",
         category_slug: "construction",
         excerpt_short: "How construction estimating automation drafts estimates from plan PDFs: reading quantities, applying your own prices and keeping an estimator in control.",
-        excerpt_long: "Estimating eats the evenings of most contractors. Someone reads a stack of plan PDFs, pulls quantities, writes line items and prices them by hand. Construction estimating automation drafts most of that from the documents and leaves the judgement to the estimator. Here is what works, what doesn't, and what we learned building one.",
+        excerpt_long: "Estimating eats the evenings of most contractors. Someone reads a stack of plan PDFs, pulls quantities, writes line items and prices them by hand. Construction estimating automation drafts most of that from the documents and leaves the judgment to the estimator. Here is what works, what doesn't, and what we learned building one.",
         read_time: "6 min",
         date: "18 Apr 2026", date_iso: "2026-04-18",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Plan PDF on one side and a drafted line-item estimate on the other",
         faq: [
         { q: "Can AI do a full takeoff from drawings?", a: "It can draft quantities from schedules, notes and clearly labelled sheets." },
@@ -247,7 +243,6 @@ module ApplicationHelper
         excerpt_long: "Many contractors run more than one company: a general contracting business, a specialty trade shop, a residential arm. Each one usually ends up with its own tools and its own way of working. Multi-company construction software puts them on one platform while keeping each company's books apart. Here is how it should be set up.",
         read_time: "6 min",
         date: "2 Jan 2026", date_iso: "2026-01-02",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "One construction dashboard with three companies, each linked to its own QuickBooks",
         faq: [
         { q: "Can each company keep its own QuickBooks?", a: "Yes." },
@@ -270,7 +265,6 @@ module ApplicationHelper
         excerpt_long: "Many route-based businesses still run on route sheets someone built years ago. Customers are added at the end, paused stops stay on the list, and drivers zigzag across town. Route planning software for service businesses rebuilds each day's routes from real data and lets the dispatcher make the final call.",
         read_time: "6 min",
         date: "21 Oct 2026", date_iso: "2026-10-21",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Dispatcher map showing optimized service routes for the day",
         faq: [
         { q: "Can it use the GPS trackers already in our trucks?", a: "Usually, yes. Telematics systems such as Samsara and Geotab have APIs, so live vehicle positions can feed the dispatcher map." },
@@ -292,7 +286,6 @@ module ApplicationHelper
         excerpt_long: "\"You never came\" is one of the most expensive sentences in a service business. Without proof, you either argue, send someone back, or give a credit. A proof of service app records exactly when and where each stop was done, with a photo, so the answer is on screen in seconds.",
         read_time: "5 min",
         date: "30 May 2026", date_iso: "2026-05-30",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Driver app taking a geotagged photo at a service stop",
         faq: [
         { q: "What if there's no signal at the stop?", a: "The app saves the photo, time and location on the phone and uploads them when signal returns." },
@@ -315,7 +308,6 @@ module ApplicationHelper
         excerpt_long: "For most HVAC companies, the Google Business Profile brings in more calls than the website. Profiles that show fresh, real work in the right towns tend to look more trustworthy to customers. The problem is time: nobody in the office has an hour a day to write posts. Here is how to turn the photos your technicians already take into Google Business Profile posts automatically.",
         read_time: "5 min",
         date: "13 Mar 2026", date_iso: "2026-03-13",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "HVAC technician's job photo turned into a Google Business Profile post",
         faq: [
         { q: "Is automated posting allowed on Google Business Profile?", a: "Posting through Google's official API is allowed." },
@@ -338,7 +330,6 @@ module ApplicationHelper
         excerpt_long: "Home service businesses lose money in small, repeated ways: a missed call, a no-show, an invoice sent a week late. Home service business automation fixes these one at a time. Here is the order we'd tackle them in, starting with what pays back fastest.",
         read_time: "6 min",
         date: "8 Sep 2026", date_iso: "2026-09-08",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Checklist of home service tasks in the order to automate them",
         faq: [
         { q: "Do I need to replace my field service software?", a: "Usually not. Most automation sits on top of the tools you already use, through their APIs or simple connections." },
@@ -360,7 +351,6 @@ module ApplicationHelper
         excerpt_long: "If you're building a property app, MLS data is the foundation, and the RESO Web API is how most MLSs now share it. The API is the simple part. Access agreements, data replication and the differences between MLSs take most of the effort. Here is what to plan for.",
         read_time: "7 min",
         date: "26 Feb 2026", date_iso: "2026-02-26",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Listings flowing from an MLS through the RESO Web API into a property app",
         faq: [
         { q: "Is RETS still used?", a: "Some systems still run RETS feeds, but the industry has largely moved to the RESO Web API. Build new products on the Web API." },
@@ -383,7 +373,6 @@ module ApplicationHelper
         excerpt_long: "Investors who analyze every lead by hand can only look at a handful a day. Real estate deal analysis software takes an address and returns comps, a repair estimate and offer prices for each strategy, so you spend your time on the deals worth pursuing.",
         read_time: "6 min",
         date: "4 Jan 2026", date_iso: "2026-01-04",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Deal analysis screen showing comps and offer prices for four strategies",
         faq: [
         { q: "Does the AI decide the offer price?", a: "No. The offer comes from fixed formulas and your own assumptions." },
@@ -405,7 +394,6 @@ module ApplicationHelper
         excerpt_long: "Splitting one payment between several parties sounds simple until refunds, disputes and failed payouts arrive. Stripe Connect handles the regulated money movement, but your platform still has to know who is owed what at every moment. Here is how we build Stripe Connect split payments so the books balance without manual reconciliation.",
         read_time: "7 min",
         date: "28 Jun 2026", date_iso: "2026-06-28",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "One customer payment split between a seller, a service provider and the platform",
         faq: [
         { q: "Express or Custom accounts?", a: "Start with Express unless you need full control over onboarding and the seller experience." },
@@ -428,7 +416,6 @@ module ApplicationHelper
         excerpt_long: "Switching payment processors is usually driven by fees, features or a processor that's holding you back. The risk is real: a failed renewal or a lost transaction costs money and trust. A payment gateway migration done in stages avoids both. Here is the plan we follow.",
         read_time: "6 min",
         date: "26 Jan 2026", date_iso: "2026-01-26",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Payments moving from an old processor to a new one in stages",
         faq: [
         { q: "Will customers need to re-enter their cards?", a: "Usually not. If both processors support card data migration, saved cards move across securely." },
@@ -450,7 +437,6 @@ module ApplicationHelper
         excerpt_long: "A double booking looks like a small bug until it happens on your busiest morning. Two customers turn up for the same tee time, class or appointment, and your client has to apologize to one of them. Here is why it happens and how to prevent double booking for good.",
         read_time: "6 min",
         date: "20 Aug 2026", date_iso: "2026-08-20",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Two users trying to book the same slot, with only one confirmed",
         faq: [
         { q: "Is a database rule enough on its own?", a: "It stops the bad booking, but the user only learns at the final step that the slot is gone. Holds and locks give a much better experience under load." },
@@ -472,7 +458,6 @@ module ApplicationHelper
         excerpt_long: "When an old SaaS app starts failing under load, the instinct is to rewrite it from scratch. Big rewrites often run long, freeze new features and launch with new bugs. Legacy application modernization works better in slices: build the new system around the old one and move features across one by one while users keep working.",
         read_time: "6 min",
         date: "11 Sep 2026", date_iso: "2026-09-11",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "New platform gradually replacing parts of a legacy app behind one edge layer",
         faq: [
         { q: "Can we keep shipping features during the migration?", a: "Yes. New features are built on the new platform, which is one of the main reasons to move in slices rather than freezing work for a full rewrite." },
@@ -494,7 +479,6 @@ module ApplicationHelper
         excerpt_long: "FHIR EHR integration is now the standard way for new healthcare apps to read and write patient records. The standard is the easy part. The hard parts are getting access, deciding who owns each record, and keeping two systems in sync when real patients and staff use both. This guide covers what we plan for on every integration.",
         read_time: "7 min",
         date: "19 Jul 2026", date_iso: "2026-07-19",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Diagram of an app syncing appointments and notes with an EHR through FHIR",
         faq: [
         { q: "Is FHIR the same in every EHR?", a: "The core resources are the same, but supported resources, write permissions, extensions and the approval process differ by vendor." },
@@ -514,10 +498,9 @@ module ApplicationHelper
         category: "Healthcare & EHR",
         category_slug: "healthcare",
         excerpt_short: "Building software that touches patient data? The questions to ask a development vendor about BAAs, PHI flow, audit logs and access before you sign anything.",
-        excerpt_long: "If your software will store or process patient data, the team that builds it shapes your risk for years. Many vendors say \"HIPAA compliant\". Few can explain where patient data actually goes. These are the questions we would want a client to ask us, grouped by topic.",
+        excerpt_long: "If your software will store or process patient data, the team that builds it shapes your risk for years. Many vendors say they are compliant. Few can explain where patient data actually goes. These are the questions we would want a client to ask us, grouped by topic.",
         read_time: "6 min",
         date: "9 Jan 2026", date_iso: "2026-01-09",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Checklist of HIPAA-ready software questions next to a data flow diagram",
         faq: [
         { q: "Can we use ChatGPT or Claude with patient data?", a: "Only through a business plan or API where the provider signs a BAA, and only with the data you actually need." },
@@ -539,7 +522,6 @@ module ApplicationHelper
         excerpt_long: "New work arrives at most firms as an email with attachments, a web form, or a phone call. Someone reads it, types the details into the practice system, checks for conflicts, asks for what's missing and sends an engagement letter. Client intake automation does the reading and typing so your team can focus on the decisions.",
         read_time: "6 min",
         date: "14 Jun 2026", date_iso: "2026-06-14",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "New client email and documents being read into a firm's intake form for review",
         faq: [
         { q: "Will it work with our practice management software?", a: "If your software has an API or accepts imports, yes." },
@@ -562,7 +544,6 @@ module ApplicationHelper
         excerpt_long: "Accounting software already does the record-keeping. What still takes an accountant's time is the routine work around it: sorting transactions, matching receipts, chasing clients and preparing month-end. QuickBooks automation drafts that work on top of QuickBooks Online, and the accountant reviews instead of typing.",
         read_time: "6 min",
         date: "3 Nov 2026", date_iso: "2026-11-03",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Accountant approving drafted QuickBooks entries with notes on each one",
         faq: [
         { q: "Does this replace bookkeepers?", a: "No." },
@@ -584,7 +565,6 @@ module ApplicationHelper
         excerpt_long: "Most course businesses and training teams start on an off-the-shelf learning platform, and that's the right call. At some point the workarounds pile up. Here is how to tell when custom LMS development makes sense, what it involves, and how to move without losing anything.",
         read_time: "6 min",
         date: "18 Dec 2025", date_iso: "2025-12-18",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Comparison of an off-the-shelf LMS and a custom learning platform",
         faq: [
         { q: "Do we need SCORM support?", a: "Only if you use courses packaged by authoring tools, or enterprise clients require it." },
@@ -605,7 +585,6 @@ module ApplicationHelper
         excerpt_long: "Grading takes a huge share of a teacher's week. AI grading software promises to give it back, but grades affect students' futures, so the design matters more than the model. Here is what's safe to automate, what isn't, and how to build the review step properly.",
         read_time: "6 min",
         date: "29 Jun 2026", date_iso: "2026-06-29",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Teacher reviewing AI-drafted feedback against a grading rubric",
         faq: [
         { q: "Can AI tell if an essay was written by AI?", a: "Not reliably. Detection tools give false positives, especially for non-native writers." },
@@ -626,7 +605,6 @@ module ApplicationHelper
         excerpt_long: "Most studios start on a booking platform, and that's sensible. As the studio grows, owners notice the downsides: their brand sits inside someone else's app, clients see other studios nearby, and pricing has to fit the platform's options. Here is when a fitness studio booking app of your own makes sense.",
         read_time: "5 min",
         date: "23 Mar 2026", date_iso: "2026-03-23",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Branded studio app showing this week's classes and a book button",
         faq: [
         { q: "Can clients still book on the web, not just the app?", a: "Yes. The same booking system can power the app and a booking page on your website, so clients use whichever they prefer." },
@@ -647,7 +625,6 @@ module ApplicationHelper
         excerpt_long: "Studio owners know their rules by heart, but software needs every one of them written down. Unclear rules lead to angry clients and refunds. Before you build or configure class booking software, decide these rules. Here they are, with the questions to answer for each.",
         read_time: "6 min",
         date: "28 Feb 2026", date_iso: "2026-02-28",
-        image: "blogs/astechware_new_web_blog_2.webp",
         image_alt: "Class schedule with a full class, a waitlist and remaining class credits",
         faq: [
         { q: "Can different classes use different rules?", a: "Yes. A reformer class can have a stricter late-cancel window than a mat class." },
@@ -656,30 +633,39 @@ module ApplicationHelper
         integration_path: "/integrations/stripe",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
-      # Expert AI series (production-first, what agencies miss)
-      { slug: "ai-chatbot-death-spiral", path: -> { blog_show_path("ai-chatbot-death-spiral") }, title: "Why AI Chatbots Fail After Launch", category: "AI & Automation", category_slug: "ai-automation", excerpt_short: "Your AI chatbot launched at 95% accuracy. Two months later, customers are complaining. Why chatbots degrade and how to fix it with continuous improvement.", excerpt_long: "Agencies demo with curated data and have no plan for accuracy degradation. In production, user language evolves, edge cases accumulate, and model drift goes unnoticed until customers complain. We break down the chatbot death spiral—Week 1: 95% → Week 8: 60%—and the monitoring, feedback loops, and retraining strategies that actually keep production chatbots reliable.", read_time: "11 min", date: "6 Jul 2026", date_iso: "2026-07-06", image: "ahmad/repi-work.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "ai-cost-explosion", path: -> { blog_show_path("ai-cost-explosion") }, title: "How to Cut Runaway AI Costs", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "Your AI feature costs $50K/month. It should cost $8K. Smart model routing, caching, and token optimization without sacrificing quality.", excerpt_long: "Using GPT-4 for everything, no caching, and inefficient prompts burn budgets fast. We cover cost attribution, model tiering, semantic caching, prompt compression, and the math that gets legal tech from $40K to $16K—with real strategies you can apply this week.", read_time: "10 min", date: "4 Dec 2025", date_iso: "2025-12-04", image: "blogs/astechware-food-and-ai-ml.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "prompt-injection-security", path: -> { blog_show_path("prompt-injection-security") }, title: "Prompt Injection: How to Protect Your AI", category: "Governance & Compliance", category_slug: "governance-compliance", excerpt_short: "Your AI agent just emailed your entire customer database to an attacker. What prompt injection is and defense-in-depth that works.", excerpt_long: "Adversarial inputs, no output filtering, and agents with too many permissions create real incidents. We walk through types of prompt injection, input sanitization and output validation that work, privilege separation for agents, and how to red-team your own AI before someone else does.", read_time: "12 min", date: "29 Jul 2026", date_iso: "2026-07-29", image: "ahmad/3agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "rag-implementation-mistakes", path: -> { blog_show_path("rag-implementation-mistakes") }, title: "RAG Mistakes That Kill Accuracy", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "You gave your AI access to all your docs. It still makes things up. Bad chunking, wrong embeddings, and no re-ranking—and how to fix them.", excerpt_long: "Naive chunking, bad embeddings, and no confidence filtering lead to hallucinations despite 'having the data.' We cover chunking that preserves meaning, hybrid search, re-ranking with cross-encoders, and prompt engineering for RAG—plus when to use fine-tuning instead.", read_time: "11 min", date: "27 Apr 2026", date_iso: "2026-04-27", image: "blogs/turbo_astechware.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "agentic-ai-governance", path: -> { blog_show_path("agentic-ai-governance") }, title: "AI Agents Need Permissions and Approvals", category: "Governance & Compliance", category_slug: "governance-compliance", excerpt_short: "Your AI agent just deleted 10,000 records because a user said 'clean this up.' Scoped permissions, approval workflows, and audit trails that scale.", excerpt_long: "Agents with too many permissions and no approval workflows cause real damage. We outline the governance framework: scoped permissions, human-in-the-loop for critical actions, dry-run mode, confidence thresholds, rate limiting, audit logging, rollback, and testing for adversarial scenarios—with SOC 2 and HIPAA in mind.", read_time: "12 min", date: "25 Mar 2026", date_iso: "2026-03-25", image: "ahmad/whatsapp-agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "fine-tuning-vs-prompting", path: -> { blog_show_path("fine-tuning-vs-prompting") }, title: "Fine-Tuning vs Prompting: When Each Wins", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "Your legal AI costs $15K/month in API calls. A $80K fine-tuned model could pay for itself in 6 months. When and how to decide.", excerpt_long: "When prompting is enough versus when fine-tuning wins—domain-specific language, volume, accuracy plateaus, and cost. We include the ROI calculation, data requirements, LoRA vs full fine-tuning, and real examples: customer support, medical coding, and legal contract analysis with 10x cost reduction.", read_time: "10 min", date: "16 Sep 2026", date_iso: "2026-09-16", image: "blogs/astechware_new_web_blog_2.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "context-window-lost-in-middle", path: -> { blog_show_path("context-window-lost-in-middle") }, title: "Why Long Context Windows Miss Information", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "You have a 128K context window. Your AI still misses key info in the middle. The lost-in-the-middle problem and when RAG beats long context.", excerpt_long: "LLMs attend to start and end of context and underperform on the middle. We cover the research, when long context helps versus when RAG is better, the hybrid approach, and best practices for structuring prompts and retrieval so critical information isn't lost.", read_time: "10 min", date: "3 Jul 2026", date_iso: "2026-07-03", image: "blogs/startup_post_astechware.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "multimodal-ai-pitfalls", path: -> { blog_show_path("multimodal-ai-pitfalls") }, title: "Vision AI for Documents: What Goes Wrong", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "Your AI can 'see' images. So why does it keep missing the invoice total? Preprocessing, OCR-first pipelines, and structured output.", excerpt_long: "Wrong resolution, no fallback when vision fails, and ignoring token costs for images. We cover image preprocessing, when to use OCR then LLM, structured output prompting, and real pipelines for invoice processing, ID verification, and medical imaging—with cost and accuracy in mind.", read_time: "11 min", date: "11 Oct 2026", date_iso: "2026-10-11", image: "ahmad/repi-work.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "synthetic-data-trap", path: -> { blog_show_path("synthetic-data-trap") }, title: "The Synthetic Data Trap in AI Training", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "You trained your model on AI-generated data. Now it's worse. Model collapse, when synthetic data helps, and mixing strategies that work.", excerpt_long: "Synthetic data promises scale and privacy but model collapse is real—training on AI output degrades models. We cover when synthetic data works (augmentation, rare cases) versus when it fails, mix ratios, validation, and real case studies from customer support and image generation.", read_time: "10 min", date: "14 Apr 2026", date_iso: "2026-04-14", image: "blogs/astechware-food-and-ai-ml.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "testing-ai-systems", path: -> { blog_show_path("testing-ai-systems") }, title: "How to Test AI Systems Before Launch", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "Your AI passed all tests. Then it told a customer to 'go away.' Non-determinism, adversarial testing, and production monitoring as testing.", excerpt_long: "Traditional unit tests don't catch AI failures. We outline the AI testing framework: prompt regression testing, adversarial and jailbreak testing, evaluation metrics that matter, A/B testing in production, human evaluation, and monitoring as ongoing testing—with examples and tools.", read_time: "11 min", date: "29 Sep 2026", date_iso: "2026-09-29", image: "ahmad/3agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      # Buyer guides & how-to (SEO: best AI agent company, fractional engineering, LangGraph, HIPAA, support automation, production AI)
-      { slug: "how-to-evaluate-ai-agent-development-company-2026", path: -> { blog_show_path("how-to-evaluate-ai-agent-development-company-2026") }, title: "How to Choose an AI Development Company", category: "Industry Insights", category_slug: "industry-insights", excerpt_short: "Choosing the right AI agent development partner: production track record, governance, and what separates the best AI agent companies from demo shops.", excerpt_long: "Not all AI agent companies ship production systems. We break down how to evaluate vendors: proof of production deployments, governance and human-in-the-loop, cost and scaling behavior, and red flags that signal prototype-only teams. A practical checklist for finding the best AI agent company for your use case.", read_time: "9 min", date: "14 Mar 2026", date_iso: "2026-03-14", image: "ahmad/repi-work.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "what-to-look-for-hiring-fractional-engineering-team", path: -> { blog_show_path("what-to-look-for-hiring-fractional-engineering-team") }, title: "Hiring a Fractional Engineering Team", category: "Industry Insights", category_slug: "industry-insights", excerpt_short: "Fractional engineering teams extend your capacity without full-time hires. What to look for: ownership, communication, and production outcomes.", excerpt_long: "A great fractional engineering team acts as an extension of your team—same standards, clear ownership, and production-ready output. We cover what to look for when hiring: scope and milestones, communication cadence, tech stack fit, and how to tell if they ship or just advise. Plus red flags and how to structure the engagement for success.", read_time: "8 min", date: "16 Jan 2026", date_iso: "2026-01-16", image: "blogs/astechware_new_web_blog_2.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "building-production-ai-agents-langgraph-complete-guide", path: -> { blog_show_path("building-production-ai-agents-langgraph-complete-guide") }, title: "Building Production AI Agents With LangGraph", category: "Technical Deep Dives", category_slug: "technical-deep-dives", excerpt_short: "LangGraph development for real agents: state graphs, checkpoints, human-in-the-loop, and shipping beyond the tutorial.", excerpt_long: "LangGraph gives you stateful, multi-step agent workflows with cycles and branching—but tutorials stop at the happy path. We cover production LangGraph development: designing state graphs, checkpointing and persistence, error handling and retries, human-in-the-loop nodes, observability, and how we use it for support and triage agents that run in production.", read_time: "12 min", date: "10 Aug 2026", date_iso: "2026-08-10", image: "blogs/turbo_astechware.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "hipaa-compliant-ai-healthcare-companies-guide", path: -> { blog_show_path("hipaa-compliant-ai-healthcare-companies-guide") }, title: "HIPAA and AI: A Guide for Healthcare Teams", category: "Governance & Compliance", category_slug: "governance-compliance", excerpt_short: "HIPAA AI software requirements: BAA, minimum necessary, audit trails, and how to build AI that fits healthcare compliance.", excerpt_long: "Using AI on PHI means HIPAA applies. We outline what healthcare companies need for HIPAA-ready AI: BAAs with vendors, minimum necessary access, encryption and access controls, audit logging, and how to design agents and RAG so they don't leak or misuse PHI. Practical steps and common gaps that trigger findings.", read_time: "11 min", date: "2 Dec 2025", date_iso: "2025-12-02", image: "ahmad/whatsapp-agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "reduced-customer-support-tickets-90-percent-ai-agents", path: -> { blog_show_path("reduced-customer-support-tickets-90-percent-ai-agents") }, title: "How AI Agents Cut Support Tickets", category: "Case Studies", category_slug: "case-studies", excerpt_short: "AI customer support automation that actually reduces tickets: triage, deflection, and human handoff that scales.", excerpt_long: "We deployed AI agents for customer support that handle FAQs, triage, and escalation—reducing inbound tickets for one client. This case study covers the architecture: knowledge base, confidence thresholds, when to deflect vs escalate, and how we measured impact. What it takes to replicate AI customer support automation that doesn't frustrate users.", read_time: "9 min", date: "22 Apr 2026", date_iso: "2026-04-22", image: "ahmad/3agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "production-ai-vs-prototype-ai-why-projects-fail", path: -> { blog_show_path("production-ai-vs-prototype-ai-why-projects-fail") }, title: "Why Most AI Projects Never Reach Production", category: "AI & Automation", category_slug: "ai-automation", excerpt_short: "Production AI development is different from demos. Why most AI projects fail—and what it takes to ship systems that last.", excerpt_long: "Demos look great; production breaks. We explain the gap between prototype AI and production AI: reliability, cost at scale, governance, and maintenance. Why most AI projects fail after the pilot, and what production AI development actually requires—monitoring, human-in-the-loop, and treating AI as a product, not a one-off experiment.", read_time: "10 min", date: "1 Dec 2025", date_iso: "2025-12-01", image: "blogs/astechware-food-and-ai-ml.webp", author_name: "Ahmad Kamran", author_title: "Founder" },
-      # Case studies & existing posts
-      { slug: "modular-ai-agents-case-study", path: -> { blog_show_path("modular-ai-agents-case-study") }, title: "Modular AI Agents for Support and Outreach", category: "Case Studies", category_slug: "case-studies", excerpt_short: "Production-ready AI agents for support, voice, and sales outreach—built to plug into your stack with human handoff and full customization.", excerpt_long: "While tools like ChatGPT and Dialogflow excel at demos, real teams need AI that integrates into their tech stack, customizes for support and outreach flows, and maintains human handoff. A'sTechware built modular, production-ready agents for WhatsApp support, voice calls, and cold email that plug into any system and have been battle-tested across healthcare, real estate, and SaaS.", read_time: "8 min", date: "24 Jul 2026", date_iso: "2026-07-24", image: "ahmad/repi-work.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      # vestra-app-case-study redirects to /case-studies/vestra-payments (same project)
-      { slug: "whatsapp-voice-ai-agent-demo", path: -> { blog_show_path("whatsapp-voice-ai-agent-demo") }, title: "WhatsApp & Voice AI for Appointment Booking", category: "AI & Automation", category_slug: "ai-automation", excerpt_short: "Real-time AI agents for WhatsApp and voice that triage, book appointments, and escalate to humans when needed.", excerpt_long: "Healthcare and service businesses need 24/7 responsiveness without burning out staff. We built demo-ready AI agents for WhatsApp and voice that handle triage, appointment booking, and intelligent escalation—with human-in-the-loop so nothing falls through the cracks.", read_time: "5 min", date: "1 Sep 2026", date_iso: "2026-09-01", image: "ahmad/whatsapp-agent.jpeg", author_name: "Ahmad Kamran", author_title: "Founder" },
-      { slug: "a-laymans-guide-for-hiring-a-top-software-company-in-pakistan", path: -> { blog_show_path("a-laymans-guide-for-hiring-a-top-software-company-in-pakistan") }, title: "How to Hire a Software Company in Pakistan", category: "Industry Insights", category_slug: "industry-insights", excerpt_short: "Practical advice for non-technical founders on evaluating and selecting a software partner that can deliver.", excerpt_long: "Hiring the right software company is critical for product success. This guide walks through how to evaluate technical partners, what to look for in proposals and teams, and how to avoid common pitfalls when outsourcing development.", read_time: "8 min", date: "6 Apr 2026", date_iso: "2026-04-06", image: "blogs/top_software_company.webp", author_name: "Ahmad Kamran", author_title: "Founder" }
-    ].map { |article| with_blog_category(article) }
+    ].each_with_index.map { |article, index|
+      publish_on = blog_publish_date(index)
+      article.merge(
+        publish_on: publish_on.iso8601,
+        date_iso: publish_on.iso8601,
+        date: publish_on.strftime("%-d %b %Y"),
+        author_name: "Ahmad Kamran",
+        image: "blogs/covers/#{article[:category_slug]}.svg",
+        image_alt: "#{article[:category]} guide"
+      )
+    }.map { |article| with_blog_category(article) }
+  end
+
+  def blog_articles_list
+    blog_articles_catalog.select { |article| blog_article_published?(article) }
+  end
+
+
+  # First guide publishes on launch day, then three a week (launch day, +2 days, +4 days).
+  BLOG_LAUNCH_ON = Date.new(2026, 11, 29)
+
+  def blog_publish_date(index)
+    week, slot = index.divmod(3)
+    BLOG_LAUNCH_ON + (week * 7) + [0, 2, 4][slot]
+  end
+
+  def blog_article_published?(article)
+    raw = article[:publish_on].presence || article[:date_iso]
+    return false if raw.blank?
+
+    Date.iso8601(raw.to_s) <= Date.current
+  rescue ArgumentError, TypeError
+    false
   end
 
   def with_blog_category(article)
@@ -770,7 +756,7 @@ module ApplicationHelper
       },
       {
         title: "AI & automation",
-        description: "AI agents and workflows that read documents, answer calls and remove manual work.",
+        description: "AI that reads emails and documents, fills in your records and handles the follow-ups, so your team only checks the work.",
         icon: "fa-cogs",
         path: :ai_agent_development_path
       },
@@ -934,7 +920,7 @@ module ApplicationHelper
   # Find blog article hash by slug (for blogs#show). Returns nil if not found.
   def blog_article_by_slug(slug)
     return nil if slug.blank?
-    blog_articles_list.find { |a| a[:slug].to_s == slug.to_s }
+    blog_articles_catalog.find { |a| a[:slug].to_s == slug.to_s }
   end
 
   # Find blog article hash by path (e.g. for current post page). Returns nil if not found.
@@ -942,7 +928,7 @@ module ApplicationHelper
     return nil if path.blank?
     path_str = path.is_a?(String) ? path : url_for(path)
     norm = path_str.to_s.sub(/\Ahttps?:\/\/[^\/]+/, "").split("?").first
-    blog_articles_list.find { |a| a[:path].call.to_s.sub(/\Ahttps?:\/\/[^\/]+/, "").split("?").first == norm }
+    blog_articles_catalog.find { |a| a[:path].call.to_s.sub(/\Ahttps?:\/\/[^\/]+/, "").split("?").first == norm }
   end
 
   # Related articles (exclude current path), max 4
@@ -989,7 +975,7 @@ module ApplicationHelper
       "testing-ai-systems" => "Your AI passed every test, then failed with a customer. Non-determinism, adversarial testing, and production monitoring treated as ongoing testing.",
       "reduced-customer-support-tickets-90-percent-ai-agents" => "AI customer support automation that actually reduces tickets: triage, deflection and human handoff, with confidence thresholds that keep users happy.",
       "production-ai-vs-prototype-ai-why-projects-fail" => "Production AI development is different from demos. Why most AI projects fail after the pilot, and what it takes to ship systems that last in ops.",
-      "modular-ai-agents-case-study" => "Production-ready AI agents for support, voice and sales outreach, built to plug into your stack with human handoff and full customization options.",
+      "modular-ai-agents-case-study" => "AI agents for support and sales outreach that run every day with real customers, built to plug into your stack with human handoff.",
       "whatsapp-voice-ai-agent-demo" => "Real-time AI agents for WhatsApp and voice that triage, book appointments and escalate to humans when needed, with guardrails for service teams."
     }
     text = descriptions[slug].presence || article[:excerpt_short].to_s

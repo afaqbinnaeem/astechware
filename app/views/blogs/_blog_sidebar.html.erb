@@ -1,17 +1,5 @@
 <aside class="blog-sidebar">
   <div class="blog-sidebar-card mb-4">
-    <h3 class="h6 text-uppercase text-muted mb-3">Get AI &amp; engineering insights</h3>
-    <p class="small mb-3">Practical perspectives on production AI, platform engineering, and building systems that work.</p>
-    <form action="#" method="post" class="blog-newsletter-form">
-      <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-      <div class="mb-2">
-        <input type="email" name="email" class="form-control form-control-sm" placeholder="Your email" required aria-label="Email for newsletter">
-      </div>
-      <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill">Subscribe</button>
-    </form>
-  </div>
-
-  <div class="blog-sidebar-card mb-4">
     <h3 class="h6 text-uppercase text-muted mb-3">Popular articles</h3>
     <ul class="list-unstyled mb-0">
       <% blog_articles_list.first(5).each_with_index do |article, i| %>

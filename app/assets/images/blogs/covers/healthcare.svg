@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#143028"/>
+  <rect x="0" y="0" width="16" height="630" fill="#e1af3e"/>
+  <text x="72" y="250" fill="#e1af3e" font-family="Georgia, serif" font-size="28" letter-spacing="3">A&apos;STECHWARE</text>
+  <text x="72" y="360" fill="#ffffff" font-family="Georgia, serif" font-size="72">Healthcare</text>
+  <rect x="72" y="400" width="160" height="6" fill="#2f8f68"/>
+</svg>
