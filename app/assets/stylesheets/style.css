@@ -9876,11 +9876,13 @@ section#problems .row.g-4 {
 
   .review-feature-media {
     order: -1;
-    max-height: 260px;
-    aspect-ratio: 16 / 10;
-    max-width: 280px;
+    width: min(220px, 100%);
+    max-width: 220px;
+    max-height: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
     margin: 0 auto;
-    width: 100%;
+    justify-self: center;
   }
 
   .review-feature-quote {
@@ -9894,8 +9896,8 @@ section#problems .row.g-4 {
   }
 
   .review-feature-media {
-    max-width: 100%;
-    max-height: 220px;
+    max-width: min(220px, 100%);
+    max-height: none;
   }
 }
 
@@ -15208,13 +15210,9 @@ body:not(.home-page) :is(
     grid-template-columns: 1fr 1fr;
   }
 
-  body.home-page .review-feature-media {
-    max-height: 160px;
-  }
-
+  body.home-page .review-feature-media,
   body.home-page .review-feature-media img {
-    max-height: 160px;
-    object-fit: cover;
+    max-height: none;
   }
 
   body.home-page .text-center.mb-5 {
