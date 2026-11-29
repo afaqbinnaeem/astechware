@@ -1,7 +1,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "AI & Software Development Case Studies",
-    description: "Systems we've built and run for legal, healthcare, construction, logistics, real estate and fintech teams. Real production case studies, not demos.",
+    description: "Systems we've built and run for legal, healthcare, construction, logistics, real estate and fintech teams. Case studies of systems that run every day with real customers.",
     keywords: "case studies, construction software case study, logistics automation, legal tech case study, healthcare AI case study, real estate software, fintech payments, B2B SaaS"
   ) %>
 <% end %>
@@ -41,12 +41,13 @@
             </div>
           </div>
 
-          <div class="row g-4 track-lines-grid" id="caseStudiesGrid">
+          <div class="row g-4 track-lines-grid justify-content-center" id="caseStudiesGrid">
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="healthcare">
               <%= link_to case_study_path('medical-voice-ai'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">How we built HIPAA-ready voice booking and an AI scribe for a private clinic group</h3>
-                  <p class="mb-0 small text-muted">Healthcare</p>
+                  <span class="case-pill">Healthcare</span>
+                  <h3 class="h5 mb-2">Clinic booking and visit notes</h3>
+                  <p class="mb-0 small">A draft SOAP note in seconds, approved by the provider.</p>
                 </div>
               <% end %>
             </div>
@@ -54,8 +55,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="construction">
               <%= link_to case_study_path('construction-management-platform'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">How we built one platform for a contractor running three companies</h3>
-                  <p class="mb-0 small text-muted">Construction</p>
+                  <span class="case-pill">Construction</span>
+                  <h3 class="h5 mb-2">Construction platform with QuickBooks</h3>
+                  <p class="mb-0 small">Each company syncs to its own QuickBooks.</p>
                 </div>
               <% end %>
             </div>
@@ -63,8 +65,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="legal">
               <%= link_to case_study_path('flss-legal-process-serving'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">How we built a process serving platform that holds up in court</h3>
-                  <p class="mb-0 small text-muted">Legal</p>
+                  <span class="case-pill">Legal</span>
+                  <h3 class="h5 mb-2">Process serving software</h3>
+                  <p class="mb-0 small">GPS proof, affidavits and invoices in one system.</p>
                 </div>
               <% end %>
             </div>
@@ -72,8 +75,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="logistics">
               <%= link_to case_study_path('shoreline-waste-logistics'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Route planning and proof-of-service platform for Shoreline Waste</h3>
-                  <p class="mb-0 small text-muted">Logistics &amp; Field Service</p>
+                  <span class="case-pill">Logistics</span>
+                  <h3 class="h5 mb-2">Route and proof-of-service platform</h3>
+                  <p class="mb-0 small">Completion events can trigger billing automatically.</p>
                 </div>
               <% end %>
             </div>
@@ -81,8 +85,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="logistics">
               <%= link_to case_study_path('red-dragon-hvac'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Job photos turned into Google posts for an HVAC company</h3>
-                  <p class="mb-0 small text-muted">Logistics &amp; Field Service</p>
+                  <span class="case-pill">HVAC</span>
+                  <h3 class="h5 mb-2">Job photos to Google posts</h3>
+                  <p class="mb-0 small">The workflow requires only a text message.</p>
                 </div>
               <% end %>
             </div>
@@ -90,8 +95,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="real_estate">
               <%= link_to case_study_path('instashowing-real-estate'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Showing scheduling and offer management for real estate agents</h3>
-                  <p class="mb-0 small text-muted">Real Estate</p>
+                  <span class="case-pill">Real estate</span>
+                  <h3 class="h5 mb-2">Showing and offer platform</h3>
+                  <p class="mb-0 small">Faster offer to contract cycles.</p>
                 </div>
               <% end %>
             </div>
@@ -99,8 +105,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="real_estate fintech">
               <%= link_to case_study_path('ai-deal-analyzer'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">From property address to offer price in minutes</h3>
-                  <p class="mb-0 small text-muted">Real Estate</p>
+                  <span class="case-pill">Real estate</span>
+                  <h3 class="h5 mb-2">AI real estate deal analyzer</h3>
+                  <p class="mb-0 small">From a property address to an offer price in minutes.</p>
                 </div>
               <% end %>
             </div>
@@ -108,8 +115,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="fintech">
               <%= link_to case_study_path('vestra-payments'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Automated split payouts for a marketplace</h3>
-                  <p class="mb-0 small text-muted">Fintech</p>
+                  <span class="case-pill">Fintech</span>
+                  <h3 class="h5 mb-2">Marketplace split payments</h3>
+                  <p class="mb-0 small">Instant payouts rather than 3 to 5 day ACH waits.</p>
                 </div>
               <% end %>
             </div>
@@ -117,8 +125,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="fintech">
               <%= link_to case_study_path('zofi-cash-fintech'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Earned wage access app with automated repayment</h3>
-                  <p class="mb-0 small text-muted">Fintech</p>
+                  <span class="case-pill">Fintech</span>
+                  <h3 class="h5 mb-2">Earned wage access</h3>
+                  <p class="mb-0 small">Zero manual HR work across the advance to repayment lifecycle.</p>
                 </div>
               <% end %>
             </div>
@@ -126,8 +135,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="b2b_saas fintech">
               <%= link_to case_study_path('golfpay360-saas'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Tee-time booking and payments platform for golf courses</h3>
-                  <p class="mb-0 small text-muted">B2B SaaS</p>
+                  <span class="case-pill">B2B SaaS</span>
+                  <h3 class="h5 mb-2">Golf booking and payments</h3>
+                  <p class="mb-0 small">Shifted the majority of bookings from phone to web and app.</p>
                 </div>
               <% end %>
             </div>
@@ -135,8 +145,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="b2b_saas">
               <%= link_to case_study_path('word-of-mouth-modernization'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Modernizing a legacy platform without downtime</h3>
-                  <p class="mb-0 small text-muted">B2B SaaS</p>
+                  <span class="case-pill">B2B SaaS</span>
+                  <h3 class="h5 mb-2">Legacy platform modernization</h3>
+                  <p class="mb-0 small">Incremental cutovers with safe routing and rollback paths.</p>
                 </div>
               <% end %>
             </div>
@@ -144,8 +155,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="b2b_saas">
               <%= link_to case_study_path('restaurant-resource-rescue'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">Rescuing a restaurant supply marketplace&rsquo;s search and stability</h3>
-                  <p class="mb-0 small text-muted">B2B SaaS</p>
+                  <span class="case-pill">B2B SaaS</span>
+                  <h3 class="h5 mb-2">Marketplace search and stability rescue</h3>
+                  <p class="mb-0 small">Faster search results through dedicated indexing.</p>
                 </div>
               <% end %>
             </div>
@@ -153,8 +165,9 @@
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="b2b_saas">
               <%= link_to case_study_path('eventvesta-ai-marketing'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
-                  <h3 class="h5 mb-2">AI drafts for posts and ads, with approvals, for an events marketing team</h3>
-                  <p class="mb-0 small text-muted">B2B SaaS</p>
+                  <span class="case-pill">B2B SaaS</span>
+                  <h3 class="h5 mb-2">AI drafts for posts and ads</h3>
+                  <p class="mb-0 small">Post calendars and ad drafts in minutes instead of days.</p>
                 </div>
               <% end %>
             </div>

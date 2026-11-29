@@ -45,7 +45,7 @@ class IntegrationCatalog
         },
         {
           q: "Do you support QuickBooks Desktop?",
-          a: "We have shipped QuickBooks Online and QuickBooks Desktop. Desktop uses a different connector and conflict model than Online—we scope which edition you need in discovery."
+          a: "We have shipped QuickBooks Online and QuickBooks Desktop. Desktop uses a different connector and conflict model than Online. We scope which edition you need in discovery."
         },
         {
           q: "How long does a QuickBooks integration take?",
@@ -58,7 +58,7 @@ class IntegrationCatalog
       title: "Stripe & Stripe Connect Integration",
       meta_description: "Stripe and Stripe Connect engineering for marketplaces and booking platforms: split payouts, Stripe Terminal, idempotent webhooks, and ledger-first reconciliation.",
       intro: [
-        "We integrate Stripe and Stripe Connect where money movement has to stay correct under retries, out-of-order webhooks, and partial outages—not where a button charges a card once.",
+        "We integrate Stripe and Stripe Connect where money movement has to stay correct under retries, out-of-order webhooks, and partial outages, not where a button charges a card once.",
         "We have shipped Stripe Connect split payouts for a PropTech marketplace (owner, reserve, and platform fee splits at the point of transaction) and card-present Stripe Terminal flows on a multi-tenant golf booking platform.",
         "Both builds treat payments as ledger events: idempotency keys, webhook verification, and reconciliation queries instead of month-end spreadsheet fixes."
       ],
@@ -83,7 +83,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Do you implement Stripe Connect Standard, Express, or Custom?",
-          a: "We have shipped Stripe Connect Custom/Express patterns on marketplace platforms. The right account type depends on who owns onboarding UX and liability— we map that in discovery."
+          a: "We have shipped Stripe Connect Custom/Express patterns on marketplace platforms. The right account type depends on who owns onboarding UX and liability. We map that in discovery."
         },
         {
           q: "How do you prevent duplicate charges or split errors?",
@@ -109,7 +109,7 @@ class IntegrationCatalog
       meta_description: "Payment processor migration for booking and SaaS platforms: cut over online and card-present rails with reconciliation, webhooks, and idempotent charges.",
       intro: [
         "Processor migrations fail when teams treat them as a config swap instead of a money-state problem: open authorizations, saved payment methods, historical reconciliation, and in-flight subscriptions all have to land cleanly.",
-        "Our shipped payment work on GolfPay360—Stripe Terminal plus Clover and Square POS SDKs on a serverless booking stack—shows how we design rails, locks, and reconciliation so peak traffic does not double-charge.",
+        "Our shipped payment work on GolfPay360 (Stripe Terminal plus Clover and Square POS SDKs on a serverless booking stack) shows how we design rails, locks, and reconciliation so peak traffic does not double-charge.",
         "We have built multi-processor payment rails (including processor migrations and greenfield Stripe/Clover/Square integrations) with parallel-run cutover plans when you need them."
       ],
       use_cases: [
@@ -154,7 +154,7 @@ class IntegrationCatalog
       title: "Twilio SMS, Voice & AI Phone Agents",
       meta_description: "Twilio SMS, voice, and AI phone agent integration for clinics and home services: programmable voice, MMS ingestion, and telephony wired to your workflows.",
       intro: [
-        "We integrate Twilio where messaging or voice is part of a regulated or revenue-critical workflow—not as a one-off SMS alert bolted on at the end.",
+        "We integrate Twilio where messaging or voice is part of a regulated or revenue-critical workflow, not as a one-off SMS alert bolted on at the end.",
         "We have shipped Twilio programmable voice for HIPAA-ready clinic booking, MMS ingestion for HVAC technicians texting job photos, and Twilio SMS alerts on a real estate showing platform.",
         "Patterns include BAA-covered telephony paths, approval gates before public posts, and de-identified LLM layers when voice agents reason over clinical intent."
       ],
@@ -187,7 +187,7 @@ class IntegrationCatalog
         },
         {
           q: "Do you build conversational IVR or AI agents on Twilio?",
-          a: "We ship natural-language voice agents when latency and compliance constraints are designed first—deterministic fallbacks when models or carriers fail."
+          a: "We ship natural-language voice agents when latency and compliance constraints are designed first, with deterministic fallbacks when models or carriers fail."
         },
         {
           q: "Which regions do you support?",
@@ -206,7 +206,7 @@ class IntegrationCatalog
       intro: [
         "Construction and ops teams drown in subcontract PDFs, insurance certificates, and vendor bills that arrive in Outlook long before they belong in a job ledger.",
         "On the construction management platform we shipped, Microsoft 365 shared mailboxes feed vendor invoice ingestion matched to subcontracts, alongside QuickBooks Online sync per company.",
-        "The goal is email as an input channel with the same auditability as in-app records— not another inbox your PMs must search manually."
+        "The goal is email as an input channel with the same auditability as in-app records, not another inbox your PMs must search manually."
       ],
       use_cases: [
         "Shared mailbox ingestion that attaches vendor bills to the correct job and subcontract",
@@ -275,7 +275,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Do technicians need a mobile app?",
-          a: "No on Red Dragon HVAC—they text MMS photos. The pipeline handles ingestion, enrichment, and publishing after manager approval."
+          a: "No on Red Dragon HVAC. They text MMS photos. The pipeline handles ingestion, enrichment, and publishing after manager approval."
         },
         {
           q: "Can you publish to Facebook or Instagram too?",
@@ -344,7 +344,7 @@ class IntegrationCatalog
       intro: [
         "Healthcare integrations fail when teams treat FHIR like a REST CRUD exercise instead of a conflict, consent, and audit problem.",
         "We shipped bi-directional FHIR R4 sync with athenahealth on a HIPAA-ready voice booking and AI scribe platform: SMART on FHIR authorization, adapter patterns for other FHIR-capable EHRs, and clinical notes that require provider approval before they touch the chart.",
-        "We describe the platform as HIPAA-ready, not HIPAA compliant—your operational controls and BAAs still define compliance."
+        "We describe the platform as HIPAA-ready, not HIPAA compliant. Your operational controls and BAAs still define compliance."
       ],
       use_cases: [
         "Bi-directional appointment and availability sync between a patient-facing app and athenahealth",
@@ -367,7 +367,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Which EHR have you integrated in production?",
-          a: "athenahealth FHIR R4 bi-directionally on our private clinic project. Additional FHIR-capable EHRs are adapter implementations on the same integration layer—not greenfield rebuilds."
+          a: "athenahealth FHIR R4 bi-directionally on our private clinic project. Additional FHIR-capable EHRs are adapter implementations on the same integration layer, not greenfield rebuilds."
         },
         {
           q: "Is the integration HIPAA compliant?",
@@ -393,7 +393,7 @@ class IntegrationCatalog
       meta_description: "MLS and RESO Web API integration for real estate platforms: listing data in showing and offer workflows without retyping fields from the MLS.",
       intro: [
         "Showing and offer tools break when listing data is copied from MLS exports that are already stale.",
-        "On InstaShowing we integrated RESO Web API for MLS listing data alongside DocuSign offer flows and Twilio SMS alerts—one ledger for showings, feedback, and offers.",
+        "On InstaShowing we integrated RESO Web API for MLS listing data alongside DocuSign offer flows and Twilio SMS alerts: one ledger for showings, feedback, and offers.",
         "We use adapter patterns so different boards or RESO variants map into one internal listing model your scheduling UI can trust."
       ],
       use_cases: [
@@ -421,7 +421,7 @@ class IntegrationCatalog
         },
         {
           q: "Can you support non-RESO MLS feeds?",
-          a: "When a board exposes a documented API or RETS/RESO variant, we implement an adapter. Feasibility depends on the board's contractual and technical access—confirmed in discovery."
+          a: "When a board exposes a documented API or RETS/RESO variant, we implement an adapter. Feasibility depends on the board's contractual and technical access, confirmed in discovery."
         },
         {
           q: "How do you keep MLS data fresh?",

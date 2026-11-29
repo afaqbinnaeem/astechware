@@ -209,7 +209,7 @@ class RelatedLinks
     "hire-ai-engineers" => [
       { label: "AI agent development", path: :ai_agent_development_path },
       { label: "Machine learning engineering", path: :machine_learning_path },
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Clinic booking case study", path: -> { case_study_path("medical-voice-ai") } },
       { label: "Healthcare solutions", path: :industry_healthcare_path },
       { label: "Methodology", path: :methodology_path }
     ],
