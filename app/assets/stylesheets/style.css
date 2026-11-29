@@ -13863,6 +13863,11 @@ section#problems .row.g-4 {
     margin-left: auto;
     margin-right: auto;
   }
+
+  .hero-section .hero-word {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 .hero-eyebrow {
