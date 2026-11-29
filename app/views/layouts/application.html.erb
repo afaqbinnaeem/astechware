@@ -148,9 +148,7 @@
     <%# Nav, Slick, and Swiper init live in app/javascript/site_ui.js (turbo:load + before-cache). %>
 
     <%= yield :footer_script %>
-    <% if ENV["CHATBOT_NEW"].to_s.downcase == "true" %>
-      <%= render 'shared/chat_widget_new' %>
-    <% end %>
+    <%# AI consultant chatbot is hidden for now. Render shared/chat_widget_new to bring it back. %>
     <script>
     // Fallback toggle handler in case Stimulus doesn't load (re-bind on Turbo visits).
     // Guard so Turbo re-executing this body script does not stack document listeners.
