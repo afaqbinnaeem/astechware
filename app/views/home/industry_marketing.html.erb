@@ -1,0 +1,285 @@
+<% marketing_faq = [
+       { q: "Will you run our ads?", a: "No. We build the tools your team uses to plan, draft, launch and report on campaigns. Your team stays in charge of strategy and spend." },
+       { q: "Can it post without anyone checking?", a: "Only if you switch that on. By default every post and ad waits for approval." },
+       { q: "Can our clients see it under our brand?", a: "Yes. Portals and reports can carry your agency's name and logo." },
+       { q: "Which platforms do you connect to?", a: "Meta and Google Ads through their official APIs, plus Google Business Profile, Google Analytics, LinkedIn and most CRMs." },
+       { q: "Do we have to switch tools?", a: "No. We build around the tools you already use." }
+     ] %>
+
+<% content_for :head do %>
+  <% set_meta_tags(
+    title: "Marketing Automation for Agencies & Teams",
+    description: "We build AI tools that draft posts, ads and client reports for marketing teams and agencies, with approvals, so you ship more campaigns with the same team.",
+    keywords: "marketing automation, AI marketing tools, marketing agency automation, automated client reporting, social media automation, Meta ads automation, Google Ads automation, white-label marketing software"
+  ) %>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "Service",
+    "name" => "Marketing Automation for Agencies & Teams",
+    "url" => industry_marketing_url,
+    "description" => "We build AI tools that draft posts, ads and client reports for marketing teams and agencies, with approvals, so you ship more campaigns with the same team.",
+    "provider" => { "@id" => "https://astechware.com/#organization" },
+    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "serviceType" => "Marketing Automation",
+    "category" => "Marketing"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => marketing_faq.map { |item|
+      {
+        "@type" => "Question",
+        "name" => item[:q],
+        "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] }
+      }
+    }
+  }.to_json) %>
+  </script>
+<% end %>
+
+<div class="hero-section py-5 service-page-hero professional-services-hero industry-landing-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-7 text-start">
+        <h1 class="display-4 fw-bold mb-3" data-page-h1>
+          Software for marketing teams and agencies
+        </h1>
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
+          Posts, ads and client reports drafted by AI in your brand voice, with your team approving before anything goes live.
+        </p>
+        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+      </div>
+      <div class="col-12 col-lg-5 mt-4 mt-lg-0">
+        <div class="hero-industry-stage" aria-hidden="true">
+          <div class="hero-industry-slide is-active">
+            <%= render "shared/image_backdrop",
+                  variant: "soft",
+                  src: "home/hero-industries/marketing.webp",
+                  alt: "Marketing",
+                  loading: "eager" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections marketing-industry-page">
+
+  <section class="py-5 bg-white" id="problems">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <% [
+          "Client reports eat hours every month: numbers copied from Meta, Google Ads and Analytics into slides by hand.",
+          "Posts and ad copy get rebuilt from scratch for every client, channel and date.",
+          "Leads from ads sit in a form inbox for hours before anyone follows up.",
+          "Approvals live in email and Slack threads, so posts go out late or wrong.",
+          "Every new client means the same setup work all over again."
+        ].each do |problem| %>
+          <div class="col-12 col-md-6">
+            <div class="workflow-card p-4 h-100">
+              <p class="mb-0" style="line-height: 1.7;"><%= problem %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-we-build">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we build</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <ul class="service-page-list mb-0">
+            <li>AI drafts for posts and ad copy in each brand's voice, with approval before anything publishes</li>
+            <li>Scheduling to Facebook, Instagram, LinkedIn and Google Business Profile from one calendar</li>
+            <li>Meta and Google Ads campaign drafts with a short note on why that audience, budget and angle were picked</li>
+            <li>Client reports that build themselves from Meta, Google Ads, Analytics and your CRM</li>
+            <li>Instant lead follow-up by text and email, routed to the right person</li>
+            <li>Review requests and reply drafts</li>
+            <li>White-label client portals under your agency's name</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="calls-we-make">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Calls we make on purpose</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <% [
+          "Nothing publishes until a person approves it",
+          "Official Meta and Google APIs only, no shared logins or scraping",
+          "Ad accounts, data and code stay yours",
+          "Every AI draft keeps a note of why it chose that copy or audience"
+        ].each do |call| %>
+          <div class="col-12 col-md-6">
+            <div class="workflow-card p-4 h-100">
+              <h3 class="h6 mb-0"><%= call %></h3>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey track-lines-section" id="where-this-comes-from">
+    <%= render "shared/track_lines_background", tone: "white" %>
+    <div class="container track-lines-content">
+      <div class="row track-lines-grid">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Featured case study</h2>
+          <div class="workflow-card p-4 p-lg-5">
+            <h3 class="h5 mb-3">EventVesta: AI drafts for posts and ads, with approvals</h3>
+            <p class="mb-0" style="line-height: 1.7;">
+              An events marketing team was rebuilding posts and ads for every venue and date. We built drafts in the brand's voice, a calendar for scheduling, and campaign drafts for Meta and Google, with a person approving before anything goes live.
+            </p>
+            <p class="mt-4 mb-0">
+              <%= link_to "Read the case study", case_study_path("eventvesta-ai-marketing"), class: "fw-semibold ajax" %>
+              <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
+              <%= link_to "Red Dragon HVAC", case_study_path("red-dragon-hvac"), class: "fw-semibold ajax" %>
+              <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
+              <%= link_to "Word of Mouth", case_study_path("word-of-mouth-modernization"), class: "fw-semibold ajax" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="tools">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Tools we connect</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="workflow-card p-4 p-lg-5">
+            <ul class="mb-0 ps-3" style="line-height: 2;">
+              <li>Meta (Facebook and Instagram)</li>
+              <li>Google Ads</li>
+              <li>Google Business Profile</li>
+              <li>Google Analytics 4</li>
+              <li>LinkedIn</li>
+              <li>HubSpot</li>
+              <li>Twilio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="two-ways">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Two ways to work with us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Build it with our team</h3>
+            <p class="mb-3">We scope it, design it, build it, and put it into production. You get weekly demos, milestone-based payments, and full code ownership.</p>
+            <%= link_to "See our services", services_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h5 mb-3">Add an engineer to your team</h3>
+            <p class="mb-3">A dedicated engineer who works in your tools, backed by our senior team for code review and cover.</p>
+            <% if route_helper_defined?(:hire_dedicated_developers_path) %>
+              <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
+            <% else %>
+              <%= link_to "Book a 30-min call", contact_path, class: "service-card-link ajax" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%= render "blogs/niche_guides", category_slug: "marketing" %>
+
+  <section class="py-5 bg-white" id="faq">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">FAQ</h2>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="accordion marketing-industry-faq" id="marketingIndustryFaq">
+            <% marketing_faq.each_with_index do |item, idx| %>
+              <% collapse_id = "mktfaq#{idx + 1}" %>
+              <div class="accordion-item border rounded mb-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>"><%= item[:q] %></button>
+                </h3>
+                <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#marketingIndustryFaq">
+                  <div class="accordion-body"><%= item[:a] %></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="technical">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <div class="accordion" id="marketingTechnicalAccordion">
+            <div class="accordion-item border rounded">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#marketingTechnicalBody" aria-expanded="false" aria-controls="marketingTechnicalBody">
+                  For your technical team
+                </button>
+              </h2>
+              <div id="marketingTechnicalBody" class="accordion-collapse collapse" data-bs-parent="#marketingTechnicalAccordion">
+                <div class="accordion-body">
+                  <ul class="mb-0 ps-3" style="line-height: 1.8;">
+                    <li>Official Meta Graph and Google Ads APIs</li>
+                    <li>Background workers for scheduling and retries</li>
+                    <li>An approval queue with an audit log</li>
+                    <li>Per-client brand voice settings</li>
+                    <li>PostgreSQL</li>
+                    <li>React front end</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%= render "shared/hire_cta" %>
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+    </div>
+  </section>
+
+</div>

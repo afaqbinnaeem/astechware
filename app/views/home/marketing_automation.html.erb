@@ -1,0 +1,67 @@
+<% marketing_faqs = [
+     { q: "Will you run our ads?", a: "No. We build the tools your team uses to plan, draft, launch and report on campaigns. Your team stays in charge of strategy and spend." },
+     { q: "Can it post without anyone checking?", a: "Only if you switch that on. By default every post and ad waits for approval." },
+     { q: "Which platforms do you connect to?", a: "Meta and Google Ads through their official APIs, plus Google Business Profile, Google Analytics, LinkedIn and most CRMs." }
+   ] %>
+<% content_for :head do %>
+  <% set_meta_tags(
+    title: "AI Marketing Automation Services",
+    description: "Lead follow-up, review requests, Google profile posts, AI-drafted ads and one reporting dashboard, built around the tools your marketing team already uses.",
+    keywords: "marketing automation, AI marketing tools, lead follow-up, review requests, Google Business Profile, client reporting"
+  ) %>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "Service",
+    "name" => "Marketing automation",
+    "url" => marketing_automation_url,
+    "description" => "The repetitive parts of marketing, done by software: drafts, scheduling, follow-ups and reports, with a person approving what goes out.",
+    "provider" => { "@id" => "https://astechware.com/#organization" },
+    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "serviceType" => "Marketing Automation"
+  }.to_json) %>
+  </script>
+  <script type="application/ld+json">
+  <%= raw({
+    "@context" => "https://schema.org",
+    "@type" => "FAQPage",
+    "mainEntity" => marketing_faqs.map { |item| { "@type" => "Question", "name" => item[:q], "acceptedAnswer" => { "@type" => "Answer", "text" => item[:a] } } }
+  }.to_json) %>
+  </script>
+<% end %>
+<%= render "service_offering",
+  hero_class: "marketing-automation-hero",
+  page_class: "marketing-automation-service-page",
+  h1: "Marketing automation",
+  subtitle: "The repetitive parts of marketing, done by software: drafts, scheduling, follow-ups and reports, with a person approving what goes out.",
+  audiences: [
+    "Marketing teams posting across many channels",
+    "Agencies reporting to many clients",
+    "Local businesses that want more reviews and fewer missed leads"
+  ],
+  builds: [
+    "AI drafts for posts and ads, with approvals",
+    "Scheduling to Meta, LinkedIn and Google Business Profile",
+    "Client reports that build themselves",
+    "Instant lead follow-up by text and email",
+    "Review requests and reply drafts",
+    "Win-back messages to past customers"
+  ],
+  calls: [
+    ["Nothing publishes without approval", nil],
+    ["Official APIs only", "No shared logins."],
+    ["Your accounts stay yours", "Ads, data and code."]
+  ],
+  case_studies: [
+    ["AI drafts for posts and ads", "eventvesta-ai-marketing"],
+    ["Job photos to Google and Meta posts", "red-dragon-hvac"],
+    ["Review platform modernization", "word-of-mouth-modernization"]
+  ],
+  faqs: marketing_faqs,
+  faq_id: "marketingAutomationFaq",
+  related_services: [
+    [ai_agent_development_path, "fa-comments", "AI Agent Development"],
+    [api_integrations_path, "fa-plug", "Integrations, APIs & Data"],
+    [custom_software_path, "fa-code", "Custom Software"],
+    [machine_learning_path, "fa-cogs", "Machine Learning"]
+  ] %>

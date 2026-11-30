@@ -13,9 +13,10 @@
             <li><%= link_to "Custom Software, Web & Mobile", custom_software_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "MVP Development", mvp_development_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Platform Modernization", platform_modernization_path, class: "dropdown-item ajax" %></li>
-            <li><%= link_to "Integrations & APIs", api_integrations_path, class: "dropdown-item ajax" %></li>
+            <li><%= link_to "Integrations, APIs & Data", api_integrations_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Machine Learning", machine_learning_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "DevOps & Cloud", devops_engineering_path, class: "dropdown-item ajax" %></li>
+            <li><%= link_to "Marketing automation", marketing_automation_path, class: "dropdown-item ajax" %></li>
             <li><hr class="dropdown-divider"></li>
             <li><%= link_to "All services", services_path, class: "dropdown-item ajax" %></li>
           </ul>
@@ -34,6 +35,7 @@
             <% if route_helper_defined?(:industry_logistics_path) %>
               <li><%= link_to "Logistics & Field Service", industry_logistics_path, class: "dropdown-item ajax" %></li>
             <% end %>
+            <li><%= link_to "Marketing & agencies", industry_marketing_path, class: "dropdown-item ajax" %></li>
             <% if route_helper_defined?(:industry_home_services_path) %>
               <li><%= link_to "HVAC & Home Services", industry_home_services_path, class: "dropdown-item ajax" %></li>
             <% end %>
@@ -114,9 +116,10 @@
                 <li><%= link_to "Custom Software, Web & Mobile", custom_software_path, class: "ajax" %></li>
                 <li><%= link_to "MVP Development", mvp_development_path, class: "ajax" %></li>
                 <li><%= link_to "Platform Modernization", platform_modernization_path, class: "ajax" %></li>
-                <li><%= link_to "Integrations & APIs", api_integrations_path, class: "ajax" %></li>
+                <li><%= link_to "Integrations, APIs & Data", api_integrations_path, class: "ajax" %></li>
                 <li><%= link_to "Machine Learning", machine_learning_path, class: "ajax" %></li>
                 <li><%= link_to "DevOps & Cloud", devops_engineering_path, class: "ajax" %></li>
+                <li><%= link_to "Marketing automation", marketing_automation_path, class: "ajax" %></li>
                 <li><%= link_to "All services", services_path, class: "ajax" %></li>
               </ul>
             </li>
@@ -134,6 +137,7 @@
                 <% if route_helper_defined?(:industry_logistics_path) %>
                   <li><%= link_to "Logistics & Field Service", industry_logistics_path, class: "ajax" %></li>
                 <% end %>
+                <li><%= link_to "Marketing & agencies", industry_marketing_path, class: "ajax" %></li>
                 <% if route_helper_defined?(:industry_home_services_path) %>
                   <li><%= link_to "HVAC & Home Services", industry_home_services_path, class: "ajax" %></li>
                 <% end %>

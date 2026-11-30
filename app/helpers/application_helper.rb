@@ -16,6 +16,7 @@ module ApplicationHelper
     "edtech" => { name: "Education technology", path: "/solutions/education-technology" },
     "fitness" => { name: "Fitness studios", path: "/solutions/fitness-studios" },
     "wholesale" => { name: "Wholesale distribution", path: "/solutions/wholesale-distribution" },
+    "marketing" => { name: "Marketing teams & agencies", path: "/solutions/marketing" },
     "general" => { name: "General", path: "/services" }
   }.freeze
 
@@ -926,6 +927,8 @@ module ApplicationHelper
       "custom-software" => "Custom Software, Web & Mobile",
       "mvp-development" => "MVP Development",
       "api-integrations" => "API & Integrations",
+      "marketing" => "Marketing",
+      "marketing-automation" => "Marketing Automation",
       "integrations" => "Integrations",
       "devops-engineering" => "DevOps Engineering",
       "ai-agents" => "AI Agents",

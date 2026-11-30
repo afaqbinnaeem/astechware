@@ -2,7 +2,7 @@
   home_faq = [
     {
       q: "What industries do you work with?",
-      a: "Mainly legal, healthcare, construction and logistics, and we also build for real estate, fintech, HVAC and home services, B2B SaaS, wholesale distribution and fitness studios. If your industry isn't listed, we still build custom software, web and mobile apps, automation and AI for it."
+      a: "Mainly legal, healthcare, construction, logistics and marketing, and we also build for real estate, fintech, HVAC and home services, B2B SaaS, wholesale distribution and fitness studios. If your industry isn't listed, we still build custom software, web and mobile apps, automation and AI for it."
     },
     {
       q: "Do we have to switch software?",
@@ -36,7 +36,7 @@
 %>
 <% set_meta_tags(
   title: "AI Development Company & Automation Agency",
-  description: "We build software, web and mobile apps, and automation for legal, healthcare, construction and logistics teams in the US, UK, Canada and Australia. You own the code.",
+  description: "We build software and automation for legal, healthcare, construction, logistics and marketing teams in the US, UK, Canada and Australia. You own the code.",
   keywords: "AI development company, automation agency, custom software, legal tech, healthcare software, construction software, logistics automation, milestone delivery"
 ) %>
 <% content_for :carousel_libraries, "slick" %>
@@ -48,7 +48,7 @@
     "@type" => "WebSite",
     "name" => "A'sTechware",
     "url" => home_base,
-    "description" => "We build software, web and mobile apps, and automation for legal, healthcare, construction and logistics teams in the US, UK, Canada and Australia. You own the code.",
+    "description" => "We build software and automation for legal, healthcare, construction, logistics and marketing teams in the US, UK, Canada and Australia. You own the code.",
     "publisher" => { "@id" => "https://astechware.com/#organization" }
   }.to_json) %>
   </script>
@@ -58,10 +58,10 @@
     "@type" => "ProfessionalService",
     "name" => "A'sTechware",
     "url" => home_base,
-    "description" => "We build software, web and mobile apps, and automation for legal, healthcare, construction and logistics teams in the US, UK, Canada and Australia. You own the code.",
+    "description" => "We build software and automation for legal, healthcare, construction, logistics and marketing teams in the US, UK, Canada and Australia. You own the code.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "knowsAbout" => ["Custom Software", "Workflow Automation", "AI Agents", "API Integrations", "Legal Tech", "Healthcare AI", "Construction Software", "Logistics Automation"],
+    "knowsAbout" => ["Custom Software", "Workflow Automation", "AI Agents", "API Integrations", "Marketing automation", "Legal Tech", "Healthcare AI", "Construction Software", "Logistics Automation"],
     "aggregateRating" => {
       "@type" => "AggregateRating",
       "ratingValue" => "5.0",
@@ -93,7 +93,8 @@
   { key: "construction", label: "Construction", src: "home/hero-industries/construction.webp" },
   { key: "logistics", label: "Logistics", src: "home/hero-industries/logistics.webp" },
   { key: "real-estate", label: "Real estate", src: "home/hero-industries/real-estate.webp" },
-  { key: "field-service", label: "Field service", src: "home/hero-industries/field-service.webp" }
+  { key: "field-service", label: "Field service", src: "home/hero-industries/field-service.webp" },
+  { key: "marketing", label: "Marketing", src: "home/hero-industries/marketing.webp" }
 ] %>
 <div class="hero-section py-5">
   <div class="container">
@@ -182,14 +183,15 @@
         We build for any industry. These are the ones where we&apos;ve done the most work.
       </p>
     </div>
-    <div class="row g-3 justify-content-center branch-lines-grid">
+    <div class="row g-3 justify-content-center branch-lines-grid industry-primary-row">
       <% [
         ["Legal", "Intake, dispatch, affidavits and invoicing.", industry_legal_path],
         ["Healthcare & private clinics", "Online booking, reminders and an AI scribe that drafts visit notes for the provider to sign, synced with your EHR.", industry_private_clinics_path],
         ["Construction", "Estimates from plan PDFs, subcontracts and QuickBooks.", industry_construction_path],
-        ["Logistics & field service", "Routes, photo proof and billing when a stop is done.", industry_logistics_path]
+        ["Logistics & field service", "Routes, photo proof and billing when a stop is done.", industry_logistics_path],
+        ["Marketing teams & agencies", "Posts, ads and client reports drafted by AI, approved by your team.", industry_marketing_path]
       ].each do |title, text, path| %>
-        <div class="col-6 col-lg-3 d-flex branch-lines-card">
+        <div class="col-6 d-flex branch-lines-card">
           <%= link_to path, class: "text-decoration-none text-dark d-flex w-100 h-100 ajax" do %>
             <div class="build-system-card p-4 h-100 w-100 d-flex flex-column">
               <h3 class="h5 mb-2"><%= title %></h3>
@@ -330,7 +332,7 @@
       <div class="col-12 col-md-6">
         <div class="workflow-card p-4 h-100">
           <h3 class="h5 mb-3">Add an engineer to your team</h3>
-          <p class="mb-3">A dedicated AI, Python, React or Node.js engineer who works in your tools, backed by our senior team for code review and cover.</p>
+          <p class="mb-3">An engineer who joins your team, learns how the work really gets done, and builds the fixes in your tools. AI, data, cloud or full-stack, backed by our senior team for code review and cover.</p>
           <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
         </div>
       </div>
@@ -517,7 +519,7 @@
         <h2 class="heading-border home-about-heading mb-3 pb-3">About A&apos;sTechware</h2>
         <p class="mb-3">
           <%# [[AHMAD: exact registered name, e.g. "Astechware LLC"]] %>
-          A&apos;sTechware (AsTechware LLC) is a software and automation company led by founder Ahmad Kamran, with a team of 20–25 people. We build the systems behind legal, healthcare, construction and logistics businesses: the intake, scheduling, estimating, dispatch and billing work that usually eats up a team&apos;s day.
+          A&apos;sTechware (AsTechware LLC) is a software and automation company led by founder Ahmad Kamran, with a team of 20–25 people. We build the systems behind legal, healthcare, construction, logistics and marketing businesses: the intake, scheduling, estimating, dispatch and billing work that usually eats up a team&apos;s day.
         </p>
         <p class="mb-3">
           We build systems that run every day with real customers, connected to the tools our clients already use, and we stay with them after launch.

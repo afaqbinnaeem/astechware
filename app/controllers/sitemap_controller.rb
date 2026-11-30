@@ -64,6 +64,7 @@ class SitemapController < ApplicationController
       mvp_development_path
       api_integrations_path
       devops_engineering_path
+      marketing_automation_path
     ]
 
     named.filter_map do |helper|
@@ -88,6 +89,7 @@ class SitemapController < ApplicationController
       industry_private_clinics_path
       industry_fitness_studios_path
       industry_wholesale_distribution_path
+      industry_marketing_path
     ]
 
     named.filter_map do |helper|

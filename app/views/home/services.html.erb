@@ -10,9 +10,10 @@
        ["Custom software, web and mobile", custom_software_path],
        ["MVP development", mvp_development_path],
        ["Platform modernization", platform_modernization_path],
-       ["Integrations and APIs", api_integrations_path],
+       ["Integrations, APIs & Data", api_integrations_path],
        ["Machine learning", machine_learning_path],
        ["DevOps and cloud", devops_engineering_path],
+       ["Marketing automation", marketing_automation_path],
        ["Dedicated engineers", hire_dedicated_developers_path]
      ] %>
   <% services_list_items = hub.each_with_index.map do |(name, path), index|
@@ -60,9 +61,10 @@
         ["Custom software, web and mobile", ["Portals, dashboards and internal tools", "iOS and Android apps", "You own the code"], custom_software_path],
         ["MVP development", ["From an idea to a first version", "Design, build and test in milestones", "For founders, including non-technical ones"], mvp_development_path],
         ["Platform modernization", ["Fix slow or fragile systems", "Step by step, without downtime", "Weekly demos as we go"], platform_modernization_path],
-        ["Integrations and APIs", ["QuickBooks, Stripe, Twilio, Outlook and more", "Data moves without retyping", "Webhooks and error handling"], api_integrations_path],
+        ["Integrations, APIs & Data", ["QuickBooks, Stripe, Twilio, Outlook and more", "Data moves without retyping", "Webhooks and error handling"], api_integrations_path],
         ["Machine learning", ["Document reading and classification", "Predictions inside a workflow", "A person reviews what matters"], machine_learning_path],
         ["DevOps and cloud", ["Cloud setup and CI/CD", "Monitoring and alerts", "A security review before launch"], devops_engineering_path],
+        ["Marketing automation", ["Posts and ads drafted by AI, with approvals", "Client reports that build themselves", "Instant lead follow-up and review requests"], marketing_automation_path],
         ["Dedicated engineers", ["Add AI, web or mobile engineers to your team, backed by ours."], hire_dedicated_developers_path]
       ].each do |title, bullets, path| %>
         <div class="col-12 col-md-6 col-lg-3 d-flex">

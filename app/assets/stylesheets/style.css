@@ -1596,6 +1596,15 @@ nav.nav-inner {
   color: var(--text-color);
 }
 
+.workflow-card .hire-role-label {
+  font-family: var(--font-family);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: #6b7280;
+  margin: 0 0 0.75rem;
+}
+
 /* Industry "Problems we solve": centre a short last row (3 + 2) */
 section#problems .row.g-4 {
   justify-content: center;
@@ -15276,6 +15285,7 @@ body:not(.home-page) :is(
   #industries-we-serve .branch-lines-grid > [class*="col-"] {
     flex: 0 0 50%;
     max-width: 50%;
+    width: 50%;
   }
 
   #industries-we-serve .build-system-card {
@@ -15305,6 +15315,14 @@ body:not(.home-page) :is(
     max-width: 100%;
     flex-wrap: nowrap;
     justify-content: flex-start;
+  }
+}
+
+@media (min-width: 992px) {
+  #industries-we-serve .industry-primary-row > [class*="col-"] {
+    flex: 0 0 20%;
+    width: 20%;
+    max-width: 20%;
   }
 }
 

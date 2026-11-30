@@ -40,6 +40,9 @@ class HomeController < ApplicationController
   def api_integrations
   end
 
+  def marketing_automation
+  end
+
   def devops_engineering
   end
 
@@ -163,6 +166,9 @@ class HomeController < ApplicationController
   end
 
   def industry_wholesale_distribution
+  end
+
+  def industry_marketing
   end
 
   def privacy_policy

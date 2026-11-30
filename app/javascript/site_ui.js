@@ -127,6 +127,7 @@ const HERO_WORDS = [
   { text: "wholesalers", industry: "logistics" },
   { text: "field crews", industry: "field-service" },
   { text: "brokerages", industry: "real-estate" },
+  { text: "marketing teams", industry: "marketing" },
   { text: "ops teams", industry: "logistics" }
 ]
 const HERO_TYPE_MS = 70

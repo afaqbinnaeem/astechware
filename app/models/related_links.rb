@@ -47,6 +47,20 @@ class RelatedLinks
       { label: "FHIR / EHR", path: "/integrations/fhir-ehr" },
       { label: "DevOps engineering", path: :devops_engineering_path }
     ],
+    "services/marketing-automation" => [
+      { label: "Marketing teams and agencies", path: :industry_marketing_path },
+      { label: "EventVesta marketing drafts", path: -> { case_study_path("eventvesta-ai-marketing") } },
+      { label: "Red Dragon HVAC", path: -> { case_study_path("red-dragon-hvac") } },
+      { label: "AI agent development", path: :ai_agent_development_path },
+      { label: "Integrations and data", path: :api_integrations_path }
+    ],
+    "solutions/marketing" => [
+      { label: "Marketing automation", path: :marketing_automation_path },
+      { label: "EventVesta marketing drafts", path: -> { case_study_path("eventvesta-ai-marketing") } },
+      { label: "Red Dragon HVAC", path: -> { case_study_path("red-dragon-hvac") } },
+      { label: "Word of Mouth modernization", path: -> { case_study_path("word-of-mouth-modernization") } },
+      { label: "Home services", path: :industry_home_services_path }
+    ],
     "services/devops-engineering" => [
       { label: "Platform modernization", path: :platform_modernization_path },
       { label: "Word-of-mouth modernization", path: -> { case_study_path("word-of-mouth-modernization") } },
@@ -200,7 +214,7 @@ class RelatedLinks
       { label: "Custom software", path: :custom_software_path }
     ],
     "case-studies/eventvesta-ai-marketing" => [
-      { label: "B2B SaaS engineering", path: :industry_b2b_saas_path },
+      { label: "Marketing teams and agencies", path: :industry_marketing_path },
       { label: "AI agent development", path: :ai_agent_development_path },
       { label: "How we de-risk projects", path: :derisk_projects_path }
     ],

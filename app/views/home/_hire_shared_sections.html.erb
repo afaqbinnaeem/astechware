@@ -1,4 +1,12 @@
 <%# Locals: accordion_id — unique prefix for FAQ collapse ids %>
+<% hire_role_cards = [
+     ["Sits with your ops team, learns how the work really gets done, and builds the fixes inside your tools.", "Forward deployed engineer", "AI agent development", ai_agent_development_path],
+     ["Builds AI agents, document extraction and AI features into the product you already run.", "AI / LLM engineer", "AI agent development", ai_agent_development_path],
+     ["Builds models that sort, predict and flag, with a person reviewing the calls that matter.", "Machine learning engineer", "Machine learning", machine_learning_path],
+     ["Keeps data in sync across your tools and builds the pipelines and reports your team checks every day.", "Data engineer", "Integrations and data", api_integrations_path],
+     ["Sets up and runs your cloud on AWS, GCP or Azure: deployments, monitoring, backups and cost reviews.", "Cloud / DevOps engineer", "DevOps and cloud", devops_engineering_path],
+     ["Ships features in the Python, Node, React and mobile codebases you already have.", "Full-stack developer", "Custom software", custom_software_path]
+   ] %>
 <% hire_roles = [
      "AI / LLM engineer",
      "Automation engineer",
@@ -17,8 +25,20 @@
   <div class="container branch-lines-content">
     <div class="text-center mb-5">
       <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block branch-lines-heading">Roles we staff<span class="branch-lines-underline-ref" aria-hidden="true"></span></h2>
-      <p class="large-para mb-0">Dedicated engineers across AI, backend, frontend, mobile, and DevOps.</p>
+      <p class="large-para mb-0">Engineers who do the work, not just fill a seat. Each one is backed by our senior team for code review and cover.</p>
     </div>
+    <div class="row g-4 mb-5">
+      <% hire_role_cards.each do |work, label, link_label, path| %>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="workflow-card p-4 h-100 d-flex flex-column text-start">
+            <p class="mb-2"><%= work %></p>
+            <div class="hire-role-label"><%= label %></div>
+            <%= link_to link_label, path, class: "service-card-link ajax mt-auto" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <h3 class="text-center mb-3">Stacks we cover</h3>
     <div class="row g-3 justify-content-center branch-lines-grid">
       <% hire_roles.each do |role| %>
         <div class="col-6 col-md-4 col-lg-3 branch-lines-card">

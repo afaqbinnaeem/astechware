@@ -1,23 +1,24 @@
 <% api_faqs = [
      { q: "What if the other system is down?", a: "Changes queue up and retry, and you're alerted if it stays down." },
-     { q: "Do you use Zapier?", a: "For simple flows, sometimes. When it has to be reliable, we write the integration in code." }
+     { q: "Do you use Zapier?", a: "For simple flows, sometimes. When it has to be reliable, we write the integration in code." },
+     { q: "Can you pull all our data into one place for reporting?", a: "Yes. We sync each tool into one database on a schedule and build the dashboards on top, so the numbers match everywhere." }
    ] %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "API Integration Services",
-    description: "We connect QuickBooks, Stripe, Twilio, Outlook, EHRs, MLS data and your other tools so data flows automatically and nobody re-types anything.",
-    keywords: "API integrations, QuickBooks integration, EHR integration, webhook retries, payment integrations"
+    title: "API Integration & Data Pipeline Services",
+    description: "We connect QuickBooks, Stripe, EHRs, MLS data and your other tools, then build the data pipelines and reports that keep every number in sync across your business.",
+    keywords: "API integrations, QuickBooks integration, EHR integration, webhook retries, payment integrations, data pipelines, data engineering, reporting dashboards, data warehouse"
   ) %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "Service",
-    "name" => "Integrations and APIs",
+    "name" => "Integrations, APIs and data",
     "url" => api_integrations_url,
-    "description" => "Connect the tools you already use so data moves on its own, without retyping and without breaking when something goes down.",
+    "description" => "Connect the tools you already use so data moves on its own, lands in one place, and feeds reports your team can trust.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-    "serviceType" => "API Integrations"
+    "serviceType" => "API Integrations and Data Pipelines"
   }.to_json) %>
   </script>
   <script type="application/ld+json">
@@ -31,10 +32,10 @@
 <%= render "service_offering",
   hero_class: "api-integrations-hero",
   page_class: "api-integrations-service-page",
-  h1: "Integrations and APIs",
-  subtitle: "Connect the tools you already use so data moves on its own, without retyping and without breaking when something goes down.",
-  audiences: ["Teams retyping between systems", "SaaS products adding the integrations customers ask for", "Companies switching providers"],
-  builds: ["Two-way syncs (QuickBooks, EHRs, MLS, CRMs)", "Payment integrations", "Text and email messaging", "Webhooks with safe retries", "E-signature", "Booking calendar syncs"],
+  h1: "Integrations, APIs and data",
+  subtitle: "Connect the tools you already use so data moves on its own, lands in one place, and feeds reports your team can trust.",
+  audiences: ["Teams retyping between systems", "SaaS products adding the integrations customers ask for", "Companies switching providers", "Owners pulling reports by hand from several tools"],
+  builds: ["Two-way syncs (QuickBooks, EHRs, MLS, CRMs)", "Payment integrations", "Text and email messaging", "Webhooks with safe retries", "E-signature", "Booking calendar syncs", "Data pipelines into one database (Postgres, BigQuery or Snowflake)", "Reporting dashboards your team checks daily"],
   calls: [
     ["One source of truth for each record", nil],
     ["Every sync retries safely", "Nothing is created twice."],
