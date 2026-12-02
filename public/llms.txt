@@ -64,7 +64,7 @@ Founded in 2022 as AsTechware LLC (Wyoming, USA) with an engineering team in Lah
 ## Case studies (with URLs)
 
 - HIPAA-ready medical voice booking & AI scribe: https://astechware.com/case-studies/medical-voice-ai
-- FLSS legal process serving platform: https://astechware.com/case-studies/flss-legal-process-serving
+- Serva Legal process serving platform: https://astechware.com/case-studies/flss-legal-process-serving
 - Construction management platform (QuickBooks sync): https://astechware.com/case-studies/construction-management-platform
 - Shoreline waste logistics: https://astechware.com/case-studies/shoreline-waste-logistics
 - Red Dragon HVAC marketing automation: https://astechware.com/case-studies/red-dragon-hvac
@@ -76,6 +76,7 @@ Founded in 2022 as AsTechware LLC (Wyoming, USA) with an engineering team in Lah
 - Word-of-mouth legacy modernization: https://astechware.com/case-studies/word-of-mouth-modernization
 - Restaurant Resource marketplace rescue: https://astechware.com/case-studies/restaurant-resource-rescue
 - EventVesta AI marketing workflow: https://astechware.com/case-studies/eventvesta-ai-marketing
+- ATP Pilates booking and AI instructor: https://astechware.com/case-studies/atp-pilates-platform
 - Case studies index: https://astechware.com/case-studies
 
 ## Technology Stack & Roles

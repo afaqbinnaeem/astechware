@@ -33,6 +33,7 @@
               <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 case-filter-btn is-active" data-filter="all">All</button>
               <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="legal">Legal</button>
               <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="healthcare">Healthcare</button>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="health_fitness">Health &amp; Fitness</button>
               <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="construction">Construction</button>
               <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="logistics">Logistics &amp; Field Service</button>
               <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="real_estate">Real Estate</button>
@@ -42,12 +43,22 @@
           </div>
 
           <div class="row g-4 track-lines-grid justify-content-center" id="caseStudiesGrid">
+            <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="health_fitness">
+              <%= link_to case_study_path('atp-pilates-platform'), class: "text-decoration-none text-dark d-block h-100" do %>
+                <div class="case-study-tile-card p-4 h-100">
+                  <span class="case-pill">Health &amp; Fitness</span>
+                  <h3 class="h5 mb-2">ATP</h3>
+                  <p class="mb-0 small">Pilates booking app with an AI instructor.</p>
+                </div>
+              <% end %>
+            </div>
+
             <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="healthcare">
               <%= link_to case_study_path('medical-voice-ai'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
                   <span class="case-pill">Healthcare</span>
                   <h3 class="h5 mb-2">Clinic booking and visit notes</h3>
-                  <p class="mb-0 small">A draft SOAP note in seconds, approved by the provider.</p>
+                  <p class="mb-0 small">A claim-ready SOAP note, approved by the provider.</p>
                 </div>
               <% end %>
             </div>
@@ -66,7 +77,7 @@
               <%= link_to case_study_path('flss-legal-process-serving'), class: "text-decoration-none text-dark d-block h-100" do %>
                 <div class="case-study-tile-card p-4 h-100">
                   <span class="case-pill">Legal</span>
-                  <h3 class="h5 mb-2">Process serving software</h3>
+                  <h3 class="h5 mb-2">Serva Legal</h3>
                   <p class="mb-0 small">GPS proof, affidavits and invoices in one system.</p>
                 </div>
               <% end %>
@@ -77,7 +88,7 @@
                 <div class="case-study-tile-card p-4 h-100">
                   <span class="case-pill">Logistics</span>
                   <h3 class="h5 mb-2">Route and proof-of-service platform</h3>
-                  <p class="mb-0 small">Completion events can trigger billing automatically.</p>
+                  <p class="mb-0 small">Customer portal, messaging, and booking sync, alongside the routes.</p>
                 </div>
               <% end %>
             </div>

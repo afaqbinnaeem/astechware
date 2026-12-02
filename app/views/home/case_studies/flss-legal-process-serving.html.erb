@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          How we built a process serving platform that holds up in court
+          How we built Serva Legal, a process serving platform that holds up in court
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A Canadian process serving company asked us to replace their Gmail and spreadsheets operation with a real platform.
+          <%= link_to "Serva Legal", "https://serva.legal", target: "_blank", rel: "noopener noreferrer" %>, a Canadian process serving company, asked us to replace their Gmail and spreadsheets operation with a real platform.
         </p>
       </div>
     </div>
@@ -43,10 +43,10 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block flow-lines-heading">Who this was for and why it was hard<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
           <p class="large-para mb-3">
-            The client is a Canadian process serving company. Their business is physically delivering court documents (lawsuits, divorce filings, eviction orders) to the people named in them, on behalf of law firms. The product they sell is not the delivery itself. It is the <strong>proof</strong> of delivery in a form a Canadian court will accept.
+            The client is Serva Legal, a Canadian process serving company. Their business is physically delivering court documents (lawsuits, divorce filings, eviction orders) to the people named in them, on behalf of law firms. The product they sell is not the delivery itself. It is the <strong>proof</strong> of delivery in a form a Canadian court will accept.
           </p>
           <p class="large-para mb-3">
-            Their entire operation ran on Gmail for intake, Google Sheets for case tracking, Google Drive for documents, and 3,500 lines of Google Apps Script holding it together. The compounding problems were predictable: fields missed during manual PDF transcription, informal server notes that read badly when reproduced in affidavits, invoice errors that triggered disputes with law firms, and zero scalability for adding a second company to the same platform.
+            Their entire operation ran on Gmail for intake, Google Sheets for case tracking, Google Drive for documents, and a long Google Apps Script holding it together. The compounding problems were predictable: fields missed during manual PDF transcription, informal server notes that read badly when reproduced in affidavits, invoice errors that triggered disputes with law firms, and no way to add a second company to the same platform.
           </p>
           <p class="large-para mb-3">
             The brief was to replace all of it with a multi tenant SaaS so any process serving company in Canada could run their business on the same platform. The harder requirement, never stated this way but implicit in every conversation, was that the system had to be more legally defensible than the manual process it was replacing. Otherwise the upgrade would have been a downgrade.
@@ -58,10 +58,10 @@
         <div class="col-12 col-lg-5">
           <%= render "home/case_studies/at_a_glance",
             industry: "Legal services / process serving",
-            client: "Canadian process serving company",
+            client: "Serva Legal",
             country: "Canada",
-            what_we_built: "Multi-tenant process serving SaaS: intake, dispatch, GPS evidence, affidavits, DocuSign, invoicing",
-            integrations: "DocuSign, Gemini Pro (human review required)",
+            what_we_built: "Multi-tenant process serving SaaS: intake, automatic server assignment, AI route planning, zip-code service areas, skip trace, court services, GPS evidence, affidavits, DocuSign, invoicing",
+            integrations: "DocuSign, Gemini Pro (human review required), Stripe Connect, Mailgun",
             stack: "PostgreSQL RLS, WeasyPrint affidavits, encrypted S3" %>
         </div>
       </div>
@@ -107,7 +107,7 @@
           Court documents are not clean PDFs. They include scanned handwriting, multi page exhibits, inconsistent layouts across provinces, and jurisdiction specific formatting. Manually transcribing 30+ fields from each one was the original bottleneck.
         </p>
         <p class="large-para mb-4">
-          We use Gemini Pro to extract structured data from incoming court documents: firm name, file number, court name, court date, plaintiff, defendant, service type, target names, target addresses, documents to serve, and rush flag. The AI builds a complete draft case file in seconds. This is the obvious automation play and the easy part to get wrong.
+          We use Gemini Pro to extract structured data from incoming court documents: firm name, file number, court name, court date, plaintiff, defendant, service type, target names, target addresses, documents to serve, and rush flag. The AI builds a complete draft case file. This is the obvious automation play and the easy part to get wrong.
         </p>
         <p class="large-para mb-4">
           The wrong way to ship this is to let the extracted fields flow directly into the case record. AI document extraction is improving but it is not court grade. A misread address sends a server to the wrong house. A misread file number gets a case affiliated with the wrong matter. A misread defendant name puts the wrong person on an affidavit. These are not edge cases, they are weekly occurrences in any AI document parsing pipeline running over real world court documents.
@@ -140,7 +140,7 @@
           The first was to skip the approval step and let server notes flow directly to the affidavit. Faster, but it preserves the exact legal risk that made the manual workflow problematic.
         </p>
         <p class="large-para mb-3">
-          The second was to use AI to rewrite server notes into formal legal language automatically. Faster than human review, but it introduces a new failure mode: an AI rewritten note that subtly changes the factual content of what the server observed. In a process serving context, that is fabrication, and fabrication on an affidavit is a serious offense in Canadian courts.
+          The second was to use AI to rewrite server notes into formal legal language automatically. It skips the review, and it introduces a new failure mode: an AI rewritten note that subtly changes the factual content of what the server observed. In a process serving context, that is fabrication, and fabrication on an affidavit is a serious offense in Canadian courts.
         </p>
         <p class="large-para mb-3">
           The third was an admin approval queue with AI as an assistant, not a rewriter. The admin sees the raw note, the AI suggests a legally appropriate rephrasing for that note type, and the admin decides. The server&rsquo;s factual observation never changes. Only the language used to record it gets cleaned up, by a human who is accountable for it.
@@ -187,13 +187,13 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 5: jurisdiction logic is deterministic, not inferred</h2>
         <p class="large-para mb-4">
-          Canadian process serving spans multiple tax jurisdictions: Ontario charges 13% HST, Quebec charges 5% GST plus provincial sales tax, other provinces have their own rules, and US based law firms are taxed at 0%. An invoice that applies the wrong tax rule is a billing dispute and, in some cases, a compliance issue with the Canada Revenue Agency.
+          Canadian process serving spans multiple tax jurisdictions: Ontario charges HST, Quebec charges GST plus provincial sales tax, other provinces have their own rules, and US based law firms are not charged Canadian sales tax. An invoice that applies the wrong tax rule is a billing dispute and, in some cases, a compliance issue with the Canada Revenue Agency.
         </p>
         <p class="large-para mb-4">
           The shortcut would have been to ask an AI model to calculate the invoice from case data. AI is good at this kind of structured task right up until it isn&rsquo;t, and when it isn&rsquo;t, the failure mode is silent: a miscalculated tax line that nobody notices until a law firm flags it or an audit catches it.
         </p>
         <p class="large-para mb-4">
-          We took the opposite approach. Jurisdiction logic is deterministic Python code, not an AI call. Tax rates are encoded as rules tied to the law firm&rsquo;s billing address and the province where service was performed. Mileage is calculated from Google Maps&rsquo; actual driving route between the server&rsquo;s start point and the target address, not straight line distance. Photocopy charges are calculated per document from the case file. Rush surcharges are applied based on flags set at intake.
+          We took the opposite approach. Jurisdiction logic is deterministic Python code, not an AI call. Tax rates are encoded as rules tied to the law firm&rsquo;s billing address and the province where service was performed. Mileage is calculated from Google Maps&rsquo; actual driving route between the server&rsquo;s start point and the target address, not straight line distance. Photocopy charges are calculated per document from the case file. Rush surcharges are applied based on flags set at intake. Court addresses come from a seeded court book and are never guessed by the AI. Affidavits for Quebec use their own rendering.
         </p>
         <p class="large-para mb-4">
           The AI&rsquo;s role in the invoice flow is bounded: it can suggest line items based on case data when the admin is reviewing the invoice, but it cannot change a tax rate, modify a calculated charge, or push the invoice to the law firm. Calculation is code, AI is a suggestion layer, human approval is required before any invoice is sent.
@@ -210,7 +210,10 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What the platform looks like in production</h2>
         <p class="large-para mb-4">
-          A law firm emails court documents to an inbound address. The system parses the email, extracts attachments, and runs AI document parsing over the PDFs to build a draft case file in seconds. The admin reviews the case in a split screen UI, corrects anything wrong, and approves. The admin assigns process servers to target addresses. Servers see their assignments on a mobile interface, drive to the address, and log attempts with GPS, timestamp, and optional photo. Every server note passes through the admin approval queue before entering the official record.
+          A law firm emails court documents to an inbound address. The system parses the email, extracts attachments, and runs AI document parsing over the PDFs to build a draft case file. The admin reviews the case in a split screen UI, corrects anything wrong, and approves. The system assigns process servers to jobs based on location and availability. A zip-code lookup ties each post to the local service area page for that job&rsquo;s location. An AI route planner plans and orders each server&rsquo;s daily attempts. Servers see their assignments on a mobile interface, drive to the address, and log attempts with GPS, timestamp, and optional photo. Every server note passes through the admin approval queue before entering the official record.
+        </p>
+        <p class="large-para mb-4">
+          One file can hold several services, and those services can be mixed types. Each service shares the file&rsquo;s activity log: GPS, photos, documents, and a cost rollup. Each one is billable. Skip trace records the subject and aliases, what to find, and known addresses as leads, and an address can be handed to a linked serve. Court services are linked to a case and a courthouse, with tasks such as issue, file, obtain copies, and certify, and with file-by deadlines.
         </p>
         <p class="large-para mb-4">
           When service is confirmed, the system generates a sworn affidavit from court grade templates, pre populated with case data, attempt logs, and evidence. The affidavit goes through DocuSign in enforced order: server signs first, then commissioner. The signed PDF is emailed to the law firm. When service fails after the required number of attempts, the system generates a formal legal non service narrative from the approved attempt logs.
@@ -236,7 +239,12 @@
             <li><strong>Approval queue</strong> for all server notes before they become legal evidence</li>
             <li><strong>Server side timestamps</strong> on all attempt logs, device clocks recorded for reference only</li>
             <li><strong>GPS capture</strong> required at moment of logging, retroactive entry blocked</li>
-            <li><strong>Court grade affidavit generation</strong> from HTML/CSS templates via WeasyPrint</li>
+            <li><strong>Court grade affidavit generation</strong> from HTML/CSS templates via WeasyPrint, with Quebec-specific rendering</li>
+            <li><strong>Court addresses</strong> come from a seeded court book and are never guessed by the AI</li>
+            <li><strong>Automatic server assignment</strong> based on location and availability</li>
+            <li><strong>Zip-code lookup</strong> links each post to the local service area page for the job&rsquo;s location</li>
+            <li><strong>AI route planner</strong> plans and orders each server&rsquo;s daily attempts</li>
+            <li><strong>Skip trace and court services</strong> can sit on one file with other service types, sharing one activity log, and each service is billable</li>
             <li><strong>Enforced DocuSign signing order:</strong> server then commissioner, with audit trail</li>
             <li><strong>Deterministic invoice calculation:</strong> jurisdiction aware tax rules, actual route mileage from Google Maps, no AI in the calculation path</li>
             <li><strong>Audit logging</strong> on every state change with actor, timestamp, action, and prior value</li>
@@ -265,9 +273,9 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/gallery", slug: "flss-legal-process-serving" %>
+  <%= render "home/case_studies/gallery", slug: "flss-legal-process-serving", caption: "Serva Legal" %>
   <%= render "home/case_studies/client_quote", slug: "flss-legal-process-serving" %>
-  <%= render "home/case_studies/cta", blurb: "If you are building a legal operations platform or modernizing a regulated workflow off Gmail and spreadsheets, we offer a paid one week scoping call: architecture document, compliance and audit map, and a build plan you own." %>
+  <%= render "home/case_studies/cta", blurb: "If you are building a legal operations platform or modernizing a regulated workflow off Gmail and spreadsheets, we offer a paid scoping call: architecture document, compliance and audit map, and a build plan you own." %>
 
   <section class="py-4 bg-light-grey">
     <div class="container text-center">

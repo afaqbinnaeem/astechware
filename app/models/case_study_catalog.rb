@@ -11,9 +11,9 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "flss-legal-process-serving" => {
-      title: "Process Serving Software Platform",
-      description: "How we built a process serving platform that holds up in court: multi-tenant isolation, GPS evidence, affidavits, and human-approved AI intake.",
-      keywords: "process serving software, legal operations automation, process serving SaaS, legal software engineering, case study",
+      title: "Serva Legal Process Serving Platform",
+      description: "How we built Serva Legal, a process serving platform that holds up in court: multi-tenant isolation, GPS evidence, affidavits, and human-approved AI intake.",
+      keywords: "Serva Legal, process serving software, legal operations automation, process serving SaaS, legal software engineering, case study",
       quote_name: nil
     },
     "ai-deal-analyzer" => {
@@ -80,6 +80,12 @@ class CaseStudyCatalog
       title: "Construction Platform With QuickBooks Sync",
       description: "How we built one platform for a contractor running three companies: AI estimating, subcontracts, invoicing, and QuickBooks Online company sync.",
       keywords: "construction software, construction management platform, QuickBooks integration, subcontract automation, case study",
+      quote_name: nil
+    },
+    "atp-pilates-platform" => {
+      title: "ATP Pilates Booking & AI Instructor",
+      description: "How we built ATP's Pilates platform: clients book sessions in a React Native app, an AI instructor guides practice, and a Next.js dashboard runs the studio.",
+      keywords: "ATP, Pilates studio software, fitness booking app, AI instructor, React Native, Next.js, case study",
       quote_name: nil
     }
   }.freeze

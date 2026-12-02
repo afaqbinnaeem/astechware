@@ -40,7 +40,7 @@
             client: "GolfPay360",
             country: "United States",
             what_we_built: "Multi-tenant tee-time booking with distributed locking and POS payments",
-            integrations: "Clover/Square POS SDKs, Stripe Terminal (card present), Twilio Programmable Messaging",
+            integrations: "Clover/Square POS SDKs, Stripe Terminal (card present), Twilio Programmable Messaging, Linked2Pay (migrated from CardConnect, multi-merchant MIDs)",
             stack: "Next.js, AWS Lambda, DynamoDB" %>
         </div>
       </div>
@@ -72,7 +72,8 @@
           <li><strong>Distributed locking:</strong> Redis based Redlock ensures atomic booking operations across multiple server instances.</li>
           <li><strong>Edge optimized availability:</strong> CloudFront Functions serve tee sheet availability from the nearest edge location, reducing latency globally.</li>
           <li><strong>Architecture:</strong> Next.js (Frontend) &rarr; AWS Lambda &rarr; DynamoDB (NoSQL for sub millisecond lookups).</li>
-          <li><strong>Integrations:</strong> Clover/Square POS SDKs; Stripe Terminal for card present transactions; Twilio Programmable Messaging.</li>
+          <li><strong>Integrations:</strong> Clover/Square POS SDKs; Stripe Terminal for card present transactions; Twilio Programmable Messaging. Payments migrated from CardConnect to Linked2Pay, with multi-merchant (MID) support.</li>
+          <li><strong>Card vaulting:</strong> Cards are vaulted with a $1 authorize-and-void. Only payment tokens and the last 4 are stored, via webhook. No card data on our servers.</li>
           <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; strict per tenant isolation; JWT based RBAC.</li>
           <li><strong>AI features:</strong> Dynamic yield management suggests real time price surges/discounts using weather data and historical no show rates.</li>
         </ul>

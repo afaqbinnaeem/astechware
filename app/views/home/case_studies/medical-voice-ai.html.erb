@@ -6,7 +6,7 @@
           How we built hipaa-ready voice booking and an AI scribe for a private clinic group
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A US multi-location private clinic group came to us with a simple ask: let patients book appointments by voice, and give providers an AI scribe so they stop writing SOAP notes at 10pm.
+          A US multi-location private clinic group came to us with a simple ask: let patients book appointments by voice, and give providers an AI scribe so they stop writing SOAP notes in the evening.
         </p>
       </div>
     </div>
@@ -18,7 +18,7 @@
   <%= render "home/case_studies/in_short",
             problem: "The front desk could not handle call volume, providers wrote SOAP notes from memory, and scheduling data was scattered.",
             built: "Booking and an AI scribe, with the provider approving every note before it reaches the EHR.",
-            result: "A draft SOAP note in seconds, approved by the provider." %>
+            result: "A claim-ready SOAP note, approved by the provider." %>
 
   <section class="py-5 bg-white">
     <div class="container">
@@ -40,7 +40,7 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block flow-lines-heading">Who this was for and why it was hard<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
           <p class="large-para mb-3">
-            The client operates several private clinics in the US. Like most multi-location practices, they were drowning in three problems at once: a front desk that could not handle call volume during business hours and went dark after hours, providers spending an hour or more every evening writing SOAP notes from memory, and scheduling data scattered between spreadsheets, the EHR, and the front desk&rsquo;s heads.
+            The client operates several private clinics in the US. Like most private clinic groups, they were drowning in three problems at once: a front desk that could not handle call volume during business hours and went dark after hours, providers writing SOAP notes from memory every evening, and scheduling data scattered between spreadsheets, the EHR, and the front desk&rsquo;s heads.
           </p>
           <p class="large-para mb-3">
             They had tried point solutions. A booking widget that did not sync to their EHR. An answering service that took messages but could not book. A scribe tool that was not HIPAA eligible. Each one solved one slice and created two new sync problems.
@@ -49,7 +49,7 @@
             What they wanted was one system. Voice booking, web booking, provider dashboard, AI scribe, EHR sync, all in one place, HIPAA-ready, all auditable. What they needed was a partner who would not get them sued.
           </p>
           <p class="large-para mb-0">
-            We delivered the platform in two phases over eight weeks. This case study walks through the five decisions that mattered most.
+            We delivered the platform in two phases. This case study walks through the five decisions that mattered most.
           </p>
         </div>
         <div class="col-12 col-lg-5">
@@ -84,7 +84,7 @@
           The second approach was to skip the LLM entirely and build the voice agent as a deterministic dialogue tree. Safer, but it gives up the natural conversation that was the entire point. Patients calling a clinic do not say &ldquo;book appointment, provider Patel, Tuesday, 2pm.&rdquo; They say &ldquo;I&rsquo;m in a lot of pain and I really need to see someone before the weekend.&rdquo; A dialogue tree handles the first sentence and falls apart on the second.
         </p>
         <p class="large-para mb-3">
-          The third approach, the one we shipped, was a PHI de identification layer that sits between transcription and the LLM. Every transcript is scanned for patient identifiers, names matched against the patient database, dates of birth, phone numbers, addresses, MRNs, before any text leaves our infrastructure. Each identifier is replaced with an opaque token. The LLM sees &ldquo;[PATIENT A] called about a cracked tooth and wants an appointment before Friday.&rdquo; The LLM returns structured intent. Our server re associates the tokens after the response comes back. The mapping is stored in an encrypted server side session and never leaves the building.
+          The third approach, the one we shipped, was a PHI de identification layer that sits between transcription and the LLM. Every transcript is scanned for patient identifiers, names matched against the patient database, dates of birth, phone numbers, addresses, MRNs, before any text leaves our infrastructure. Each identifier is replaced with an opaque token. The LLM sees &ldquo;[PATIENT A] called about a sore throat and wants an appointment before Friday.&rdquo; The LLM returns structured intent. Our server re associates the tokens after the response comes back. The mapping is stored in an encrypted server side session and never leaves the building.
         </p>
         <p class="large-para mb-4">
           The compliance posture this gives us is simple to explain to an auditor: we can produce an API log for every LLM call ever made by the system, and prove that no patient identifier was in any of them. The de identification module is intentionally aggressive. A false positive (stripping a word that turned out not to be PHI) is harmless. A false negative is a violation. We tuned every threshold toward the conservative side.
@@ -107,7 +107,7 @@
           We do not do this. Audio chunks stream to the transcription service in real time and are discarded the moment the text comes back. We keep the transcript, encrypted, and the SOAP note, encrypted. We do not keep the audio.
         </p>
         <p class="large-para mb-4">
-          The reason is breach math. The blast radius of a leaked transcript is the words spoken in a visit. The blast radius of a leaked audio file is the words spoken in a visit plus the voiceprint of the patient and the provider. Voice biometric data is a separate, escalating category of risk under emerging US state privacy laws. Storing it created liability with no clinical upside, providers were not going to re listen to 200 visits a week.
+          The reason is breach math. The blast radius of a leaked transcript is the words spoken in a visit. The blast radius of a leaked audio file is the words spoken in a visit plus the voiceprint of the patient and the provider. Voice biometric data is a separate, escalating category of risk under emerging US state privacy laws. Storing it created liability with no clinical upside. Providers were not going to re listen to the visits.
         </p>
         <p class="large-para mb-0">
           A founder reading this might think we are being paranoid. The right framing is: every byte of PHI we store is a byte we have to defend in an audit and a byte that could end up in a breach disclosure letter. Asking &ldquo;do we actually need this?&rdquo; before storing anything is the difference between a platform that scales and a platform that becomes a liability.
@@ -134,7 +134,7 @@
           The other was to write the system prompt and the review workflow to make fabrication structurally hard, not just discouraged. This is what we shipped.
         </p>
         <p class="large-para mb-3">
-          The prompt the model receives is explicit: extract a SOAP note from the conversation, never infer clinical findings that were not stated, mark missing sections as &ldquo;Not discussed,&rdquo; mark anything uncertain as &ldquo;VERIFY.&rdquo; The output is parsed and any section flagged &ldquo;VERIFY&rdquo; is highlighted in the provider&rsquo;s review screen in a different color. Suggested ICD 10 codes are validated against the CMS code table locally before they are displayed, so the provider never sees a hallucinated code.
+          The prompt the model receives is explicit: extract a SOAP note from the conversation, never infer clinical findings that were not stated, mark missing sections as &ldquo;Not discussed,&rdquo; mark anything uncertain as &ldquo;VERIFY.&rdquo; The output is parsed and any section flagged &ldquo;VERIFY&rdquo; is highlighted in the provider&rsquo;s review screen in a different color. Suggested ICD-10 codes are validated against the CMS code table locally before they are displayed, so the provider never sees a hallucinated code. The note comes out claim-ready: a structured SOAP format with those validated ICD-10 codes, so an approved note is ready for billing and claims without rework.
         </p>
         <p class="large-para mb-3">
           The interface is the other half of the defense. Every generated note carries a persistent banner: &ldquo;AI generated. Review before saving.&rdquo; The note does not go to the EHR until the provider clicks approve. There is no auto push, no background sync, no &ldquo;approve all.&rdquo; Every note is a conscious decision.
@@ -223,7 +223,7 @@
           Patients call the clinic&rsquo;s phone number and speak to a voice agent that handles booking, rescheduling, cancellation, and general inquiries. After hours, calls drop into a queue that staff see the next morning, with full transcripts and intent summaries. Patients can also book through a web portal with multi factor authentication, and a chat interface for natural language requests.
         </p>
         <p class="large-para mb-4">
-          Providers see a daily timeline of appointments synced bi directionally with athenahealth. They tap to update status, manage availability, and open the scribe interface for documentation. The scribe records the visit, transcribes it, generates a draft SOAP note in seconds, and pushes the approved note to athenahealth via FHIR.
+          Providers see a daily timeline of appointments synced bi directionally with athenahealth. They tap to update status, manage availability, and open the scribe interface for documentation. The scribe records the visit, transcribes it, generates a claim-ready SOAP note, and pushes the approved note to athenahealth via FHIR.
         </p>
         <p class="large-para mb-4">
           Admins see clinic configuration, user management, audit log viewer, call analytics, and integration health. Everything is multi tenant and isolated at the database layer with Row Level Security, so adding the next clinic location is a configuration change, not a deployment.
@@ -242,11 +242,11 @@
         <p class="large-para mb-4">A few things we learned that are not obvious until you ship.</p>
         <div class="workflow-card p-4 p-lg-5">
           <ul class="mb-0 ps-3" style="line-height: 2;">
-            <li>The hardest part of a healthcare AI build is not the AI. It is the data flow. Spend the first week mapping every place patient data moves, and assume each one is a potential violation. The AI is the easy part once the data flow is clean.</li>
-            <li>Vendors will tell you they are ready for HIPAA. What you need is a signed BAA, in writing, naming the specific service you are using. A readiness claim with no BAA is not enough. We have seen launches delayed by weeks because a vendor&rsquo;s sales team promised something their legal team would not sign.</li>
-            <li>Build the audit log on day one, not week six. Retrofitting auditability into a system that was not designed for it is more work than starting over.</li>
+            <li>The hardest part of a healthcare AI build is not the AI. It is the data flow. Start by mapping every place patient data moves, and assume each one is a potential violation. The AI is the easy part once the data flow is clean.</li>
+            <li>Vendors will tell you they are ready for HIPAA. What you need is a signed BAA, in writing, naming the specific service you are using. A readiness claim with no BAA is not enough. We have seen launches stall because a vendor&rsquo;s sales team promised something their legal team would not sign.</li>
+            <li>Build the audit log before anything else. Retrofitting auditability into a system that was not designed for it is more work than starting over.</li>
             <li>Providers do not want a perfect AI scribe. They want a fast first draft they can edit. The product win is not accuracy, it is reducing the blank page problem. Aim for &ldquo;good enough that the provider would rather edit than start from scratch,&rdquo; not &ldquo;good enough to use without review.&rdquo;</li>
-            <li>Voice latency matters more than voice quality. A patient will tolerate a slightly robotic voice. They will hang up on a one second pause. Optimize the latency path before the voice path.</li>
+            <li>Voice latency matters more than voice quality. A patient will tolerate a slightly robotic voice. They will hang up on a pause. Optimize the latency path before the voice path.</li>
           </ul>
         </div>
       </div>
@@ -256,7 +256,7 @@
   <%= render "home/case_studies/gallery", slug: "medical-voice-ai" %>
   <%= render "home/case_studies/client_quote", slug: "medical-voice-ai" %>
 
-  <%= render "home/case_studies/cta", blurb: "If you are running a clinic, a digital health company, or a healthcare adjacent platform, we offer a paid one week scoping call: architecture document, compliance risk map, and a build plan you own whether or not you continue with us." %>
+  <%= render "home/case_studies/cta", blurb: "If you are running a private clinic, a digital health company, or a healthcare adjacent platform, we offer a paid scoping call: architecture document, compliance risk map, and a build plan you own whether or not you continue with us." %>
 
   <section class="py-4 bg-light-grey">
     <div class="container text-center">

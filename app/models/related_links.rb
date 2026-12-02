@@ -27,14 +27,14 @@ class RelatedLinks
       { label: "How we de-risk projects", path: :derisk_projects_path }
     ],
     "services/custom-software" => [
-      { label: "Canadian process serving case study", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
       { label: "Construction management platform", path: -> { case_study_path("construction-management-platform") } },
       { label: "MVP development", path: :mvp_development_path },
       { label: "Hire dedicated developers", path: :hire_dedicated_developers_path },
       { label: "GCC delivery model", path: :gcc_path }
     ],
     "services/mvp-development" => [
-      { label: "Canadian process serving case study", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
       { label: "InstaShowing real estate", path: -> { case_study_path("instashowing-real-estate") } },
       { label: "AI Deal Analyzer", path: -> { case_study_path("ai-deal-analyzer") } },
       { label: "Custom software, web & mobile", path: :custom_software_path },
@@ -91,7 +91,7 @@ class RelatedLinks
       { label: "Hire AI engineers", path: :hire_ai_engineers_path }
     ],
     "solutions/legal" => [
-      { label: "Canadian process serving case study", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
       { label: "DocuSign integration", path: "/integrations/docusign" },
       { label: "Custom software development", path: :custom_software_path },
       { label: "AI agent development", path: :ai_agent_development_path }
@@ -141,12 +141,13 @@ class RelatedLinks
     "solutions/education-technology" => [
       { label: "Custom software development", path: :custom_software_path },
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path },
-      { label: "Canadian process serving case study", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
       { label: "Machine learning engineering", path: :machine_learning_path }
     ],
     "solutions/fitness-studios" => [
       { label: "Custom software development", path: :custom_software_path },
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path },
+      { label: "ATP", path: -> { case_study_path("atp-pilates-platform") } },
       { label: "Stripe & payments", path: "/integrations/stripe" },
       { label: "Hire dedicated developers", path: :hire_dedicated_developers_path }
     ],
@@ -213,6 +214,11 @@ class RelatedLinks
       { label: "Platform modernization", path: :platform_modernization_path },
       { label: "Custom software", path: :custom_software_path }
     ],
+    "case-studies/atp-pilates-platform" => [
+      { label: "Fitness studios", path: :industry_fitness_studios_path },
+      { label: "AI agent development", path: :ai_agent_development_path },
+      { label: "Custom software development", path: :custom_software_path }
+    ],
     "case-studies/eventvesta-ai-marketing" => [
       { label: "Marketing teams and agencies", path: :industry_marketing_path },
       { label: "AI agent development", path: :ai_agent_development_path },
@@ -275,7 +281,7 @@ class RelatedLinks
     ],
     "integrations/docusign" => [
       { label: "Legal tech engineering", path: :industry_legal_path },
-      { label: "Canadian process serving case study", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
       { label: "Real estate solutions", path: :industry_real_estate_path }
     ],
     "integrations/fhir-ehr" => [

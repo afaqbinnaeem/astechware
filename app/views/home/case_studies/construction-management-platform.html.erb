@@ -46,13 +46,13 @@
             The client is a Las Vegas general contractor operating three companies: a general contracting firm (commercial and residential), a metal fabrication shop, and a new residential custom homes company. One person, one estimator, three different business entities with different estimate formats, different contract templates, different QuickBooks accounts, and different insurance requirements.
           </p>
           <p class="large-para mb-3">
-            Their entire operation ran on a mix of PDF templates, an existing project management tool they&rsquo;d outgrown, QuickBooks, Outlook inboxes, and an AI note taking app for site walks. The compounding problems were predictable: invoice and subcontract numbers duplicating across companies and confusing QuickBooks, cost codes multiplying into hundreds of near duplicates with nobody picking the right one, manual PDF generation for every contract, no connection between the estimate that won the job and the subcontracts that executed it, and zero visibility into which line items had been assigned to which subcontractor.
+            Their entire operation ran on a mix of PDF templates, an existing project management tool they&rsquo;d outgrown, QuickBooks, Outlook inboxes, and an AI note taking app for site walks. The compounding problems were predictable: invoice and subcontract numbers duplicating across companies and confusing QuickBooks, cost codes multiplying into near duplicates with nobody picking the right one, manual PDF generation for every contract, no connection between the estimate that won the job and the subcontracts that executed it, and zero visibility into which line items had been assigned to which subcontractor.
           </p>
           <p class="large-para mb-3">
             The brief was to build a platform where the entire lifecycle, from a site walk to a paid subcontractor, runs through one system, with each company&rsquo;s data fully isolated and its own numbers, branding, and legal terms applied automatically. The harder requirement, stated plainly by the client on day one, was that the system had to prevent the numbering and cost code chaos that had plagued every other tool they had tried. Simple, he said, is better.
           </p>
           <p class="large-para mb-0">
-            We delivered the platform over a focused 35 day build with a 5 day testing buffer. Three companies, five modules (estimator, subcontracts, invoices, payments, photos), integrations with QuickBooks Online and Microsoft Outlook, and an AI powered estimator that reads construction plans and site walk notes.
+            We delivered one platform for the three companies. 14 modules (estimator, subcontracts, invoices, payments, photos, documents, cost codes, AP inbox, bid inbox, schedule, invoice automation, site QR, piece workers, and user management), integrations with QuickBooks Online and Microsoft Outlook, and an AI powered estimator that reads construction plans and site walk notes.
           </p>
         </div>
         <div class="col-12 col-lg-5">
@@ -60,8 +60,8 @@
             industry: "Construction",
             client: "Las Vegas general contractor running three companies",
             country: "United States",
-            what_we_built: "Multi-company construction management platform with company toggle, AI estimating, subcontracts, invoices, payments, photos",
-            integrations: "QuickBooks Online, Microsoft Outlook, Stripe Connect",
+            what_we_built: "Multi-company construction platform: AI estimating, subcontracts, invoices, payments, photos, documents, cost codes, AP inbox, bid inbox, schedule, invoice automation, site QR, piece workers, and user management",
+            integrations: "QuickBooks Online (invoice and bill push on approval), Microsoft Outlook, Stripe ACH",
             stack: "Next.js, NestJS, PostgreSQL with Prisma, BullMQ, Puppeteer PDFs, S3" %>
         </div>
       </div>
@@ -104,7 +104,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 2: the AI builds the estimate skeleton, the estimator sets the prices</h2>
         <p class="large-para mb-4">
-          Construction estimating is not a data entry problem. It is a judgment problem. A general contractor walks a site, takes notes, reviews plans, talks to subcontractors, and produces a division by division cost estimate from experience. No document the contractor uploads contains the prices. The plans show what the building needs. The sub bids show what the trades will charge. The contractor&rsquo;s experience fills in the rest.
+          Construction estimating is not a data entry problem. It is a judgment problem. A general contractor walks a site, takes notes, reviews plans, talks to subcontractors, and produces a division by division cost estimate from experience. A plan set does not contain his prices. The plans show what the building needs. The sub bids show what the trades will charge. The contractor&rsquo;s experience fills in the rest.
         </p>
         <p class="large-para mb-4">
           The original spec described an AI estimator that would scan architectural drawings and generate cost estimates from Las Vegas market rates. After studying the client&rsquo;s actual estimates, site walk notes, and plan sets, we realized this was the wrong product. The prices are not in the documents. They are in the contractor&rsquo;s head and in the sub bids that come in over email. An AI that guesses prices produces estimates the contractor cannot trust.
@@ -113,10 +113,25 @@
           We built the AI to do what it is actually good at: turning messy, unstructured input into a structured estimate skeleton.
         </p>
         <p class="large-para mb-4">
-          The contractor uploads whatever he has: site walk notes from an AI transcription app, a rough floor plan sketch, or a full 60 page architectural plan set. The system extracts text from digital PDFs, detects scanned documents and routes them through OCR, scores every page on data density using structural signals, and distills the kept pages down to schedule tables, area calculations, and quantity takeoffs. The distilled data goes to a capable AI model in small token budgeted batches, merged afterward with deduplication so the model stays accurate on each chunk.
+          The contractor uploads whatever he has: site walk notes from an AI transcription app, a rough floor plan sketch, or a full architectural plan set. The system extracts text from digital PDFs, detects scanned documents and routes them through OCR, scores every page on data density using structural signals, and distills the kept pages down to schedule tables, area calculations, and quantity takeoffs. The distilled data goes to a capable AI model in small token budgeted batches, merged afterward with deduplication so the model stays accurate on each chunk.
         </p>
         <p class="large-para mb-4">
-          The AI produces grouped line items with descriptions, scope narratives written in professional estimating language, quantities pulled from the documents where clearly stated, and cost code tags from a controlled master list. It never guesses a quantity it cannot find. It never generates a price. Every line lands in a review step where the estimator confirms or corrects before entering the pricing grid.
+          Drawings are mostly tables, and that structure is lost when a page is read as plain text. Those pages are read visually, so the items and quantities come off the sheet as drawn.
+        </p>
+        <p class="large-para mb-4">
+          The AI produces grouped line items with descriptions, scope narratives written in professional estimating language, quantities pulled from the documents where clearly stated, and cost code tags from a controlled master list. It never guesses a quantity it cannot find. It does not invent a price. Every line lands in a review step where the estimator confirms or corrects before entering the pricing grid.
+        </p>
+        <p class="large-para mb-4">
+          On documents, invoices, and subcontracts, the AI proposes a cost code and shows its reasoning. The estimator confirms or overrides one line, or confirms all.
+        </p>
+        <p class="large-para mb-4">
+          Estimate lines are priced from the company&rsquo;s own price book. The cost code is the first filter, then a semantic match within that code, including client specific rates. Each match carries a confidence flag. The estimator keeps final control.
+        </p>
+        <p class="large-para mb-4">
+          An estimate can also start from bids that are already priced. Import priced PDF pulls the line items from one or more priced bid PDFs into one estimate, locks the client prices, and works the internal cost backwards.
+        </p>
+        <p class="large-para mb-4">
+          Fabrication estimates keep materials, shop labor, and finishing on separate lines, each with its own markup.
         </p>
         <p class="large-para mb-4">
           Three companies use the same engine, but each company&rsquo;s estimate renders differently. The GC&rsquo;s estimates group by construction division. The fabricator&rsquo;s estimates group by scope item. The system detects which company is active and applies the correct structure, branding, contract terms, and proposal format automatically.
@@ -133,7 +148,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 3: one cost code list, picked not typed, QuickBooks authoritative</h2>
         <p class="large-para mb-4">
-          The client&rsquo;s single biggest pain point, stated in his own words: &ldquo;The issue we have currently is making sure the invoice, subcontract, and job numbers don&rsquo;t duplicate or confuse QB. Cost codes start to double and repeat between QB and the system, leaving hundreds of bad ones and no one picks the right ones.&rdquo;
+            The client&rsquo;s single biggest pain point, stated in his own words: &ldquo;The issue we have currently is making sure the invoice, subcontract, and job numbers don&rsquo;t duplicate or confuse QB. Cost codes start to double and repeat between QB and the system, leaving bad ones and no one picks the right ones.&rdquo;
         </p>
         <p class="large-para mb-4">
           This is the most common failure mode in construction software. Every tool maintains its own cost code list. QuickBooks maintains another. They drift. Nobody knows which is canonical. Job costing reports pull from the wrong codes and show meaningless numbers.
@@ -163,7 +178,7 @@
           Construction money flows through a specific chain: an estimate wins the job, line items become subcontracts for each trade, subs do the work and submit invoices, and the contractor pays the subs. Every link has a rule that, if violated, creates a real business or legal problem.
         </p>
         <p class="large-para mb-3">
-          <strong>Cost, not markup.</strong> The subcontract value comes from the estimate&rsquo;s cost column, never the marked up client price. The markup gap is the contractor&rsquo;s profit margin. The system enforces this in code. The markup percentage is never exposed in any subcontract facing output.
+          <strong>Cost, not markup.</strong> The subcontract value comes from the estimate&rsquo;s cost column, never the marked up client price. The markup gap is the contractor&rsquo;s profit margin. The system enforces this in code. The markup is never exposed in any subcontract facing output.
         </p>
         <p class="large-para mb-3">
           <strong>One line, one sub.</strong> A line item can only be assigned to one subcontract. Assigned lines are struck through and disabled in the picker. Voiding a subcontract releases the lines. The estimate detail shows assignment progress.
@@ -203,7 +218,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 6: money is decimal, never floating point, everywhere</h2>
         <p class="large-para mb-4">
-          Construction estimates routinely reach six and seven figures. A $642,274 restaurant buildout broken into 40 line items with per line markup, project level overhead, profit, contingency, and bond percentages applied in layers, then retainage held on subcontractor payments. The math compounds. A floating point rounding error on one line propagates through every calculation downstream.
+          Construction estimates stack line by line: per line markup, project level overhead, profit, contingency, and bond applied in layers, then retainage held on subcontractor payments. The math compounds. A floating point rounding error on one line propagates through every calculation downstream.
         </p>
         <p class="large-para mb-4">
           Every money field in the database is Prisma Decimal with 12 digits of precision and 2 decimal places. Every calculation goes through a single money helper module that uses Decimal arithmetic with banker&rsquo;s rounding. The frontend never performs money math. It displays numbers from the backend, which recomputes authoritatively on every change.
@@ -220,7 +235,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What the platform looks like in production</h2>
         <p class="large-para mb-4">
-          The contractor logs in and sees a dashboard: active projects, estimates needing attention, subcontracts pending signature, overdue invoices, insurance certificates expiring within 30 days. A company toggle in the header switches the entire view.
+          The contractor logs in and sees a dashboard: active projects, estimates needing attention, subcontracts pending signature, overdue invoices, insurance certificates nearing expiry. A company toggle in the header switches the entire view.
         </p>
         <p class="large-para mb-4">
           He opens a new estimate, drops in his site walk notes and the plan set, optionally tells the AI to focus on a specific scope, and clicks Generate. A background worker scores, filters, and batches the documents, then produces a grouped estimate skeleton with scope descriptions and quantities. He reviews the AI&rsquo;s work, corrects what is wrong, and moves to the pricing grid.
@@ -229,8 +244,22 @@
           He generates a professional proposal PDF with his company&rsquo;s branding, his terms, and his format, and sends it to the client. The client approves. He selects line items from the approved estimate, picks a vendor, and creates a subcontract. The assigned line items are struck through on the estimate. The system generates a multi page legal contract PDF. He sends the contract link to the subcontractor. The sub signs on screen, and the signature is embedded into the contract PDF.
         </p>
         <p class="large-para mb-4">
-          The sub uploads an insurance certificate. When the sub submits an invoice, the contractor approves it, but only if the contract is signed and the insurance is current. He schedules the payment, confirms it, and the subcontractor&rsquo;s paid amount and invoice status update automatically. The same flow runs independently on all three companies. Different branding, different numbers, different QuickBooks accounts, same login.
+          The sub uploads an insurance certificate. When the sub submits an invoice, the contractor approves it, but only if the contract is signed and the insurance is current. He schedules the payment by Stripe ACH, confirms it, and the subcontractor&rsquo;s paid amount and invoice status update automatically. Approved invoices and bills push to QuickBooks. The same flow runs independently on all three companies. Different branding, different numbers, different QuickBooks accounts, same login.
         </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">The modules around the job</h2>
+        <div class="workflow-card p-4 p-lg-5">
+          <ul class="mb-0 ps-3" style="line-height: 2;">
+            <li><strong>Documents:</strong> RFIs, change orders, submittals, bids, permits, and daily reports, with an approval workflow, an activity log, comments, and PDF export.</li>
+            <li><strong>Cost codes:</strong> per project budgets, with actuals posted automatically from approved invoices, subcontracts, and change orders.</li>
+            <li><strong>AP inbox:</strong> reads the invoice@ Outlook mailbox, extracts invoice details from the email body and the PDF, matches the bill to the right subcontract with a confidence score, warns if it goes over the contract balance, and pushes approved bills to QuickBooks.</li>
+            <li><strong>Bid inbox:</strong> AI sorts incoming email into new bids, client updates, and spam, creates the bid records, drafts replies from live project data, moves spam to junk, and blocks the sender.</li>
+            <li><strong>Schedule:</strong> a Gantt by phase, milestones, and a weekly view. Subcontracts are added when they are executed.</li>
+            <li><strong>Invoice automation:</strong> unpaid reminders, and a job completion checklist that triggers the final invoice.</li>
+            <li><strong>Site QR:</strong> a per project QR gate. A sub verifies the contract number to see the lockbox code, site info, and contacts.</li>
+            <li><strong>Piece workers:</strong> worker profiles with encrypted bank details, a daily task log, bi-weekly pay runs, and pay stub PDFs.</li>
+            <li><strong>User management:</strong> team invites, with PM, Team, and Billing roles, and read only finance for the project team.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -266,11 +295,11 @@
         <p class="large-para mb-4">A few things we learned that are not obvious until you build for a real contractor.</p>
         <div class="workflow-card p-4 p-lg-5">
           <ul class="mb-0 ps-3" style="line-height: 2;">
-            <li>The estimator is not a calculator. It is a document to structure tool. The AI&rsquo;s job is to turn messy inputs into a grouped skeleton. The prices come from the contractor. Every team that tries to build an AI that generates prices ships a tool the contractor does not trust.</li>
+            <li>The estimator is not a calculator. It is a document to structure tool. The AI&rsquo;s job is to turn messy inputs into a grouped skeleton. Prices come from the company&rsquo;s price book, and the estimator confirms them. An AI that invents a market price ships a tool the contractor does not trust.</li>
             <li>Cost code chaos is the silent killer. It doesn&rsquo;t crash or throw errors. It slowly makes every report meaningless. The fix is a controlled list with pick only input and one source of truth.</li>
             <li>Multi company is not multi tenant with different logos. Each company has its own estimate structure, contract templates, QB connection, numbering, and insurance requirements. Build this from day one or rebuild everything later.</li>
             <li>The payment guard is the feature the contractor didn&rsquo;t know he needed. No payment without signed contract and current insurance. Once he has it, every other tool feels reckless.</li>
-            <li>Construction plans vary wildly. A restaurant comes with 60 page D size sets. A bar remodel comes with walk notes and a sketch. Build a good enough extractor with a great review step, not a universal parser.</li>
+            <li>Construction plans vary wildly. A restaurant comes with a full plan set. A bar remodel comes with walk notes and a sketch. Build a good enough extractor with a great review step, not a universal parser.</li>
             <li>Money math is not optional to get right. A contractor&rsquo;s profit margin lives in the gap between sub cost and client price. A float error shifts that gap invisibly. Use Decimal from day one.</li>
           </ul>
         </div>

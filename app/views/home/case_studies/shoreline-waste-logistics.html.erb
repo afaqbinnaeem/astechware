@@ -17,7 +17,7 @@
 
   <%= render "home/case_studies/in_short",
             problem: "Static route sheets left fuel unmonitored and pickup disputes without visual proof.",
-            built: "Route planning, live dispatch and geofence-verified proof of service.",
+            built: "Route planning, a driver app, a customer portal, messaging, and booking calendar sync.",
             result: "Completion events can trigger billing automatically." %>
 
   <section class="py-5 bg-white" id="problem">
@@ -37,9 +37,9 @@
             industry: "Logistics / waste hauling",
             client: "Shoreline Waste",
             country: "United States",
-            what_we_built: "Route planning, live dispatch, geofence-verified proof of service, billing triggers",
-            integrations: "Google Maps Fleet Engine, Samsara/Geotab, Stripe",
-            stack: "React Native, Node.js microservices, PostgreSQL + PostGIS" %>
+            what_we_built: "Route planning, iOS driver app, customer portal, messaging, booking calendar sync, and monthly invoicing",
+            integrations: "Stripe Connect, Twilio, Google Maps, Hostaway, Airbnb, Vrbo",
+            stack: "Node.js/Express, MongoDB, Next.js (operator web app), React Native (iOS driver app)" %>
         </div>
       </div>
     </div>
@@ -65,10 +65,18 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
         <ul class="service-page-list mb-4">
-          <li><strong>Heuristic routing:</strong> Google Maps Fleet Engine recalculates routes based on real time traffic, vehicle constraints, and service window SLAs.</li>
+          <li><strong>Routing:</strong> Google Maps in the operator app, and turn-by-turn in the driver app. AI driver assignment checks which drivers are available and assigns them to routes automatically.</li>
           <li><strong>Geofence verification:</strong> Photo capture triggers only when GPS intersects the customer&rsquo;s service polygon to produce defensible proof of work.</li>
-          <li><strong>Architecture:</strong> React Native on mobile, then Node.js microservices, then PostgreSQL and PostGIS.</li>
-          <li><strong>Integrations:</strong> Samsara/Geotab for engine diagnostics; Stripe for automated pay-per-lift billing.</li>
+          <li><strong>Driver app:</strong> React Native on iOS, with a turn-by-turn map, redo stop, and the new stop interface.</li>
+          <li><strong>Booking sync:</strong> Hostaway, Airbnb, Vrbo, or any calendar link. A vacation rental booking becomes a service request on its own. Pickup is the first trash day after checkout, and every trash day during a longer stay. A cancellation comes off the schedule on its own. In-season weekly service overrides it.</li>
+          <li><strong>Customer portal:</strong> Google sign-in, properties, service months and trash days, change requests that an admin approves, photo updates, and a payments page.</li>
+          <li><strong>Messaging:</strong> SMS and in-portal chat in one inbox. One conversation per property, plus a general thread. Unknown numbers wait in a queue for staff.</li>
+          <li><strong>Automatic messages:</strong> service reminders, custom scheduled reminders, and mass messages.</li>
+          <li><strong>Invoicing:</strong> monthly invoices with saved-card auto-charge, invoice links, and reminders. Unpaid accounts pause and resume on their own. Pricing is per town.</li>
+          <li><strong>Drivers and pay:</strong> pay-per-route, employee scheduling against available routes, driver earnings and cashouts, and a monthly bonus with penalties.</li>
+          <li><strong>Reported issues:</strong> an issue report sends a customer alert, and staff can edit that alert.</li>
+          <li><strong>Multi-tenant:</strong> each company connects its own Stripe and gets its own business phone number from inside the platform. A super admin sees each tenant&rsquo;s status and messaging costs.</li>
+          <li><strong>Architecture:</strong> Node.js/Express and MongoDB, Next.js for the operator web app, React Native for the iOS driver app. Stripe Connect, Twilio, and Google Maps.</li>
           <li><strong>Reliability:</strong> Event driven route updates, idempotent job completion events, queue backed photo and billing processing, RBAC and audit trails.</li>
         </ul>
         <p class="large-para mb-0">
@@ -88,7 +96,7 @@
         <ul class="service-page-list mb-0">
           <li><strong>Lower fuel waste</strong> through optimized stop sequencing, reduced idling, and constraint aware routing.</li>
           <li><strong>Automated dispatching</strong> reduced manual route planning through reliable route generation and exception handling.</li>
-          <li><strong>Fewer disputes</strong> resolved faster via GPS verified photos and audit ready proof of service.</li>
+          <li><strong>Fewer disputes</strong> resolved via GPS verified photos and audit ready proof of service.</li>
         </ul>
       </div>
     </div>
