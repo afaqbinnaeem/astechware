@@ -13891,6 +13891,19 @@ section#problems .row.g-4 {
   word-break: normal;
 }
 
+/* Same headline variants the typewriter shows, in the HTML for crawlers. */
+.hero-audiences {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Rotating phrase sits on its own line, only as wide as the current text */
 .hero-section h1.display-4 {
   min-height: calc(1.23em * 3);
