@@ -74,19 +74,11 @@ reviews = [
     "@id" => "#{base_url}/#organization",
     "name" => "A'sTechware",
     "url" => base_url,
-    "aggregateRating" => {
-      "@type" => "AggregateRating",
-      "ratingValue" => "5.0",
-      "bestRating" => "5",
-      "worstRating" => "1",
-      "reviewCount" => reviews.length.to_s
-    },
     "review" => reviews.map do |r|
       {
         "@type" => "Review",
         "author" => { "@type" => "Person", "name" => r[:name] },
-        "reviewBody" => r[:text],
-        "reviewRating" => { "@type" => "Rating", "ratingValue" => "5", "bestRating" => "5", "worstRating" => "1" }
+        "reviewBody" => r[:text]
       }
     end
   }.to_json) %>

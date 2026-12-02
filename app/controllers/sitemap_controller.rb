@@ -5,7 +5,7 @@ class SitemapController < ApplicationController
   skip_before_action :verify_authenticity_token
 
   # ISO date used for static pages until per-page lastmod is available.
-  SITE_LASTMOD = "2026-11-23"
+  SITE_LASTMOD = "2026-12-02"
 
   def index
     @urls = sitemap_urls

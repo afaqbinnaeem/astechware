@@ -27,7 +27,7 @@
       image: og_image_url,
       'image:secure_url' => og_image_url,
       'image:type' => og_image_type,
-      'image:alt' => "A'sTechware, AI and Platform Engineering. Built for Production."
+      'image:alt' => "A'sTechware, software and automation for operations teams."
     } %>
     <% if og_image_dims[:width].present? && og_image_dims[:height].present? %>
       <% og_meta.merge!('image:width' => og_image_dims[:width], 'image:height' => og_image_dims[:height]) %>
@@ -112,10 +112,7 @@
     <%= javascript_importmap_shim_tag %>
     <%= javascript_importmap_tags %>
     <%= javascript_import_module_tag "application" %>
-    <%# Canonical and hreflang %>
     <link rel="canonical" href="<%= canonical_url %>" />
-    <link rel="alternate" hreflang="en" href="<%= canonical_url %>" />
-    <link rel="alternate" hreflang="x-default" href="<%= canonical_url %>" />
     <%# Preconnect for Core Web Vitals %>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

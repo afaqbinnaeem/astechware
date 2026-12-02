@@ -1028,7 +1028,7 @@ module ApplicationHelper
       "legalName" => "AsTechware LLC",
       "url" => base,
       "logo" => logo_url.present? ? { "@type" => "ImageObject", "url" => logo_url } : nil,
-      "description" => "AsTechware LLC (Wyoming, USA) with an engineering team in Lahore, Pakistan, serving legal, healthcare, construction and logistics teams in the US, UK, Canada and Australia.",
+      "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. AsTechware LLC is based in Wyoming, with engineering in Lahore.",
       "email" => "ahmad@astechware.com",
       "foundingDate" => "2022",
       "numberOfEmployees" => {
