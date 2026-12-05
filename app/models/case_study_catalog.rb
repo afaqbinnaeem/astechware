@@ -5,15 +5,15 @@
 class CaseStudyCatalog
   CATALOG = {
     "medical-voice-ai" => {
-      title: "HIPAA Voice Booking & AI Scribe for Clinics",
-      description: "How we built HIPAA-ready voice booking and an AI scribe for a private clinic group: PHI never reaches the LLM, FHIR sync, provider approval.",
-      keywords: "healthcare AI, HIPAA-ready AI, medical voice automation, AI medical scribe, voice AI healthcare, private clinic software, case study",
+      title: "From Booking to a Provider-Approved Note",
+      description: "How a private clinic group books visits and drafts SOAP notes for the provider to approve before they reach athenahealth, with checked diagnosis codes.",
+      keywords: "healthcare AI, medical voice automation, AI medical scribe, athenahealth, private clinic software, case study",
       quote_name: nil
     },
     "flss-legal-process-serving" => {
-      title: "Serva Legal Process Serving Platform",
-      description: "How we built Serva Legal, a process serving platform that holds up in court: multi-tenant isolation, GPS evidence, affidavits, and human-approved AI intake.",
-      keywords: "Serva Legal, process serving software, legal operations automation, process serving SaaS, legal software engineering, case study",
+      title: "Serva Legal Affidavits and Invoices",
+      description: "How Serva Legal turns an emailed instruction into a signed affidavit and invoice: GPS proof, reviewed server notes, and tax rules coded by province.",
+      keywords: "Serva Legal, process serving software, affidavit of service, legal operations automation, process serving SaaS, case study",
       quote_name: nil
     },
     "ai-deal-analyzer" => {
@@ -59,9 +59,9 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "instashowing-real-estate" => {
-      title: "Real Estate Showing & Offer Platform",
-      description: "How we built showing scheduling and offer management for real estate agents: availability, coordination, and offer document workflows end to end.",
-      keywords: "real estate software, property showing automation, offer management, real estate operations, case study",
+      title: "Showings, Offers and Signatures Together",
+      description: "How InstaShowing keeps a listing's showings, offers and signatures together, from the seller's approval through the version sent out for signature.",
+      keywords: "real estate software, property showing automation, offer management, InstaShowing, case study",
       quote_name: "Joseph Chiavatti"
     },
     "word-of-mouth-modernization" => {
@@ -71,21 +71,69 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "restaurant-resource-rescue" => {
-      title: "Marketplace Search & Stability Rescue",
-      description: "How we rescued a restaurant supply marketplace's search and stability: Meilisearch rebuild, Sidekiq hardening, and real-time inventory feeds.",
-      keywords: "marketplace search rescue, Meilisearch, SaaS stability, inventory search, case study",
+      title: "Hard-to-Find Parts, Made Searchable",
+      description: "How Restaurant Resource made hard-to-find parts searchable while supplier stock kept changing: a dedicated search index and a stabilized order platform.",
+      keywords: "marketplace search, Meilisearch, restaurant equipment parts, inventory search, case study",
       quote_name: "Brianne Harvey"
     },
     "construction-management-platform" => {
-      title: "Construction Platform With QuickBooks Sync",
-      description: "How we built one platform for a contractor running three companies: AI estimating, subcontracts, invoicing, and QuickBooks Online company sync.",
+      title: "From an Estimate Line to a Paid Subcontract",
+      description: "How a Las Vegas contractor runs estimates, subcontracts, bills and payments for three companies from one login, each with its own QuickBooks.",
       keywords: "construction software, construction management platform, QuickBooks integration, subcontract automation, case study",
       quote_name: nil
     },
     "atp-pilates-platform" => {
-      title: "ATP Pilates Booking & AI Instructor",
-      description: "How we built ATP's Pilates platform: clients book sessions in a React Native app, an AI instructor guides practice, and a Next.js dashboard runs the studio.",
+      title: "Studio Booking and Guided Practice",
+      description: "How ATP connected studio booking with guided Pilates practice between classes, plus a studio dashboard that publishes content on an explicit save.",
       keywords: "ATP, Pilates studio software, fitness booking app, AI instructor, React Native, Next.js, case study",
+      quote_name: nil
+    },
+    "shipper-order-to-pick" => {
+      title: "A Shipper File the Warehouse Can Pick",
+      description: "How we'd turn a shipper's order file the warehouse cannot pick into one it can, over CSV or EDI, using sample data. Case conversions stay with that shipper.",
+      keywords: "3PL software, warehouse order mapping, EDI 940, fulfillment workflow, case study",
+      quote_name: nil
+    },
+    "medical-records-completeness" => {
+      title: "Medical Records That Arrive Incomplete",
+      description: "How we'd track received and complete separately when a provider returns a partial records packet, so the demand team can see what is still missing.",
+      keywords: "personal injury law software, medical records request, Filevine, legal workflow, case study",
+      quote_name: nil
+    },
+    "rolloff-weight-charge" => {
+      title: "Roll-off Swaps and Weight Charges",
+      description: "How we'd trace a roll-off swap from the driver's container scan and scale ticket to the weight and rental-day charges on the customer's invoice.",
+      keywords: "roll-off software, waste hauling billing, scale ticket, dumpster rental, case study",
+      quote_name: nil
+    },
+    "freight-load-billing" => {
+      title: "A Delivered Load That Can't Be Billed",
+      description: "How we'd keep a delivered freight load from being billed until each charge has its own document and approval, with the carrier payable kept separate.",
+      keywords: "freight billing software, proof of delivery, detention charge, brokerage, case study",
+      quote_name: nil
+    },
+    "option-change-after-orders" => {
+      title: "An Option Change After Orders Go Out",
+      description: "How we'd revise purchase orders after a homeowner signs an option change, so each trade and accounts payable sees the order that replaced the original.",
+      keywords: "production homebuilding software, option change, purchase order revision, case study",
+      quote_name: nil
+    },
+    "hvac-inquiry-ownership" => {
+      title: "Who Owns an HVAC Inquiry After Marketing",
+      description: "How we'd match a web inquiry to the job booked by phone, so marketing and the branch share one record and a follow-up list does not call a booked visit.",
+      keywords: "HVAC software, ServiceTitan, HubSpot, home services lead matching, case study",
+      quote_name: nil
+    },
+    "acquired-brands-job-counts" => {
+      title: "When Acquired Brands Count Jobs Differently",
+      description: "How we'd build one weekly report on a shared definition of a completed job, traced back to each acquired brand's own data, using sample exports.",
+      keywords: "home services rollup, private equity reporting, job completion definition, case study",
+      quote_name: nil
+    },
+    "multi-club-member-activity" => {
+      title: "One Member Across Several Clubs",
+      description: "How we'd check a member's activity across clubs before anyone sends a win-back message, using sample club records so a visit at one club updates the group view.",
+      keywords: "multi-club recreation software, CourtReserve, member activity, win-back, case study",
       quote_name: nil
     }
   }.freeze

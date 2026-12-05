@@ -77,6 +77,14 @@ Founded in 2022 as AsTechware LLC (Wyoming, USA) with an engineering team in Lah
 - Restaurant Resource marketplace rescue: https://astechware.com/case-studies/restaurant-resource-rescue
 - EventVesta AI marketing workflow: https://astechware.com/case-studies/eventvesta-ai-marketing
 - ATP Pilates booking and AI instructor: https://astechware.com/case-studies/atp-pilates-platform
+- Workflow example, shipper order to a pickable file: https://astechware.com/case-studies/shipper-order-to-pick
+- Workflow example, incomplete medical records: https://astechware.com/case-studies/medical-records-completeness
+- Workflow example, roll-off weight charges: https://astechware.com/case-studies/rolloff-weight-charge
+- Workflow example, freight load billing: https://astechware.com/case-studies/freight-load-billing
+- Workflow example, option change after orders: https://astechware.com/case-studies/option-change-after-orders
+- Workflow example, HVAC inquiry ownership: https://astechware.com/case-studies/hvac-inquiry-ownership
+- Workflow example, acquired brands counting jobs: https://astechware.com/case-studies/acquired-brands-job-counts
+- Workflow example, one member across clubs: https://astechware.com/case-studies/multi-club-member-activity
 - Case studies index: https://astechware.com/case-studies
 
 ## Technology Stack & Roles

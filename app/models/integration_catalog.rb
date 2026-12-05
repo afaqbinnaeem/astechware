@@ -297,7 +297,7 @@ class IntegrationCatalog
       meta_description: "DocuSign integration for legal and real estate workflows: signing order enforcement, offer packages, and audit trails on every document view.",
       intro: [
         "DocuSign integrations fail when envelopes are treated as attachments instead of state machines tied to your database.",
-        "We have shipped enforced signing order for court-grade affidavits on Serva Legal (server first, then commissioner) and DocuSign on offer workflows for InstaShowing.",
+        "We have shipped a built-in signing tool for court-grade affidavits on Serva Legal (server first, then commissioner) and DocuSign on offer workflows for InstaShowing.",
         "Both tie webhook status back to operational records so staff cannot advance invoices, payments, or listing stages until signatures match business rules."
       ],
       use_cases: [
@@ -321,7 +321,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Have you wired DocuSign into court or compliance workflows?",
-          a: "Yes, for Serva Legal: affidavits move through DocuSign with server-then-commissioner order; signed PDFs return to law firms with evidence tied to attempt logs."
+          a: "Yes, for Serva Legal: affidavits are signed in the platform's own signing tool, server then commissioner; signed PDFs return to law firms with evidence tied to attempt logs."
         },
         {
           q: "Can DocuSign gate payments or job status?",

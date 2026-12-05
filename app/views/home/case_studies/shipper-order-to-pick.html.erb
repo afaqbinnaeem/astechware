@@ -1,0 +1,71 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          Onboarding a shipper whose order file the warehouse cannot pick
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · 3PL and fulfillment · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          A shipper orders ten cases of an item the warehouse stocks by the piece. An importer can accept every row and still leave a picker about to ship ten pieces. We’d hold the order until the implementation lead confirms that this shipper packs twelve pieces per case. The warehouse would then receive pick instructions for 120 pieces.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="from-the-file">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From the shipper’s file to a pickable order<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          The shipper’s sample CSV uses its own column names, such as “Qty Ord” and “Ship-To Nm”. The system would suggest a warehouse field for each, and the lead approves every match. A preview would put the ship-to address, order number, item and unit of measure beside the warehouse’s versions. Unit conversions are never suggested: the item without an approved conversion keeps its original value and the reason for the hold, and the order stays out of the pick queue until the lead confirms the case quantity.
+        </p>
+        <p class="large-para mb-0">
+          Once confirmed, the conversion is saved for this shipper only. If the same purchase order arrives again, its external order number would open the existing order instead of creating another shipment. When the warehouse confirms shipment, the shipper would get a status file with its own order and item references, and a failed file could be resent without touching fulfillment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="edi">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">The same shipper over EDI</h2>
+        <p class="large-para mb-4">
+          Larger shippers send orders as EDI 940s instead of spreadsheets. When this shipper’s next purchase order for the same item arrives as a 940, it would go through the saved mapping, so the approved case conversion carries over with no new hold. On shipment, the shipper would get a 945 shipping advice with its own references. A live rollout would run through the shipper’s EDI provider and be tested against each partner’s specifications.
+        </p>
+        <p class="large-para mb-0">
+          Each morning the shipper would get an 846 inventory advice separating stock on hand from stock available to promise, so allocated units aren’t offered twice. At month end, storage would be billed from daily pallet counts and handling from shipped lines, each linked to its activity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A warehouse needs to know what it may pick; a shipper needs to recognize what came back. Keeping both sets of identifiers makes the first discrepancy traceable and the next order repeatable. A saved conversion belongs to one shipper, because another can pack the same item differently.
+        </p>
+        <p class="large-para mb-0">
+          This example uses sample CSV and EDI files and a simulated warehouse. Our <%= link_to "Restaurant Resource", case_study_path("restaurant-resource-rescue"), class: "ajax" %> project ingested supplier inventory feeds; order mapping, EDI, stock advice and billing would be new work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a sample order layout and the confirmation that customer expects back. We’ll talk through how your first order would run." %>
+</div>

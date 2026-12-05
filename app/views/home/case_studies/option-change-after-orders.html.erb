@@ -1,0 +1,60 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          When a buyer changes an option after the trade orders have gone out
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Production homebuilding · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The buyer on Lot 42 signs a change from a standard bathtub to a tiled shower. Purchasing has already issued orders. The plumber needs a revised scope, the tile trade needs an allowance adjustment and the original tub order needs attention. Updating the selection sheet alone leaves three people building from yesterday’s decision.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="signed-change">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Follow the signed change<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          In this workflow, the lot would start with its base plan, selected options and the trade orders already issued. The signed change arrives as a PDF. The system would read it and propose which options and order lines it affects, and purchasing checks the proposal against the signed document before approving it. Purchasing would then see the affected lines, supplier commitments and delivery dates together. An unissued order can still be edited, an issued order would get a revision, and material already ordered would be flagged for a cancellation or return decision.
+        </p>
+        <p class="large-para mb-4">
+          The purchasing manager decides what happens to that material, approves the revisions and records the reason. Each trade would receive the revision that applies to its work. When an invoice comes in against the original tub line, accounts payable would see the original order, the superseding revision and any approved cancellation charge, and could hold the invoice for review. The lot-cost view would keep the original budget and the cost of the change visible.
+        </p>
+        <p class="large-para mb-0">
+          Many production builders send orders through a supplier network such as BuildPro rather than by email. There, a revision is not settled until the supplier acknowledges it. This example uses sample order and acknowledgment files: the revised order would show as sent until the acknowledgment comes back, and a rejected revision would return to purchasing. A live rollout would connect through the network’s own supported channel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          Sales is entitled to record what the homeowner bought. Purchasing still has to establish what each trade has committed to do. Keeping both dates and both versions lets a manager distinguish a buyer upgrade from a field correction when the same invoice lands at closing.
+        </p>
+        <p class="large-para mb-0">
+          Our <%= link_to "Las Vegas construction project", case_study_path("construction-management-platform"), class: "ajax" %> supplied the underlying experience with controlled cost codes, estimate-to-subcontract assignment and invoice approval. This example would add lot selections and purchase-order revisions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring one option change made after release to trades. We’ll trace which orders should have changed with it." %>
+</div>

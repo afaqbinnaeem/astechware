@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          Pilates booking app with an AI instructor
+          How ATP connected studio booking with guided Pilates practice between classes
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          ATP needed one platform for clients to book sessions and get guided through their practice between classes, plus a back office to run the studio.
+          Client project, ATP Pilates
         </p>
       </div>
     </div>
@@ -16,87 +16,96 @@
 <div class="inner-sections">
 
   <%= render "home/case_studies/in_short",
-            problem: "A Pilates business needed one platform for booking, guided practice between classes, and the studio back office.",
-            built: "A React Native client app, booking for classes and sessions, an AI instructor, and a Next.js studio dashboard.",
-            result: "Clients book sessions and follow an AI instructor in one app." %>
+            problem: "A Pilates business needed one platform for booking, guided practice between classes and the studio back office.",
+            built: "A React Native client app, booking for classes and sessions, an AI instructor and a Next.js studio dashboard.",
+            result: "One app for booking sessions and following an AI instructor between classes." %>
 
-  <section class="py-5 bg-white" id="problem">
+  <section class="py-5 bg-white">
     <div class="container">
-      <div class="row g-4 align-items-start">
-        <div class="col-12 col-lg-7">
-          <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
-          <p class="large-para mb-3">
-            ATP is a Pilates business. Clients needed a place to book sessions, and a way to keep practicing between classes. The studio also needed a back office to run sessions, instructors, clients, and content.
-          </p>
-          <p class="large-para mb-0">
-            The brief was one platform for all of that: a client app, a booking system, guidance inside the app, and a dashboard the studio could run day to day.
-          </p>
-          <%# TODO: country, and the tools ATP used before this platform. %>
-        </div>
-        <div class="col-12 col-lg-5">
-          <%# TODO: integrations, if any. Country omitted until confirmed. %>
-          <%= render "home/case_studies/at_a_glance",
-            industry: "Health & Fitness",
-            client: "ATP",
-            what_we_built: "Pilates client app, class and session booking, an AI instructor, and a studio admin dashboard",
-            stack: "React Native, Next.js, Node.js" %>
-        </div>
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-4">
+          Also on this page: <%= link_to "guided practice that shows which members are slipping", "#members-slipping" %>, a related workflow example on sample data, separate from this client’s build.
+        </p>
+        <p class="large-para mb-0">
+          ATP wanted members to do two things in the same app. They needed to book time at the studio, and they wanted guidance when they practiced between classes. The studio needed its own way to manage sessions, instructors and content without sending every schedule or content change back to a developer.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="what-we-built">
+  <section class="py-5 bg-light-grey flow-lines-section" id="both-sides">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-3">
-          Clients use a React Native app to browse and book sessions, manage those bookings, and follow guided sessions. An AI instructor inside the app guides them through a session and answers questions about their practice.
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">A session from both sides of the studio<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We built a mobile app where a member can browse sessions, check availability and manage a booking. Between visits, the member can open a guided session and ask the in-app AI instructor questions about the practice. Booking and guided practice share the same member experience.
         </p>
         <p class="large-para mb-0">
-          The studio runs the business from a Next.js admin dashboard: sessions, instructors, clients, and content. Phase 2 was scoped and delivered in stages.
-          <%# TODO: what shipped in each stage. %>
-          <%# TODO: confirm whether guided sessions and the AI instructor are one feature or two. %>
+          Staff work from a separate studio dashboard. They manage clients, instructors, sessions and the content members see. One small decision made a difference to how editing feels. While a staff member is making changes, the work stays on the device. A deliberate save publishes the finished version. A member opening the app halfway through an edit sees the last saved version.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="how-it-works">
+  <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
-        <ul class="service-page-list mb-4">
-          <li><strong>Client app:</strong> React Native. Clients browse and book sessions, manage bookings, and follow guided sessions.</li>
-          <li><strong>Booking:</strong> Class and session scheduling, availability, and booking management.</li>
-          <li><strong>AI instructor:</strong> An AI agent inside the app guides clients through their sessions and answers questions about their practice.</li>
-          <li><strong>Studio dashboard:</strong> Next.js. Staff manage sessions, instructors, clients, and content.</li>
-          <li><strong>Explicit save:</strong> While someone is editing, changes stay on the device. One save commits them to the server, so nothing half-finished goes live.</li>
-          <li><strong>Delivery:</strong> Phase 2 was scoped and delivered in stages.</li>
-          <li><strong>Architecture:</strong> React Native (client app) &rarr; Node.js &rarr; Next.js (studio dashboard).</li>
-        </ul>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we built it this way</h2>
+        <p class="large-para mb-0">
+          A studio timetable changes when the business needs it to change. A practice session changes when the instructor has finished preparing it. Giving staff control over that last step makes the app usable on both sides of the desk. The project gives ATP a booking experience, a guided product for time between visits and a back office to run both.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey track-lines-section" id="results">
-    <%= render "shared/track_lines_background", tone: "gradient" %>
-    <div class="container track-lines-content">
-      <div class="col-12 col-lg-10 mx-auto track-lines-grid">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
-        <%# TODO: replace these with confirmed outcomes. No metrics. %>
-        <ul class="service-page-list mb-0">
-          <li><strong>One place to book:</strong> clients browse sessions, book them, and manage those bookings in the app.</li>
-          <li><strong>Practice between classes:</strong> guided sessions and an AI instructor stay with the client after they leave the studio.</li>
-          <li><strong>A back office that publishes on purpose:</strong> staff edit locally, then save once, so a half-finished change does not go live.</li>
-        </ul>
+  <section class="py-5 bg-light-grey" id="delivered">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we delivered</h2>
+        <p class="large-para mb-4">
+          ATP has one place for clients to book: they browse sessions, book them and manage those bookings in the app, and guided practice stays with them after they leave the studio. Phase 2 was scoped and delivered in stages.
+        </p>
+        <h2 class="h4 mb-3">For studios that already book through Mindbody</h2>
+        <p class="large-para mb-0">
+          A studio can keep its booking setup and scope guided practice as a member benefit. We would start with one question for the owner. If a member cancels renewal today but has paid through the end of the month, when should access to the practice library end? That single example tells us which membership dates, permissions and studio policies the new experience needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="members-slipping">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <div class="workflow-card p-4 p-lg-5">
+          <p class="small text-muted mb-2">Related workflow example · Sample data</p>
+          <h2 class="h4 mb-3">Guided practice and the members who are slipping</h2>
+          <p class="large-para mb-4">
+            This related example uses sample Mindbody attendance and membership records and is separate from ATP’s app. A studio opens its guided-practice library to members as a benefit. Access would follow each member’s Mindbody membership, starting when they join and ending on the date the studio’s policy sets.
+          </p>
+          <p class="large-para mb-0">
+            The studio manager would see class attendance and between-class practice side by side. A member who has dropped from three classes a week to one but still practices at home twice a week is a different case from one who has stopped both, and each would get a different follow-up. Waitlists and late-cancel fees stay with Mindbody, which already handles them. A live version would depend on the studio’s Mindbody API access.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="glance">
+    <div class="container">
+      <div class="col-12 col-lg-8 mx-auto">
+        <%= render "home/case_studies/at_a_glance",
+          industry: "Health & Fitness",
+          client: "ATP",
+          what_we_built: "Pilates client app, class and session booking, an AI instructor and a studio admin dashboard",
+          stack: "React Native, Next.js, Node.js" %>
       </div>
     </div>
   </section>
 
   <%= render "home/case_studies/gallery", slug: "atp-pilates-platform", caption: "ATP" %>
   <%= render "home/case_studies/client_quote", slug: "atp-pilates-platform" %>
-  <%= render "home/case_studies/cta", blurb: "If you run a Pilates or fitness studio and want booking, guided practice, and a studio dashboard in one platform, we offer a paid scoping call." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one session your members ask to repeat between visits. We’ll talk through what they would see and what your instructors would manage." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

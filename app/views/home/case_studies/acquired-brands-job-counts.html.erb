@@ -1,0 +1,68 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          When two acquired brands count completed jobs differently
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · PE-backed home services · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          An integration VP asks two acquired brands for completed jobs. One general manager includes no-charge callbacks. The other counts only revenue-producing work. Both send their figures on time. Adding the totals produces a precise-looking number that neither manager can explain. Here’s how we’d set up the weekly report after that first conversation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="trace">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Trace the number back to either brand<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          Each brand supplies a sample job export. The group controller defines the reporting week and agrees a common measure with both managers. In this scenario, Brand A closed 106 jobs, and its local total stays at 106. Of those, 100 satisfy the agreed definition of a completed revenue job. The six no-charge callbacks would get their own line, so the operating team can still investigate them.
+        </p>
+        <p class="large-para mb-0">
+          A new job type appears in Brand B’s next file. The report would mark the brand’s total as provisional, and the system would suggest a category from the type’s name and sample jobs, with its reasoning. The integration lead approves or changes it. Once the mapping is approved, the team would see the changed total, the definition and the underlying jobs, and the group figure would still be calculated from the shared definition. Each GM would see their own detail, and the group view would show the figures its users are authorized to inspect.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="where">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Where the numbers come from</h2>
+        <p class="large-para mb-0">
+          The report only lasts if nobody rebuilds it by hand each week. Each brand’s jobs and invoices would be collected on a schedule from its field software and accounting system, by API where the vendor allows it and by scheduled export where it does not, and land in one store with the brand’s original IDs. API access depends on each brand’s plan with its software vendor, so the first step for a new brand is checking what it can connect. In this example, one sample brand arrives through an API pattern and the other through a file drop. A newly acquired brand would join the same pipeline: connect its systems, map its job types and run one week side by side. The group would own the pipeline and the definitions, not just a dashboard.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A board can agree on a number while two brands disagree about what it measures. A definition, an owner and a way back to the source give the integration team something it can reuse when the next company joins.
+        </p>
+        <p class="large-para mb-0">
+          Our related client project brought three construction businesses into <%= link_to "one platform", case_study_path("construction-management-platform"), class: "ajax" %> while each kept its own QuickBooks account. This example applies that experience to group operating metrics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring the weekly metric your GMs define differently. We’ll work out what the next acquisition would have to supply." %>
+</div>

@@ -160,9 +160,9 @@ class RelatedLinks
       { label: "Twilio voice & SMS", path: "/integrations/twilio" }
     ],
     "case-studies/flss-legal-process-serving" => [
-      { label: "Legal tech engineering", path: :industry_legal_path },
-      { label: "DocuSign integration", path: "/integrations/docusign" },
-      { label: "Custom software development", path: :custom_software_path }
+      { label: "Legal services software", path: :industry_legal_path },
+      { label: "Custom software development", path: :custom_software_path },
+      { label: "Medical records workflow example", path: -> { case_study_path("medical-records-completeness") } }
     ],
     "case-studies/construction-management-platform" => [
       { label: "Construction industry solutions", path: :industry_construction_path },
@@ -218,6 +218,38 @@ class RelatedLinks
       { label: "Fitness studios", path: :industry_fitness_studios_path },
       { label: "AI agent development", path: :ai_agent_development_path },
       { label: "Custom software development", path: :custom_software_path }
+    ],
+    "case-studies/shipper-order-to-pick" => [
+      { label: "Restaurant Resource", path: -> { case_study_path("restaurant-resource-rescue") } },
+      { label: "Custom software development", path: :custom_software_path }
+    ],
+    "case-studies/medical-records-completeness" => [
+      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Legal services software", path: :industry_legal_path }
+    ],
+    "case-studies/rolloff-weight-charge" => [
+      { label: "Shoreline Waste", path: -> { case_study_path("shoreline-waste-logistics") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/freight-load-billing" => [
+      { label: "Shoreline Waste", path: -> { case_study_path("shoreline-waste-logistics") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/option-change-after-orders" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Construction industry solutions", path: :industry_construction_path }
+    ],
+    "case-studies/hvac-inquiry-ownership" => [
+      { label: "Red Dragon HVAC", path: -> { case_study_path("red-dragon-hvac") } },
+      { label: "Home services solutions", path: :industry_home_services_path }
+    ],
+    "case-studies/acquired-brands-job-counts" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Custom software development", path: :custom_software_path }
+    ],
+    "case-studies/multi-club-member-activity" => [
+      { label: "GolfPay360", path: -> { case_study_path("golfpay360-saas") } },
+      { label: "B2B SaaS engineering", path: :industry_b2b_saas_path }
     ],
     "case-studies/eventvesta-ai-marketing" => [
       { label: "Marketing teams and agencies", path: :industry_marketing_path },

@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          How we built Serva Legal, a process serving platform that holds up in court
+          How Serva Legal turns an emailed instruction into a signed affidavit and invoice
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          <%= link_to "Serva Legal", "https://serva.legal", target: "_blank", rel: "noopener noreferrer" %>, a Canadian process serving company, asked us to replace their Gmail and spreadsheets operation with a real platform.
+          Client project, <%= link_to "Serva Legal", "https://serva.legal", target: "_blank", rel: "noopener noreferrer" %>, Canada
         </p>
       </div>
     </div>
@@ -24,249 +24,103 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">
-          The simple version of the brief: automate intake, dispatch, affidavit generation, and invoicing for a multi tenant SaaS that any process serving company in Canada could run their business on.
-        </p>
-        <p class="large-para mb-4">
-          The version that actually mattered: every digital artifact this system produces has to be defensible if it ends up in court. A GPS coordinate that drifts. A timestamp that gets rewritten. An affidavit with a fabricated detail. A server note that uses informal language a defense lawyer can exploit. Any one of these turns a routine service into a contested service, and a contested service turns into billable hours for the law firm that hired us, and a damaged reputation for the company we built this for.
+          Also on this page: <%= link_to "proof from an outside server", "#outside-server" %>, a related workflow example on sample data, separate from this client’s build.
         </p>
         <p class="large-para mb-0">
-          This case study is about the architectural decisions that made the platform safe to run a regulated business on. It is not a workflow walkthrough. It is the set of calls that separate a legal operations tool from a Gmail replacement.
+          At Serva Legal, a law firm’s instruction arrived in Gmail with a court document attached. The office copied details into a spreadsheet, assigned the work and gathered the server’s account of the attempt. A transcription error early in the day could follow the file all the way into an affidavit or invoice.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="context">
+  <section class="py-5 bg-light-grey flow-lines-section" id="one-instruction">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
-      <div class="row g-4 align-items-start">
-        <div class="col-12 col-lg-7">
-          <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block flow-lines-heading">Who this was for and why it was hard<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-          <p class="large-para mb-3">
-            The client is Serva Legal, a Canadian process serving company. Their business is physically delivering court documents (lawsuits, divorce filings, eviction orders) to the people named in them, on behalf of law firms. The product they sell is not the delivery itself. It is the <strong>proof</strong> of delivery in a form a Canadian court will accept.
-          </p>
-          <p class="large-para mb-3">
-            Their entire operation ran on Gmail for intake, Google Sheets for case tracking, Google Drive for documents, and a long Google Apps Script holding it together. The compounding problems were predictable: fields missed during manual PDF transcription, informal server notes that read badly when reproduced in affidavits, invoice errors that triggered disputes with law firms, and no way to add a second company to the same platform.
-          </p>
-          <p class="large-para mb-3">
-            The brief was to replace all of it with a multi tenant SaaS so any process serving company in Canada could run their business on the same platform. The harder requirement, never stated this way but implicit in every conversation, was that the system had to be more legally defensible than the manual process it was replacing. Otherwise the upgrade would have been a downgrade.
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One instruction through the agency<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We built a platform that opens the original PDF beside a draft case record. An administrator checks the names, file number, address and instructions before dispatch. The assigned server records the attempt, location, photos and observations against that case. The office can look up what happened when the instructing firm calls.
+        </p>
+        <p class="large-para mb-4">
+          The same platform assigns each job to an available server in the right service area, plans each server’s daily attempts, and keeps skip tracing and court services on the same file as service of process. It was built so other process-serving agencies can run on it too, each seeing only its own cases, servers and invoices. Each agency gets its own branding, pricing, templates and team, and the platform owner earns a subscription from each one. Inside an agency, five user roles share the work, and the owner sees aged receivables, revenue by law firm and the tax collected for reporting.
+        </p>
+        <p class="large-para mb-4">
+          The server’s observations go through an approval queue before they appear in an affidavit. The office sees the raw note, can accept a suggested rewording for that type of service, and decides. The platform keeps both the raw note and the approved version, with a record of who changed what and when. The affidavit is generated from the template for that jurisdiction and signed in the platform’s own signing tool in a fixed order: the server signs first, then the commissioner. If service fails after the required attempts, the platform drafts a non-service report from the approved attempt logs.
+        </p>
+        <p class="large-para mb-0">
+          The invoice draws on work recorded against the same instruction. Tax follows fixed rules for each province and the law firm’s billing address, coded as rules rather than left to AI. Mileage comes from the actual driving route, and photocopy charges and rush fees are calculated from the file. Court addresses come from a maintained court book and are never guessed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we built it this way</h2>
+        <p class="large-para mb-0">
+          A pin can show where an attempt was recorded. It cannot say who answered the door. We kept the location evidence, the server’s own account and the office’s review distinct. An administrator can correct a transcription error without losing the source the signer needs to examine. The record is also hard to alter. An attempt cannot be logged without GPS captured at that moment, the timestamp in the affidavit comes from the platform’s clock rather than the phone’s, and a photo cannot be replaced once it is uploaded.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-changed">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Serva</h2>
+        <p class="large-para mb-4">
+          Serva’s intake, dispatch, affidavits and invoicing moved off Gmail, Google Sheets and a long Apps Script onto one platform. Every affidavit and invoice now traces back to the original instruction and the server’s reviewed account.
+        </p>
+        <p class="large-para mb-0">
+          Serva described the platform as “more legally defensible than what we had before,” largely because of the note approval queue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="outside-server">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <div class="workflow-card p-4 p-lg-5">
+          <p class="small text-muted mb-2">Related workflow example · Sample data</p>
+          <h2 class="h4 mb-3">An outside server working one assignment</h2>
+          <p class="large-para mb-4">
+            This related example uses sample data and is separate from Serva’s platform. An agency grants a verified outside server access to one assigned job. When that server records an attempt offline, we’d keep the attempt time the server reports alongside the time the platform receives the record. If the evidence arrives late, the reviewer could see both times and ask the server to clarify before the affidavit moves forward. Serva’s build used Canadian jurisdiction rules; an agency’s own approved forms and signing process would shape a new rollout.
           </p>
           <p class="large-para mb-0">
-            We delivered the platform over a focused engagement. Five user roles, full lifecycle from law firm email to signed affidavit to invoice, multi tenant from day one. This case study walks through the five decisions that mattered most.
+            Some outside servers already log attempts in their own software. The agency could import that server’s attempt report instead of having it retyped. The imported record would keep its source file, and anything the affidavit needs that the report lacks, such as a location or the attempt time, would be flagged for the server to supply before the affidavit moves forward.
           </p>
         </div>
-        <div class="col-12 col-lg-5">
-          <%= render "home/case_studies/at_a_glance",
-            industry: "Legal services / process serving",
-            client: "Serva Legal",
-            country: "Canada",
-            what_we_built: "Multi-tenant process serving SaaS: intake, automatic server assignment, AI route planning, zip-code service areas, skip trace, court services, GPS evidence, affidavits, DocuSign, invoicing",
-            integrations: "DocuSign, Gemini Pro (human review required), Stripe Connect, Mailgun",
-            stack: "PostgreSQL RLS, WeasyPrint affidavits, encrypted S3" %>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="decision-1">
+  <section class="py-5 bg-light-grey" id="glance">
     <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-                <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it&rsquo;s built</h2>
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Decision 1: tenant isolation lives in the database, not the application</h2>
-        <p class="large-para mb-4">
-          The platform is multi tenant: many process serving companies share the same infrastructure, each one seeing only their own cases, servers, financials, and clients.
-        </p>
-        <p class="large-para mb-4">
-          The standard way to implement this is application level filtering. Every query the application writes includes a &ldquo;WHERE tenant_id = X&rdquo; clause. The application is responsible for never forgetting that clause. This works until it doesn&rsquo;t.
-        </p>
-        <p class="large-para mb-4">
-          The failure mode is specific and well documented across the industry. A developer adds a new feature, forgets the tenant filter on one query, and suddenly Tenant A can see Tenant B&rsquo;s cases. In a normal SaaS this is a serious bug. In a SaaS where Tenant B&rsquo;s cases include court documents naming individuals in divorce filings, eviction orders, and lawsuits, this is a catastrophic compliance event. Process serving data isn&rsquo;t just business data, it&rsquo;s pre trial evidence linked to identifiable individuals.
-        </p>
-        <p class="large-para mb-4">We considered two approaches.</p>
-        <p class="large-para mb-3">
-          The first was application level filtering with code review discipline and integration tests checking tenant boundaries. Standard practice. The problem is that it relies on every developer, every code review, and every future migration getting it right. The cost of one mistake is too high for that to be the only line of defense.
-        </p>
-        <p class="large-para mb-3">
-          The second was PostgreSQL Row Level Security with policies enforced at the database level. The application sets a tenant context variable at authentication time. Every query, including ones the application didn&rsquo;t write correctly, is automatically filtered by the database. A developer can write &ldquo;SELECT * FROM cases&rdquo; with no WHERE clause and the database will silently restrict it to the current tenant. Even a SQL injection that bypasses the application layer cannot read another tenant&rsquo;s data without first re authenticating.
-        </p>
-        <p class="large-para mb-3">
-          We shipped the second approach. The architectural claim we can make to a legal tech buyer evaluating the platform is precise: it is not possible, by design, for one tenant to read another tenant&rsquo;s data through any application bug, misconfigured query, or developer error. The isolation is enforced by the database, not by discipline.
-        </p>
-        <p class="large-para mb-0">
-          For a system holding court documents, this is the difference between &ldquo;we have controls in place&rdquo; and &ldquo;the data flow makes the failure impossible.&rdquo;
-        </p>
+      <div class="col-12 col-lg-8 mx-auto">
+        <%= render "home/case_studies/at_a_glance",
+          industry: "Legal services / process serving",
+          client: "Serva Legal",
+          country: "Canada",
+          what_we_built: "Multi-tenant process serving SaaS: intake, automatic server assignment, AI route planning, postal-code service areas, skip trace, court services, GPS evidence, affidavits with a built-in signing tool, invoicing",
+          integrations: "Gemini Pro (human review required), Stripe Connect, Mailgun, Google Maps",
+          stack: "PostgreSQL RLS, WeasyPrint affidavits, encrypted S3" %>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="decision-2">
+  <section class="py-5 bg-white" id="lessons">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 2: the AI never has the final word on a case</h2>
-        <p class="large-para mb-4">
-          Court documents are not clean PDFs. They include scanned handwriting, multi page exhibits, inconsistent layouts across provinces, and jurisdiction specific formatting. Manually transcribing 30+ fields from each one was the original bottleneck.
-        </p>
-        <p class="large-para mb-4">
-          We use Gemini Pro to extract structured data from incoming court documents: firm name, file number, court name, court date, plaintiff, defendant, service type, target names, target addresses, documents to serve, and rush flag. The AI builds a complete draft case file. This is the obvious automation play and the easy part to get wrong.
-        </p>
-        <p class="large-para mb-4">
-          The wrong way to ship this is to let the extracted fields flow directly into the case record. AI document extraction is improving but it is not court grade. A misread address sends a server to the wrong house. A misread file number gets a case affiliated with the wrong matter. A misread defendant name puts the wrong person on an affidavit. These are not edge cases, they are weekly occurrences in any AI document parsing pipeline running over real world court documents.
-        </p>
-        <p class="large-para mb-4">
-          The right way to ship this is to treat the AI as a first draft and design the human review step to be faster than re reading the original document. We built a split screen review UI: the original PDF on the left, the extracted fields on the right, every field editable in place. The admin reviews the AI&rsquo;s work, corrects what&rsquo;s wrong, and approves the case with one click. Nothing flows to dispatch, affidavit generation, or invoice calculation until the admin has signed off.
-        </p>
-        <p class="large-para mb-0">
-          The principle behind this decision shows up in every AI feature in the platform: AI generates, humans approve, the audit log records both. The AI is a productivity tool, never an authority on the legal record.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="decision-3">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 3: server notes pass through an approval queue before they become legal evidence</h2>
-        <p class="large-para mb-4">
-          This was the decision that surprised the client most, and the one that turned out to be the highest value compliance feature in the platform.
-        </p>
-        <p class="large-para mb-4">
-          Process servers are field operatives, not legal writers. When they log an attempt, they write the way they talk: &ldquo;lights off, dog barking, didn&rsquo;t answer the door, looked like nobody home,&rdquo; or &ldquo;guy answered, said it wasn&rsquo;t him, definitely was, served.&rdquo; These notes get incorporated into affidavits and non service narratives that go to courts.
-        </p>
-        <p class="large-para mb-4">
-          The old workflow took those notes verbatim. The new workflow runs every note through an admin approval queue before it enters the official case record. The admin sees the raw note, knows the legal standard expected for that note type (personal service, substitute service, attempted service), and either approves the note, edits it, or requests a revision from the server.
-        </p>
-        <p class="large-para mb-4">We considered three options.</p>
-        <p class="large-para mb-3">
-          The first was to skip the approval step and let server notes flow directly to the affidavit. Faster, but it preserves the exact legal risk that made the manual workflow problematic.
-        </p>
-        <p class="large-para mb-3">
-          The second was to use AI to rewrite server notes into formal legal language automatically. It skips the review, and it introduces a new failure mode: an AI rewritten note that subtly changes the factual content of what the server observed. In a process serving context, that is fabrication, and fabrication on an affidavit is a serious offense in Canadian courts.
-        </p>
-        <p class="large-para mb-3">
-          The third was an admin approval queue with AI as an assistant, not a rewriter. The admin sees the raw note, the AI suggests a legally appropriate rephrasing for that note type, and the admin decides. The server&rsquo;s factual observation never changes. Only the language used to record it gets cleaned up, by a human who is accountable for it.
-        </p>
-        <p class="large-para mb-3">
-          We shipped the third option. The architectural value is that the platform records both versions, the raw server note and the approved version, with full audit trail of who edited it and when. If a service is ever contested in court, the chain of custody from observation to affidavit is traceable down to the keystroke.
-        </p>
-        <p class="large-para mb-0 fw-semibold">
-          This single feature is the reason the client described the platform as &ldquo;more legally defensible than what we had before,&rdquo; which is the bar that made the entire build worth doing.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="decision-4">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 4: evidence is captured at the source and timestamped by the database, not the device</h2>
-        <p class="large-para mb-4">
-          Every attempt logged by a process server captures GPS coordinates, server side timestamp, and optional photo. These three pieces of data are what make an affidavit defensible: they prove the server was at the address, at the time claimed, with evidence of the conditions observed.
-        </p>
-        <p class="large-para mb-4">
-          The naive implementation is to let the mobile device capture all three and submit them to the server. This is wrong for a specific reason: a device&rsquo;s GPS and clock can be manipulated, accidentally or deliberately. A process server with an incentive to close cases faster could, in theory, log attempts they never made. A device with the clock set wrong could record attempts at incorrect timestamps. In either case the affidavit is technically false.
-        </p>
-        <p class="large-para mb-4">We made three calls to prevent this.</p>
-        <p class="large-para mb-3">
-          GPS coordinates are captured by the device at the moment the server logs the attempt, not later. The mobile interface requires location permission and refuses to log an attempt if location is unavailable. This prevents retroactive logging from a desk.
-        </p>
-        <p class="large-para mb-3">
-          Timestamps are recorded server side, not device side. When the attempt log reaches the backend, the database records the timestamp. The device&rsquo;s clock is captured separately for reference, but it is the database timestamp that goes into the affidavit. A device with a wrong clock cannot produce wrong evidence.
-        </p>
-        <p class="large-para mb-3">
-          Photos, when captured, are uploaded directly to encrypted storage with their metadata intact. The server cannot edit or replace the photo after upload.
-        </p>
-        <p class="large-para mb-0">
-          For a legal tech buyer evaluating this kind of system, the questions to ask are always: where is each piece of evidence captured, who can change it after capture, and is there an audit trail of any changes? In this platform, the answers are: at the source, no one, yes.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="decision-5">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Decision 5: jurisdiction logic is deterministic, not inferred</h2>
-        <p class="large-para mb-4">
-          Canadian process serving spans multiple tax jurisdictions: Ontario charges HST, Quebec charges GST plus provincial sales tax, other provinces have their own rules, and US based law firms are not charged Canadian sales tax. An invoice that applies the wrong tax rule is a billing dispute and, in some cases, a compliance issue with the Canada Revenue Agency.
-        </p>
-        <p class="large-para mb-4">
-          The shortcut would have been to ask an AI model to calculate the invoice from case data. AI is good at this kind of structured task right up until it isn&rsquo;t, and when it isn&rsquo;t, the failure mode is silent: a miscalculated tax line that nobody notices until a law firm flags it or an audit catches it.
-        </p>
-        <p class="large-para mb-4">
-          We took the opposite approach. Jurisdiction logic is deterministic Python code, not an AI call. Tax rates are encoded as rules tied to the law firm&rsquo;s billing address and the province where service was performed. Mileage is calculated from Google Maps&rsquo; actual driving route between the server&rsquo;s start point and the target address, not straight line distance. Photocopy charges are calculated per document from the case file. Rush surcharges are applied based on flags set at intake. Court addresses come from a seeded court book and are never guessed by the AI. Affidavits for Quebec use their own rendering.
-        </p>
-        <p class="large-para mb-4">
-          The AI&rsquo;s role in the invoice flow is bounded: it can suggest line items based on case data when the admin is reviewing the invoice, but it cannot change a tax rate, modify a calculated charge, or push the invoice to the law firm. Calculation is code, AI is a suggestion layer, human approval is required before any invoice is sent.
-        </p>
-        <p class="large-para mb-0">
-          The principle is the same one that runs through every decision in this build: AI is good for unstructured to structured (parsing documents, drafting language) and bad for deterministic calculation. Use it where it has an edge and replace it with code where it doesn&rsquo;t.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="production">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What the platform looks like in production</h2>
-        <p class="large-para mb-4">
-          A law firm emails court documents to an inbound address. The system parses the email, extracts attachments, and runs AI document parsing over the PDFs to build a draft case file. The admin reviews the case in a split screen UI, corrects anything wrong, and approves. The system assigns process servers to jobs based on location and availability. A zip-code lookup ties each post to the local service area page for that job&rsquo;s location. An AI route planner plans and orders each server&rsquo;s daily attempts. Servers see their assignments on a mobile interface, drive to the address, and log attempts with GPS, timestamp, and optional photo. Every server note passes through the admin approval queue before entering the official record.
-        </p>
-        <p class="large-para mb-4">
-          One file can hold several services, and those services can be mixed types. Each service shares the file&rsquo;s activity log: GPS, photos, documents, and a cost rollup. Each one is billable. Skip trace records the subject and aliases, what to find, and known addresses as leads, and an address can be handed to a linked serve. Court services are linked to a case and a courthouse, with tasks such as issue, file, obtain copies, and certify, and with file-by deadlines.
-        </p>
-        <p class="large-para mb-4">
-          When service is confirmed, the system generates a sworn affidavit from court grade templates, pre populated with case data, attempt logs, and evidence. The affidavit goes through DocuSign in enforced order: server signs first, then commissioner. The signed PDF is emailed to the law firm. When service fails after the required number of attempts, the system generates a formal legal non service narrative from the approved attempt logs.
-        </p>
-        <p class="large-para mb-4">
-          The case closes, the invoice generates from deterministic calculation, and the financial dashboard updates. Aged receivables, revenue by law firm, HST and GST collected for government reporting, all visible to the owner without spreadsheet reconciliation.
-        </p>
-        <p class="large-para mb-0">
-          Every process serving company that signs up gets the same workflow with their own isolated workspace, branding, pricing configuration, document templates, and team. The platform owner earns subscription revenue from each tenant.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="standards">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Standards, architecture, and controls</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we would tell the next team</h2>
         <div class="workflow-card p-4 p-lg-5">
           <ul class="mb-0 ps-3" style="line-height: 2;">
-            <li><strong>Multi tenant isolation:</strong> PostgreSQL Row Level Security enforced at the database layer, not the application</li>
-            <li><strong>AI document parsing</strong> with human in the loop review before any data enters the case record</li>
-            <li><strong>Approval queue</strong> for all server notes before they become legal evidence</li>
-            <li><strong>Server side timestamps</strong> on all attempt logs, device clocks recorded for reference only</li>
-            <li><strong>GPS capture</strong> required at moment of logging, retroactive entry blocked</li>
-            <li><strong>Court grade affidavit generation</strong> from HTML/CSS templates via WeasyPrint, with Quebec-specific rendering</li>
-            <li><strong>Court addresses</strong> come from a seeded court book and are never guessed by the AI</li>
-            <li><strong>Automatic server assignment</strong> based on location and availability</li>
-            <li><strong>Zip-code lookup</strong> links each post to the local service area page for the job&rsquo;s location</li>
-            <li><strong>AI route planner</strong> plans and orders each server&rsquo;s daily attempts</li>
-            <li><strong>Skip trace and court services</strong> can sit on one file with other service types, sharing one activity log, and each service is billable</li>
-            <li><strong>Enforced DocuSign signing order:</strong> server then commissioner, with audit trail</li>
-            <li><strong>Deterministic invoice calculation:</strong> jurisdiction aware tax rules, actual route mileage from Google Maps, no AI in the calculation path</li>
-            <li><strong>Audit logging</strong> on every state change with actor, timestamp, action, and prior value</li>
-            <li><strong>Document storage</strong> on encrypted S3 with access controlled by tenant context</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-light-grey" id="lessons">
-    <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we would tell the next team building a legaltech operations platform</h2>
-        <p class="large-para mb-4">A few things we learned that are not obvious until you ship.</p>
-        <div class="workflow-card p-4 p-lg-5">
-          <ul class="mb-0 ps-3" style="line-height: 2;">
-            <li>AI is best for unstructured to structured work (parsing documents, drafting language) and worst for deterministic calculation. Use it where it has an edge and replace it with code where it doesn&rsquo;t. Most legaltech bugs we have seen in other systems come from using AI in the deterministic path.</li>
-            <li>Every digital artifact in a legal workflow has to be traceable. Who created it, when, who changed it, when. If you cannot answer those four questions for any record in your system, your system is not court grade. Build the audit log first.</li>
-            <li>Tenant isolation cannot be a discipline. It has to be enforced by infrastructure. Application level filtering plus tests plus code review will eventually fail. The cost of that failure in a legaltech context is too high.</li>
-            <li>Field operatives are not legal writers. Build the approval queue between them and the legal record. This is the single most valuable compliance control in any legaltech operations platform we have built.</li>
-            <li>Jurisdiction logic is the most boring part of the system and the most expensive part to get wrong. Encode it as deterministic rules, not AI prompts, and version it the way you would version any other regulated logic.</li>
+            <li>AI is best for unstructured-to-structured work, like parsing documents and drafting language, and worst for deterministic calculation. Use it where it has an edge and replace it with code where it doesn’t.</li>
+            <li>Every digital artifact in a legal workflow has to be traceable: who created it, when, who changed it and when. If you cannot answer those four questions for any record, your system is not court grade. Build the audit log first.</li>
+            <li>Tenant isolation cannot be a discipline. It has to be enforced by infrastructure. Application-level filtering plus tests plus code review will eventually fail.</li>
+            <li>Field operatives are not legal writers. Build the approval queue between them and the legal record. It is the single most valuable compliance control in any legal operations platform we have built.</li>
+            <li>Jurisdiction logic is the most boring part of the system and the most expensive part to get wrong. Encode it as deterministic rules, not AI prompts, and version it like any other regulated logic.</li>
           </ul>
         </div>
       </div>
@@ -275,7 +129,7 @@
 
   <%= render "home/case_studies/gallery", slug: "flss-legal-process-serving", caption: "Serva Legal" %>
   <%= render "home/case_studies/client_quote", slug: "flss-legal-process-serving" %>
-  <%= render "home/case_studies/cta", blurb: "If you are building a legal operations platform or modernizing a regulated workflow off Gmail and spreadsheets, we offer a paid scoping call: architecture document, compliance and audit map, and a build plan you own." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a redacted instruction and the affidavit your team prepares from it. We’ll follow one file together." %>
 
   <section class="py-4 bg-light-grey">
     <div class="container text-center">

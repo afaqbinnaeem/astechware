@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          Rescuing a restaurant supply marketplace&rsquo;s search and stability
+          How Restaurant Resource made hard-to-find parts searchable while supplier stock kept changing
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          An emergency performance audit and search rebuild for a large supplier platform, designed to handle complex part numbers, special characters, and real time inventory updates.
+          Client project, Restaurant Resource, United States
         </p>
       </div>
     </div>
@@ -20,83 +20,91 @@
             built: "A stabilized platform and a dedicated search index for complex part numbers.",
             result: "Faster search results through dedicated indexing." %>
 
-  <section class="py-5 bg-white" id="problem">
+  <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <div class="row g-4 align-items-start">
-          <div class="col-12 col-lg-7">
-            <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
-            <p class="large-para mb-3">
-              A B2B industrial restaurant supplier&rsquo;s search engine was effectively broken. With a large catalog, searching for a specific part took too long, driving massive cart abandonment. A previous vendor failed to implement a search architecture that could handle complex part numbers with special characters.
-            </p>
-            <p class="large-para mb-0">
-              The instability wasn&rsquo;t isolated to search: background processing leaked memory, the admin experience degraded under load, and the platform crashed predictably. The rescue required a foundation-first approach: stabilize runtime behavior, fix query patterns, then rebuild search as a dedicated system.
-            </p>
-          </div>
-          <div class="col-12 col-lg-5">
-            <%= render "home/case_studies/at_a_glance",
-              industry: "B2B restaurant supply",
-              client: "Restaurant Resource",
-              country: "United States",
-              what_we_built: "Meilisearch rebuild, Sidekiq stabilization, and real-time inventory ingestion",
-              integrations: "Inventory management API + custom vendor feeds (CSV/XML)",
-              stack: "Ruby on Rails, Sidekiq, Meilisearch" %>
-          </div>
+        <p class="large-para mb-4">
+          Also on this page: <%= link_to "turning a found part, or an emailed order, into a customer-priced order", "#customer-priced-order" %>, a related workflow example on sample data, separate from this client’s build.
+        </p>
+        <p class="large-para mb-0">
+          A restaurant equipment buyer often has the part number in hand. At Restaurant Resource, punctuation in the number could defeat a search, and a slow search could tie up the same system the office used to process orders. A previous vendor had already failed to build search that could handle those part numbers. Supplier stock was changing in the background. Fixing the search box alone would have left the business with an unstable store.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="what-we-changed">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we changed<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We investigated the background workers first and corrected memory leaks that caused the platform to crash under load. We then moved catalog lookup into a dedicated Meilisearch index. Buyers could find parts with complex identifiers, common terms and typing errors, and a search for one part suggests compatible items. We also rebuilt inventory ingestion so stock updates from the supplier API and CSV and XML feeds arrive in real time.
+        </p>
+        <p class="large-para mb-0">
+          That division mattered on a busy day. Buyers could search the catalog without pushing an expensive database query through the order system. Staff could keep working while supplier updates were processed. After the rebuild, part lookups took less than a second on the catalog described here. The admin dashboard uses role-based access, and the platform takes daily encrypted backups kept for 30 days.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we built it this way</h2>
+        <p class="large-para mb-0">
+          A search result answers “Which item did you mean?” Stock answers “Can we supply it?” Combining those questions into one slow query had given the business two problems to diagnose every time someone failed to order. Each now has its own path from source data to storefront.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-changed">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Restaurant Resource</h2>
+        <p class="large-para mb-0">
+          Search is faster and tolerates typos, uptime improved once background processing was stabilized, and staff move through order processing and internal admin work faster.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="customer-priced-order">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <div class="workflow-card p-4 p-lg-5">
+          <p class="small text-muted mb-2">Related workflow example · Sample data</p>
+          <h2 class="h4 mb-3">From identified part to customer-priced order</h2>
+          <p class="large-para mb-4">
+            This related example uses sample ERP records and is separate from Restaurant Resource’s build. The same part has a public price and an effective contract price for one buying account. Before releasing an order, the order desk could inspect the account, pack size, price and stock timestamp. If the latest supplier update is stale, we’d send the order to review. Resending an approved order would keep its original order reference.
+          </p>
+          <p class="large-para mb-0">
+            Many accounts still order by email. Here a buyer emails a request for six items, two of them written with the customer’s own part numbers. We’d match each line to the catalog, using the account’s saved part-number crosswalk where one exists, and price it at that account’s contract price. The order desk would check the draft quote and send it, and an accepted quote would become the order. Signed in to the storefront, the same buyer would see the same contract price and current stock.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section"  id="what-we-built">
-  <%= render "shared/flow_lines_background", tone: "gradient" %>
-    <div class="container flow-lines-content">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-3">
-          We performed an emergency performance audit and replaced the legacy SQL LIKE search with a dedicated in-memory search engine. We also refactored the ingestion pipeline to support real-time inventory updates from multiple supplier feeds.
-        </p>
-        <p class="large-para mb-0">
-          The outcome was a stable, fast platform: sub-second part lookup even with typos and colloquial terms, predictable background processing, and an admin workflow that no longer degrades during daily operational peaks.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="how-it-works">
+  <section class="py-5 bg-light-grey" id="glance">
     <div class="container">
-      <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
-        <ul class="service-page-list mb-4">
-          <li><strong>In memory indexing:</strong> Migrated search to Meilisearch for ultra low latency and typo tolerance.</li>
-          <li><strong>Memory management:</strong> Fixed leaks in background processing that were crashing servers on a predictable cadence.</li>
-          <li><strong>Architecture:</strong> Ruby on Rails &rarr; Sidekiq &rarr; Meilisearch.</li>
-          <li><strong>Integrations:</strong> Inventory management API + custom vendor feeds (CSV/XML).</li>
-          <li><strong>Security:</strong> Secure API gateway; daily encrypted backups (30 day retention); RBAC admin dashboard.</li>
-          <li><strong>AI features:</strong> Semantic matching maps colloquial searches to the correct technical part and suggests compatible items.</li>
-        </ul>
+      <div class="col-12 col-lg-8 mx-auto">
+        <%= render "home/case_studies/at_a_glance",
+          industry: "B2B restaurant supply",
+          client: "Restaurant Resource",
+          country: "United States",
+          what_we_built: "Meilisearch rebuild, Sidekiq stabilization and real-time inventory ingestion",
+          integrations: "Inventory management API plus custom vendor feeds (CSV and XML)",
+          stack: "Ruby on Rails, Sidekiq, Meilisearch" %>
       </div>
     </div>
   </section>
 
   <%= render "home/case_studies/demo_walkthrough", youtube_id: "volhF9mZS5k", iframe_title: "Restaurant Resource directory and marketplace demo" %>
-
-  <section class="py-5 bg-light-grey track-lines-section"  id="results">
-  <%= render "shared/track_lines_background", tone: "gradient" %>
-    <div class="container track-lines-content">
-      <div class="col-12 col-lg-10 mx-auto track-lines-grid">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
-        <ul class="service-page-list mb-0">
-          <li><strong>Faster search results</strong> through dedicated indexing and typo tolerant lookup.</li>
-          <li><strong>Improved uptime</strong> through platform stabilization and safer background processing.</li>
-          <li><strong>Faster admin workflows</strong> for order processing and internal operations.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <%= render "home/case_studies/gallery", slug: "restaurant-resource-rescue" %>
   <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
-  <%= render "home/case_studies/cta", blurb: "We&rsquo;ll stabilize runtime behavior, fix query patterns, then rebuild search as a dedicated system that survives real catalog scale." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one part customers call about even though it’s in your catalog. We’ll follow it from their search phrase to the order desk." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

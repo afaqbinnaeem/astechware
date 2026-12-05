@@ -1,0 +1,60 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          From a dumpster swap to a weight charge the customer can check
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Roll-off and waste hauling · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          At a roll-off swap, a driver can leave one container at the customer’s site and take another to the scale. The dispatcher needs to know where the replacement container is. Billing needs the weight of the full container and the rate on that customer’s order. Treating the swap as a single completed stop loses the detail both teams need.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="one-swap">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One swap, two container movements<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          In this workflow, the driver would scan the outgoing container, record the replacement and attach a site photo, so dispatch can see which unit remains at the job. At the scale, the driver adds the ticket to the outgoing haul. Billing would see the ticket image, hauler, facility, ticket number, date and net tons beside the customer’s order, and an unreadable weight would go to review.
+        </p>
+        <p class="large-para mb-4">
+          The sample agreement includes two tons and charges $80 per additional ton. The ticket shows 2.60 net tons, so the invoice preview would show the 0.60-ton difference and the $48 charge, with the source ticket attached. The same facility ticket uploaded twice would be flagged as a duplicate. A disputed ticket would stay on hold while other approved charges remain available to billing, and a ticket that arrives weeks after the haul would still match to it, so a late weight charge can be billed with its evidence.
+        </p>
+        <p class="large-para mb-0">
+          The same agreement includes seven rental days and charges $10 for each extra day. The container dropped on the 3rd is swapped on the 14th, so the invoice preview would show eleven days on site, four extra days and a $40 charge. The drop and swap photos mark the start and end of the rental, and the contract decides whether the delivery day counts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A photo at the job establishes which container the driver handled. The scale ticket establishes the measured weight. The contract establishes the charge. Keeping the three linked lets the office explain a bill from the original evidence, even after the dispatcher’s shift has ended.
+        </p>
+        <p class="large-para mb-0">
+          Our related work for <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connected routes, location-verified service photos, a customer portal and monthly invoicing. This example would add roll-off container movements and scale-ticket pricing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring one anonymized weight dispute. We’ll reconstruct the charge from the dispatch order, the ticket and the rate sheet." %>
+</div>

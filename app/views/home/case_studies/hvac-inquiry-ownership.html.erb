@@ -1,0 +1,57 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          Who owns an HVAC inquiry after it leaves marketing?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · HVAC and home services · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          A homeowner asks about a replacement system on the company website, then calls the office before anyone answers the form. Marketing sees a lead. The branch sees a booked visit. A follow-up list can still tell a rep to call the homeowner back. Here’s how we’d close that gap for the operations manager who owns that awkward second call.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="inquiry-to-job">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From inquiry to booked work<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          The web inquiry would open with a source, service address and assigned person. The system would read the homeowner’s message, such as “AC blowing warm, unit is 15 years old”, and suggest whether it is a repair or a replacement, how urgent it is and which branch should take it. The office confirms or changes that suggestion before the inquiry is routed, and a branch queue shows inquiries that still need a decision. When the sample ServiceTitan booking comes in, we’d compare its customer, location and job reference with the HubSpot inquiry using fixed rules, not suggestions. A clear match would close the booking follow-up. Two possible properties for the same phone number would send the match to a person, with the reason shown.
+        </p>
+        <p class="large-para mb-0">
+          Moving the visit from Tuesday to Thursday would keep the job link and record one booking. If the job produces an estimate the homeowner has yet to accept, the owner of that estimate would get a separate follow-up. A branch manager could drill from reported bookings to individual jobs and tell booked work, accepted estimates and invoiced revenue apart.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          The easiest way to get a misleading conversion report is to count appointments as jobs. The easiest way to annoy a customer is to treat every similar name as a match. We’d keep the original inquiry, the job and the appointments visible so the branch can check either decision.
+        </p>
+        <p class="large-para mb-0">
+          This example uses sample exports. A live rollout would start with the shop’s existing connectors, tenant permissions and matching rules. ServiceTitan only allows connections through its approved paths, so a live version would run either through its app program or as an app the shop owns on an eligible ServiceTitan plan. Our client work for <%= link_to "Red Dragon HVAC", case_study_path("red-dragon-hvac"), class: "ajax" %> covers a different part of the business, turning technicians’ job photos into manager-approved local posts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring one inquiry that turned into a phone booking. We’ll trace where your branch loses sight of it." %>
+</div>
