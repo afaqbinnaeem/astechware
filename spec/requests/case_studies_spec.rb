@@ -40,6 +40,9 @@ RSpec.describe "Case studies", type: :request do
     expect(workflows.css(".case-kind-example").length).to eq(15)
     expect(document.css("#client-projects .case-study-tile[data-industry='legal']").length).to eq(1)
     expect(document.css("#workflow-examples .case-study-tile[data-industry='legal']").length).to eq(2)
+    expect(document.css("button[data-industry='distribution']").map { |button| button.text.strip }).to eq(["Distribution"])
+    expect(document.css("#client-projects .case-study-tile[data-industry='distribution']").length).to eq(1)
+    expect(document.css("#workflow-examples .case-study-tile[data-industry='distribution']").length).to eq(1)
   end
 
   it "redirects the three old addresses and serves the new ones" do

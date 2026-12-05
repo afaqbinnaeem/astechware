@@ -60,6 +60,7 @@
                 ["legal", "Legal"],
                 ["real_estate", "Real estate"],
                 ["healthcare", "Healthcare"],
+                ["distribution", "Distribution"],
                 ["more", "More industries"]
               ].each do |key, label| %>
                 <button type="button" class="btn btn-sm <%= key == "all" ? "btn-primary" : "btn-outline-primary" %> rounded-pill px-3" data-case-study-filter-target="industryButton" data-action="click->case-study-filter#selectIndustry" data-industry="<%= key %>" aria-pressed="<%= key == "all" %>"><%= label %></button>
@@ -128,6 +129,11 @@
   .hero-portfolio.hero-section {
     padding-top: 1.25rem;
     padding-bottom: 0.75rem;
+  }
+
+  /* Homepage reserves three lines for the rotating phrase. This title is one line. */
+  .hero-portfolio.hero-section h1.display-4 {
+    min-height: 0;
   }
 
   .case-study-tile.is-hidden,

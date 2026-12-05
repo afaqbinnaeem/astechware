@@ -65,7 +65,7 @@
   slug: private-clinic-booking-scribe
   type: client_project
   title: "How a private clinic books visits and keeps unsigned notes out of the chart"
-  description: "Booking, a drafted visit note, and nothing in the chart until the provider approves it."
+  description: "Appointments sync as bookings change. Draft visit notes reach the chart after provider approval."
   label: Healthcare
   client_name: Private clinic group
   filter_group: healthcare
@@ -77,7 +77,7 @@
   description: "Part numbers with punctuation and typos found in under a second, with stock updated from supplier feeds."
   label: Distribution
   client_name: Restaurant Resource
-  filter_group: more
+  filter_group: distribution
   featured: false
 - position: 10
   slug: atp-pilates-platform
@@ -232,7 +232,7 @@
   title: "An emailed order in the customer’s own part numbers"
   description: "How we’d match each line to the catalog and price it at the account’s contract price."
   label: Distribution
-  filter_group: more
+  filter_group: distribution
   featured: false
 - position: 28
   slug: atp-pilates-platform

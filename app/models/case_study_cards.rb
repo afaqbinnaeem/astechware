@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class CaseStudyCards
-  GROUP_ORDER = %w[construction logistics_field_service legal real_estate healthcare more].freeze
+  GROUP_ORDER = %w[construction logistics_field_service legal real_estate healthcare distribution more].freeze
 
   def self.all
     @all ||= YAML.safe_load_file(Rails.root.join("config/case_study_cards.yml"), aliases: false).map do |card|
