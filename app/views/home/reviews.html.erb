@@ -40,6 +40,10 @@ reviews = [
     image: "ahmad/clients/zach.jpg", image_alt: "Zach Marion, Founder, Shoreline Waste Solutions",
     text: "A'sTechware have been outstanding partners. They are responsive, detail-oriented, and focused on delivering quality results. I highly recommend them for any project. Looking forward to working with them again in the future.",
     source: "Upwork", source_url: "https://www.upwork.com/freelancers/~01eb09bb74c3e6d04b" },
+  { name: "Zach Marion", role: "Owner, Shoreline Waste Solutions", location: "United States",
+    image: "ahmad/clients/zach.jpg", image_alt: "Zach Marion, Founder, Shoreline Waste Solutions",
+    text: "A'sTechware's customer service has been impressive. We would not have been able to scale past our current number of customers. Since using this, we have grown 100% over the last 2 years.",
+    source: "Clutch", source_url: "https://clutch.co/profile/astechware" },
   { name: "Brianne Harvey", role: "Founder at Restaurant Resource", location: "United States",
     image: "ahmad/clients/Brianne.jpeg", image_alt: "Brianne Harvey, Founder at Restaurant Resource",
     text: "Ahmad has been an exceptional contractor, and we feel incredibly fortunate to have found him. He brings deep technical knowledge to the table, offers thoughtful feedback, and consistently recommends smarter, more efficient solutions.",
@@ -69,8 +73,8 @@ end %>
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Client Reviews",
-    description: "Client reviews for A'sTechware on Upwork and LinkedIn from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource and other production clients.",
-    keywords: "A'sTechware reviews, GolfPay360 review, Shoreline Waste review, InstaShowing review, Restaurant Resource review, Upwork reviews, LinkedIn recommendations"
+    description: "Client reviews for A'sTechware on Upwork, LinkedIn and Clutch from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource and other production clients.",
+    keywords: "A'sTechware reviews, Clutch review, GolfPay360 review, Shoreline Waste review, InstaShowing review, Restaurant Resource review, Upwork reviews, LinkedIn recommendations"
   ) %>
 <% end %>
 
@@ -85,7 +89,7 @@ end %>
         </h1>
         <p class="lead mb-0 hero-lead"
            style="max-width: 36rem">
-          5.0 on Upwork &middot; recommendations on LinkedIn
+          5.0 on Upwork and <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer">Clutch</a> &middot; recommendations on LinkedIn
         </p>
       </div>
     </div>
@@ -96,7 +100,7 @@ end %>
 <div class="py-5 bg-light" id="client_reviews">
   <div class="container">
     <div class="text-center mb-5">
-      <p class="large-para mb-0">Every review below is from a real engagement, verifiable on Upwork or LinkedIn.</p>
+      <p class="large-para mb-0">Every review below is from a real engagement, verifiable on Upwork, LinkedIn or <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer">Clutch</a>.</p>
     </div>
     <div class="row g-4">
       <% reviews.each do |review| %>
@@ -117,7 +121,7 @@ end %>
                 </div>
                 <span class="badge bg-light text-dark border"><%= review[:location] %></span>
               </div>
-              <% if review[:source] == "Upwork" %>
+              <% if review[:source] == "Upwork" || review[:source] == "Clutch" %>
                 <div class="text-warning mb-2" role="img" aria-label="5 out of 5 stars">
                   <i class="fa fa-star" aria-hidden="true"></i>
                   <i class="fa fa-star" aria-hidden="true"></i>
