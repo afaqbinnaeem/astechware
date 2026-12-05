@@ -20,11 +20,13 @@
             built: "Booking and an AI scribe, with the provider approving every note before it reaches the EHR.",
             result: "A provider-approved SOAP note with checked diagnosis codes." %>
 
+  <%= render "home/case_studies/rollout_notes", body: "We launched online and phone booking synced with athenahealth first, then the scribe with a first group of providers. The clinic’s leadership approved each stage, and providers tested the scribe on real visits, reviewing every draft against their own judgment before signing. We watched the booking sync for errors before each new location went live. Today providers correct anything flagged “VERIFY” before approving a note, the front desk handles booking issues, and our team monitors the athenahealth connection." %>
+
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">
-          Also on this page: <%= link_to "visits that need a room or a video link", "#room-or-video-visit" %>, a related workflow example on sample data, separate from this client’s build.
+          A related workflow example on sample data, separate from this client’s build: <%= link_to "“The provider is free. Is the room?”", "#room-or-video-visit" %>
         </p>
         <p class="large-para mb-0">
           A private clinic group had tried three tools that didn’t connect. Its booking widget didn’t sync with athenahealth. Its answering service took messages but couldn’t book. Its scribe tool wasn’t HIPAA eligible. Providers still wrote their SOAP notes from memory every evening, and scheduling details were scattered between spreadsheets, the EHR and the front desk.
@@ -111,10 +113,16 @@
       <div class="col-12 col-lg-10 mx-auto">
         <div class="workflow-card p-4 p-lg-5">
           <p class="small text-muted mb-2">Related workflow example · Sample data</p>
-          <h2 class="h4 mb-3">Visits that need a room or a video link</h2>
+          <h2 class="h4 mb-3">The provider is free. Is the room?</h2>
           <p class="large-para mb-4">
             This related example uses synthetic scheduling data and is separate from the clinic group’s build. A 40-minute consult needs a provider, an equipped room and a preparation interval. If the provider is free while the room is occupied, we’d keep that time out of both booking channels. Staff could inspect the constraint and choose the next workable slot. The room and preparation rules would live in our scheduling layer, and only the provider’s appointment would go to athenahealth.
           </p>
+          <%= render "home/case_studies/sample_record",
+                headers: ["40-minute consult", "Provider", "Equipped room", "Offered on web and phone?"],
+                rows: [
+                  ["Tue 9:00", "Free", "Booked until 9:30", "No"],
+                  ["Tue 10:00", "Free", "Free, preparation done by 9:50", "Yes"]
+                ] %>
           <p class="large-para mb-0">
             Virtual visits would follow the same rules. A video-eligible follow-up needs the provider and a link but no room, and a first visit that must be in person would never be offered virtually. The confirmation would carry the link, and the note would get the same provider review.
           </p>
@@ -154,8 +162,8 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/gallery", slug: "medical-voice-ai" %>
-  <%= render "home/case_studies/client_quote", slug: "medical-voice-ai" %>
+  <%= render "home/case_studies/gallery", slug: "private-clinic-booking-scribe" %>
+  <%= render "home/case_studies/client_quote", slug: "private-clinic-booking-scribe" %>
   <%= render "home/case_studies/cta", blurb: "Bring one visit type your front desk has to remember special rules for. We’ll map it from booking to chart." %>
 
   <section class="py-4 bg-white">

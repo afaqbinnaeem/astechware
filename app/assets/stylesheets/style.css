@@ -15326,3 +15326,28 @@ body:not(.home-page) :is(
   }
 }
 
+.sample-record-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.sample-record-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.sample-record-table th,
+.sample-record-table td {
+  border-bottom: 1px solid rgba(36, 42, 59, 0.12);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sample-record-table th {
+  font-weight: 600;
+}
+

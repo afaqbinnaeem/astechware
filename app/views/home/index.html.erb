@@ -35,30 +35,21 @@
   ]
 %>
 <% set_meta_tags(
-  title: "Global Leader in Operations Software",
-  description: "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.",
+  site: "",
+  title: "A'sTechware: Operations Software for Construction, Logistics, Legal, Real Estate & Healthcare",
+  description: "A'sTechware (AsTechware LLC) builds operations software for construction, logistics and field service, legal, real estate and healthcare teams.",
   keywords: "AI development company, automation agency, custom software, legal tech, healthcare software, construction software, logistics automation, marketing automation, real estate software, field service software, milestone delivery"
 ) %>
 <% content_for :carousel_libraries, "slick" %>
 <% content_for :head do %>
-  <% home_base = Rails.env.production? ? "https://astechware.com" : root_url.chomp("/") %>
-  <script type="application/ld+json">
-  <%= raw({
-    "@context" => "https://schema.org",
-    "@type" => "WebSite",
-    "name" => "A'sTechware",
-    "url" => home_base,
-    "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.",
-    "publisher" => { "@id" => "https://astechware.com/#organization" }
-  }.to_json) %>
-  </script>
+  <% home_base = "https://astechware.com" %>
   <script type="application/ld+json">
   <%= raw({
     "@context" => "https://schema.org",
     "@type" => "ProfessionalService",
     "name" => "A'sTechware",
     "url" => home_base,
-    "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.",
+    "description" => "A'sTechware (AsTechware LLC) builds operations software for construction, logistics and field service, legal, real estate and healthcare teams.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
     "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
     "knowsAbout" => ["Custom Software", "Workflow Automation", "AI Agents", "API Integrations", "Marketing automation", "Legal Tech", "Healthcare AI", "Construction Software", "Logistics Automation", "Legal teams", "Clinics", "Contractors", "Wholesalers", "Field crews", "Brokerages", "Marketing teams", "Ops teams"],
@@ -281,7 +272,7 @@
         <% end %>
       </div>
       <div class="col-12 col-lg-4">
-        <%= link_to case_study_path("flss-legal-process-serving"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
+        <%= link_to case_study_path("serva-legal-process-serving"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
           <div class="build-system-card p-4 h-100">
             <span class="case-pill">Legal</span>
             <h3 class="h5 mb-2">Serva Legal</h3>

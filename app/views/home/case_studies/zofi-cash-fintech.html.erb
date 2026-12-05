@@ -6,7 +6,7 @@
           Earned wage access app with automated repayment
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A full stack EWA ecosystem that calculates &ldquo;earned but unpaid&rdquo; wages in real time and settles advances automatically, built for payroll correctness and bank grade security.
+          A full stack EWA ecosystem that calculates “earned but unpaid” wages in real time and settles advances automatically, built for payroll correctness and bank grade security.
         </p>
       </div>
     </div>
@@ -18,7 +18,7 @@
   <%= render "home/case_studies/in_short",
             problem: "Employers needed earned wage access without manual accounting overhead.",
             built: "A real-time accrual engine and payroll settlement that keeps HR out of the loop.",
-            result: "Zero manual HR work across the advance to repayment lifecycle." %>
+            result: "Advances are repaid through payroll deductions, without HR handling each one by hand." %>
 
   <section class="py-5 bg-white" id="problem">
     <div class="container">
@@ -26,11 +26,11 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
           <p class="large-para mb-3">
-            In emerging markets, <strong>70% of the workforce</strong> faces high interest predatory lending between pay cycles. Employers needed a way to offer Earned Wage Access (EWA)
+            In many emerging markets, hourly workers turn to high-interest lenders between pay cycles. Employers needed a way to offer Earned Wage Access (EWA)
             without impacting their own cash flow or creating manual accounting overhead.
           </p>
           <p class="large-para mb-0">
-            The technical hurdle was building a real time accrual engine that can calculate &ldquo;unpaid but earned&rdquo; wages across disparate payroll systems with varying tax brackets, while staying
+            The technical hurdle was building a real time accrual engine that can calculate “unpaid but earned” wages across disparate payroll systems with varying tax brackets, while staying
             correct under edge cases (time corrections, partial periods, and payout failures) and keeping HR out of the loop.
           </p>
         </div>
@@ -54,12 +54,13 @@
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-3">
           A full stack FinTech ecosystem that enables instant wage withdrawals. We engineered a proprietary accrual logic layer that syncs with employer attendance data to compute a
-          &ldquo;Safe to Withdraw&rdquo; limit, preventing over drafting and payroll discrepancies.
+          “Safe to Withdraw” limit, preventing over drafting and payroll discrepancies.
         </p>
         <p class="large-para mb-0">
           The platform is designed to be operationally invisible: advances are calculated deterministically (net of taxes and contributions), disbursements are handled through integrated payout
           rails, and settlement is automated via bank/ERP compatible files so HR and payroll do not reconcile transactions manually.
         </p>
+        <p class="large-para mt-3 mb-0">If a payout fails or a timesheet is corrected, the employer’s admin resolves it in the dashboard.</p>
       </div>
     </div>
   </section>
@@ -71,7 +72,7 @@
         <ul class="service-page-list mb-4">
           <li><strong>Deterministic accrual logic:</strong> Formula based engine calculates net pay (after taxes/social contributions) on a per diem basis.</li>
           <li><strong>Automated batch settlement:</strong> Middleware generates ISO 20022 compliant settlement files for employer banking at month end.</li>
-          <li><strong>Architecture:</strong> Flutter (Mobile) &rarr; Node.js (Microservices) &rarr; PostgreSQL (High Availability RDS).</li>
+          <li><strong>Architecture:</strong> Flutter (Mobile) → Node.js (Microservices) → PostgreSQL (High Availability RDS).</li>
           <li><strong>Integrations:</strong> Plaid/Okra (bank verification), M Pesa/Airtel Money (disbursement), SAP/Oracle ERP connectors.</li>
           <li><strong>Security:</strong> KYC/AML screening via Jumio, AES 256 encryption, and multi factor authentication (MFA).</li>
           <li><strong>AI features:</strong> Repayment predictor adjusts risk based withdrawal limits using attendance and withdrawal frequency signals.</li>
@@ -80,7 +81,7 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/demo_walkthrough", youtube_id: "EkNUzDFSpMY", iframe_title: "ZofiCash salary advance fintech demo" %>
+  <%= render "home/case_studies/demo_walkthrough", youtube_id: "EkNUzDFSpMY", iframe_title: "ZofiCash salary advance fintech" %>
 
   <section class="py-5 bg-light-grey track-lines-section"  id="results">
   <%= render "shared/track_lines_background", tone: "gradient" %>
@@ -90,7 +91,7 @@
         <ul class="service-page-list mb-0">
           <li><strong>High adoption</strong> supported by a reliable withdrawal and settlement experience.</li>
           <li><strong>Strong repayment</strong> through at source payroll deductions and configurable risk controls.</li>
-          <li><strong>Zero manual HR work</strong> across the advance to repayment lifecycle.</li>
+          <li>Advances are repaid through payroll deductions, without HR handling each one by hand.</li>
         </ul>
       </div>
     </div>
@@ -98,7 +99,7 @@
 
   <%= render "home/case_studies/gallery", slug: "zofi-cash-fintech" %>
   <%= render "home/case_studies/client_quote", slug: "zofi-cash-fintech" %>
-  <%= render "home/case_studies/cta", blurb: "We&rsquo;ll design your payout + payroll settlement flows for correctness, auditability, and scale." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one pay cycle and your payroll export. We’ll work through how an advance would be repaid." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

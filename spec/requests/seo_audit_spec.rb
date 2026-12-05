@@ -35,7 +35,7 @@ RSpec.describe "SEO audit", type: :request do
     expect(doc.css("h1").length).to eq(1)
     expect(doc.at_css("title").text).to include("Wholesale Distribution Software")
     expect(doc.at_css('meta[name="description"]')["content"]).to eq(
-      "Software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP for your team to check, plus proof of delivery from the driver's phone."
+      "A'sTechware builds software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP to check, plus proof of delivery."
     )
     expect(sitemap_paths).to include("/solutions/wholesale-distribution")
   end

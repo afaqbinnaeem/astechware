@@ -32,6 +32,14 @@
         <p class="large-para mb-4">
           Each brand supplies a sample job export. The group controller defines the reporting week and agrees a common measure with both managers. In this scenario, Brand A closed 106 jobs, and its local total stays at 106. Of those, 100 satisfy the agreed definition of a completed revenue job. The six no-charge callbacks would get their own line, so the operating team can still investigate them.
         </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Brand A, reporting week", "Jobs"],
+              rows: [
+                ["Closed jobs (Brand A’s own count)", "106"],
+                ["No-charge callbacks, shown on their own line", "6"],
+                ["Meet the agreed revenue-job definition (group report)", "100"]
+              ],
+              amount_columns: [1] %>
         <p class="large-para mb-0">
           A new job type appears in Brand B’s next file. The report would mark the brand’s total as provisional, and the system would suggest a category from the type’s name and sample jobs, with its reasoning. The integration lead approves or changes it. Once the mapping is approved, the team would see the changed total, the definition and the underlying jobs, and the group figure would still be calculated from the shared definition. Each GM would see their own detail, and the group view would show the figures its users are authorized to inspect.
         </p>

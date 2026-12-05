@@ -6,7 +6,7 @@ class IntegrationCatalog
     "quickbooks-online" => {
       name: "QuickBooks Online",
       title: "QuickBooks Online Integration",
-      meta_description: "QuickBooks Online integration for construction platforms: per-company jobs, cost codes, invoices, and payments synced two-way without duplicate numbering.",
+      meta_description: "A'sTechware builds QuickBooks Online integration for construction: per-company jobs, cost codes, invoices and payments, without duplicate numbering.",
       intro: [
         "We build QuickBooks Online sync layers where the accounting ledger stays authoritative and your operational system stops minting duplicate job, invoice, and cost code records.",
         "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts, atomic numbering, and Change Data Capture on the Item list.",
@@ -56,7 +56,7 @@ class IntegrationCatalog
     "stripe" => {
       name: "Stripe & Stripe Connect",
       title: "Stripe & Stripe Connect Integration",
-      meta_description: "Stripe and Stripe Connect engineering for marketplaces and booking platforms: split payouts, Stripe Terminal, idempotent webhooks, and ledger-first reconciliation.",
+      meta_description: "A'sTechware builds Stripe and Stripe Connect for marketplaces: split payouts, Stripe Terminal, idempotent webhooks and ledger-first reconciliation.",
       intro: [
         "We integrate Stripe and Stripe Connect where money movement has to stay correct under retries, out-of-order webhooks, and partial outages, not where a button charges a card once.",
         "We have shipped Stripe Connect split payouts for a PropTech marketplace (owner, reserve, and platform fee splits at the point of transaction) and card-present Stripe Terminal flows on a multi-tenant golf booking platform.",
@@ -77,7 +77,7 @@ class IntegrationCatalog
         "Webhook ingestion with signature verification, replay protection, and idempotency stores",
         "Operator tooling for stuck payouts, dispute trails, and safe test environments"
       ],
-      case_study_slugs: %w[vestra-payments golfpay360-saas shoreline-waste-logistics],
+      case_study_slugs: %w[vestra-payments golfpay360-tee-time-booking shoreline-waste-logistics],
       industry_path: :industry_financial_path,
       industry_label: "Fintech & payments",
       faqs: [
@@ -106,7 +106,7 @@ class IntegrationCatalog
     "payment-gateway-migration" => {
       name: "Payment Processor Migration",
       title: "Payment Processor Migration",
-      meta_description: "Payment processor migration for booking and SaaS platforms: cut over online and card-present rails with reconciliation, webhooks, and idempotent charges.",
+      meta_description: "A'sTechware plans payment processor migrations for booking and SaaS platforms: online and card-present cutover, webhooks and reconciliation.",
       intro: [
         "Processor migrations fail when teams treat them as a config swap instead of a money-state problem: open authorizations, saved payment methods, historical reconciliation, and in-flight subscriptions all have to land cleanly.",
         "Our shipped payment work on GolfPay360 (Stripe Terminal plus Clover and Square POS SDKs on a serverless booking stack) shows how we design rails, locks, and reconciliation so peak traffic does not double-charge.",
@@ -127,7 +127,7 @@ class IntegrationCatalog
         "POS and Terminal integration testing under concurrency and offline retries",
         "Monitoring and alerting for divergence between processor dashboards and your database ledger"
       ],
-      case_study_slugs: %w[golfpay360-saas],
+      case_study_slugs: %w[golfpay360-tee-time-booking],
       industry_path: :industry_financial_path,
       industry_label: "Fintech & payments",
       faqs: [
@@ -152,7 +152,7 @@ class IntegrationCatalog
     "twilio" => {
       name: "Twilio",
       title: "Twilio SMS, Voice & AI Phone Agents",
-      meta_description: "Twilio SMS, voice, and AI phone agent integration for clinics and home services: programmable voice, MMS ingestion, and telephony wired to your workflows.",
+      meta_description: "A'sTechware builds Twilio SMS, voice and phone-agent integration for clinics and home services, wired into the workflows your team already runs.",
       intro: [
         "We integrate Twilio where messaging or voice is part of a regulated or revenue-critical workflow, not as a one-off SMS alert bolted on at the end.",
         "We have shipped Twilio programmable voice for HIPAA-ready clinic booking, MMS ingestion for HVAC technicians texting job photos, and Twilio SMS alerts on a real estate showing platform.",
@@ -173,7 +173,7 @@ class IntegrationCatalog
         "Queue and staff notification wiring when calls arrive outside business hours",
         "Observability on delivery failures, latency, and carrier error codes"
       ],
-      case_study_slugs: %w[medical-voice-ai red-dragon-hvac instashowing-real-estate],
+      case_study_slugs: %w[private-clinic-booking-scribe red-dragon-hvac instashowing-real-estate],
       industry_path: :industry_private_clinics_path,
       industry_label: "Private clinics",
       faqs: [
@@ -202,7 +202,7 @@ class IntegrationCatalog
     "microsoft-365-outlook" => {
       name: "Microsoft 365 & Outlook",
       title: "Microsoft 365 & Outlook Email Automation",
-      meta_description: "Microsoft 365 and Outlook automation for construction teams: vendor bills from shared mailboxes matched to subcontracts and jobs without retyping.",
+      meta_description: "A'sTechware builds Microsoft 365 and Outlook automation for construction: vendor bills from shared mailboxes matched to subcontracts and jobs.",
       intro: [
         "Construction and ops teams drown in subcontract PDFs, insurance certificates, and vendor bills that arrive in Outlook long before they belong in a job ledger.",
         "On the construction management platform we shipped, Microsoft 365 shared mailboxes feed vendor invoice ingestion matched to subcontracts, alongside QuickBooks Online sync per company.",
@@ -248,7 +248,7 @@ class IntegrationCatalog
     "google-business-profile" => {
       name: "Google Business Profile",
       title: "Google Business Profile Automation",
-      meta_description: "Google Business Profile API integration for home services: MMS job photos turned into approval-gated local posts with Vision AI captions and manager review.",
+      meta_description: "A'sTechware builds Google Business Profile integration for home services: job photos become local posts only after a manager approves them.",
       intro: [
         "Home services companies lose map-pack visibility when technicians complete great work but nobody publishes fresh, location-relevant proof.",
         "For Red Dragon HVAC we built a headless pipeline: Twilio MMS ingestion, metadata stripping, Vision AI captions, and management approval before posts hit Google Business Profile (and Meta when enabled).",
@@ -294,7 +294,7 @@ class IntegrationCatalog
     "docusign" => {
       name: "DocuSign",
       title: "DocuSign Integration",
-      meta_description: "DocuSign integration for legal and real estate workflows: signing order enforcement, offer packages, and audit trails on every document view.",
+      meta_description: "A'sTechware builds DocuSign integration for legal and real estate: signing order, offer packages, and an audit trail on every document view.",
       intro: [
         "DocuSign integrations fail when envelopes are treated as attachments instead of state machines tied to your database.",
         "We have shipped a built-in signing tool for court-grade affidavits on Serva Legal (server first, then commissioner) and DocuSign on offer workflows for InstaShowing.",
@@ -315,7 +315,7 @@ class IntegrationCatalog
         "Staff UI for resend, void, and correct recipient mistakes without breaking audit trails",
         "Sandbox-to-production promotion checklists and embedded signing where appropriate"
       ],
-      case_study_slugs: %w[flss-legal-process-serving instashowing-real-estate],
+      case_study_slugs: %w[serva-legal-process-serving instashowing-real-estate],
       industry_path: :industry_legal_path,
       industry_label: "Legal operations",
       faqs: [
@@ -340,7 +340,7 @@ class IntegrationCatalog
     "fhir-ehr" => {
       name: "FHIR & EHR",
       title: "FHIR & EHR Integration",
-      meta_description: "FHIR and EHR integration for healthcare platforms: bi-directional FHIR R4 sync, SMART on FHIR authorization, and adapters proven with athenahealth.",
+      meta_description: "A'sTechware builds FHIR and EHR integration: bi-directional FHIR R4 sync, SMART on FHIR authorization, and adapters proven with athenahealth.",
       intro: [
         "Healthcare integrations fail when teams treat FHIR like a REST CRUD exercise instead of a conflict, consent, and audit problem.",
         "We shipped bi-directional FHIR R4 sync with athenahealth on a HIPAA-ready voice booking and AI scribe platform: SMART on FHIR authorization, adapter patterns for other FHIR-capable EHRs, and clinical notes that require provider approval before they touch the chart.",
@@ -361,7 +361,7 @@ class IntegrationCatalog
         "PHI boundaries so de-identified AI layers never receive raw identifiers",
         "Monitoring on throttling, partial batches, and failed writes with replay tooling"
       ],
-      case_study_slugs: %w[medical-voice-ai],
+      case_study_slugs: %w[private-clinic-booking-scribe],
       industry_path: :industry_healthcare_path,
       industry_label: "Healthcare AI",
       faqs: [
@@ -390,7 +390,7 @@ class IntegrationCatalog
     "reso-mls" => {
       name: "MLS & RESO",
       title: "MLS & RESO Web API Integration",
-      meta_description: "MLS and RESO Web API integration for real estate platforms: listing data in showing and offer workflows without retyping fields from the MLS.",
+      meta_description: "A'sTechware builds MLS and RESO Web API integration so listing data reaches showing and offer workflows without retyping fields from the MLS.",
       intro: [
         "Showing and offer tools break when listing data is copied from MLS exports that are already stale.",
         "On InstaShowing we integrated RESO Web API for MLS listing data alongside DocuSign offer flows and Twilio SMS alerts: one ledger for showings, feedback, and offers.",
@@ -435,7 +435,7 @@ class IntegrationCatalog
     }
   }.freeze
 
-  INDEX_META_DESCRIPTION = "Integrations we ship in production: QuickBooks, Stripe, Twilio, Outlook, DocuSign, FHIR and MLS for teams in the US, UK, Canada and Australia.".freeze
+  INDEX_META_DESCRIPTION = "A'sTechware ships integrations in production: QuickBooks, Stripe, Twilio, Outlook, DocuSign, FHIR and MLS for US, UK, Canadian and Australian teams.".freeze
 
   def self.all
     INTEGRATIONS

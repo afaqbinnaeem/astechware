@@ -8,7 +8,8 @@
       <ul class="enterprise-nav-menu list-unstyled m-0 d-flex align-items-center flex-wrap">
         <li class="enterprise-nav-item dropdown">
           <button type="button" class="enterprise-nav-link dropdown-toggle" id="navServices" data-bs-toggle="dropdown" aria-expanded="false">Services</button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navServices">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navServices" data-nosnippet>
+          <ul class="list-unstyled m-0">
             <li><%= link_to "AI Agents & Automation", ai_agent_development_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Custom Software, Web & Mobile", custom_software_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "MVP Development", mvp_development_path, class: "dropdown-item ajax" %></li>
@@ -20,10 +21,12 @@
             <li><hr class="dropdown-divider"></li>
             <li><%= link_to "All services", services_path, class: "dropdown-item ajax" %></li>
           </ul>
+          </div>
         </li>
         <li class="enterprise-nav-item dropdown">
           <button type="button" class="enterprise-nav-link dropdown-toggle" id="navIndustries" data-bs-toggle="dropdown" aria-expanded="false">Industries</button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navIndustries">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navIndustries" data-nosnippet>
+          <ul class="list-unstyled m-0">
             <li><%= link_to "Legal", industry_legal_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Healthcare", industry_healthcare_path, class: "dropdown-item ajax" %></li>
             <% if route_helper_defined?(:industry_private_clinics_path) %>
@@ -52,11 +55,13 @@
               <li><%= link_to "Fitness Studios", industry_fitness_studios_path, class: "dropdown-item ajax" %></li>
             <% end %>
           </ul>
+          </div>
         </li>
         <% if route_helper_defined?(:hire_ai_engineers_path) || route_helper_defined?(:hire_dedicated_developers_path) %>
           <li class="enterprise-nav-item dropdown">
             <button type="button" class="enterprise-nav-link dropdown-toggle" id="navHire" data-bs-toggle="dropdown" aria-expanded="false">Hire Engineers</button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navHire">
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navHire" data-nosnippet>
+          <ul class="list-unstyled m-0">
               <% if route_helper_defined?(:hire_ai_engineers_path) %>
                 <li><%= link_to "Hire AI Engineers", hire_ai_engineers_path, class: "dropdown-item ajax" %></li>
               <% end %>
@@ -64,6 +69,7 @@
                 <li><%= link_to "Hire Dedicated Developers", hire_dedicated_developers_path, class: "dropdown-item ajax" %></li>
               <% end %>
             </ul>
+          </div>
           </li>
         <% end %>
         <li class="enterprise-nav-item"><%= link_to "Case Studies", case_studies_path, class: "enterprise-nav-link ajax" %></li>
@@ -72,20 +78,24 @@
         <% end %>
         <li class="enterprise-nav-item dropdown">
           <button type="button" class="enterprise-nav-link dropdown-toggle" id="navResources" data-bs-toggle="dropdown" aria-expanded="false">Resources</button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navResources">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navResources" data-nosnippet>
+          <ul class="list-unstyled m-0">
             <li><%= link_to "Blog", blogs_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Our Methodology", methodology_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "How We De-Risk Projects", derisk_projects_path, class: "dropdown-item ajax" %></li>
           </ul>
+          </div>
         </li>
         <li class="enterprise-nav-item dropdown">
           <button type="button" class="enterprise-nav-link dropdown-toggle" id="navCompany" data-bs-toggle="dropdown" aria-expanded="false">Company</button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navCompany">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navCompany" data-nosnippet>
+          <ul class="list-unstyled m-0">
             <li><%= link_to "About", about_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Client Reviews", reviews_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Gulf (GCC)", gcc_path, class: "dropdown-item ajax" %></li>
             <li><%= link_to "Contact", contact_path, class: "dropdown-item ajax" %></li>
           </ul>
+          </div>
         </li>
         <li class="enterprise-nav-item enterprise-nav-cta">
           <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill px-4 enterprise-cta-btn">
@@ -111,7 +121,7 @@
             <li class="menu-item"><%= link_to "Home", root_path, class: "ajax" %></li>
             <li class="menu-item menu-item-has-children">
               <span class="menu-item-label">Services</span>
-              <ul class="sub-menu list-unstyled m-0 ps-3">
+              <div data-nosnippet><ul class="sub-menu list-unstyled m-0 ps-3">
                 <li><%= link_to "AI Agents & Automation", ai_agent_development_path, class: "ajax" %></li>
                 <li><%= link_to "Custom Software, Web & Mobile", custom_software_path, class: "ajax" %></li>
                 <li><%= link_to "MVP Development", mvp_development_path, class: "ajax" %></li>
@@ -122,10 +132,11 @@
                 <li><%= link_to "Marketing automation", marketing_automation_path, class: "ajax" %></li>
                 <li><%= link_to "All services", services_path, class: "ajax" %></li>
               </ul>
+              </div>
             </li>
             <li class="menu-item menu-item-has-children">
               <span class="menu-item-label">Industries</span>
-              <ul class="sub-menu list-unstyled m-0 ps-3">
+              <div data-nosnippet><ul class="sub-menu list-unstyled m-0 ps-3">
                 <li><%= link_to "Legal", industry_legal_path, class: "ajax" %></li>
                 <li><%= link_to "Healthcare", industry_healthcare_path, class: "ajax" %></li>
                 <% if route_helper_defined?(:industry_private_clinics_path) %>
@@ -154,11 +165,12 @@
                   <li><%= link_to "Fitness Studios", industry_fitness_studios_path, class: "ajax" %></li>
                 <% end %>
               </ul>
+              </div>
             </li>
             <% if route_helper_defined?(:hire_ai_engineers_path) || route_helper_defined?(:hire_dedicated_developers_path) %>
               <li class="menu-item menu-item-has-children">
                 <span class="menu-item-label">Hire Engineers</span>
-                <ul class="sub-menu list-unstyled m-0 ps-3">
+                <div data-nosnippet><ul class="sub-menu list-unstyled m-0 ps-3">
                   <% if route_helper_defined?(:hire_ai_engineers_path) %>
                     <li><%= link_to "Hire AI Engineers", hire_ai_engineers_path, class: "ajax" %></li>
                   <% end %>
@@ -166,6 +178,7 @@
                     <li><%= link_to "Hire Dedicated Developers", hire_dedicated_developers_path, class: "ajax" %></li>
                   <% end %>
                 </ul>
+              </div>
               </li>
             <% end %>
             <li class="menu-item"><%= link_to "Case Studies", case_studies_path, class: "ajax" %></li>
@@ -174,20 +187,22 @@
             <% end %>
             <li class="menu-item menu-item-has-children">
               <span class="menu-item-label">Resources</span>
-              <ul class="sub-menu list-unstyled m-0 ps-3">
+              <div data-nosnippet><ul class="sub-menu list-unstyled m-0 ps-3">
                 <li><%= link_to "Blog", blogs_path, class: "ajax" %></li>
                 <li><%= link_to "Our Methodology", methodology_path, class: "ajax" %></li>
                 <li><%= link_to "How We De-Risk Projects", derisk_projects_path, class: "ajax" %></li>
               </ul>
+              </div>
             </li>
             <li class="menu-item menu-item-has-children">
               <span class="menu-item-label">Company</span>
-              <ul class="sub-menu list-unstyled m-0 ps-3">
+              <div data-nosnippet><ul class="sub-menu list-unstyled m-0 ps-3">
                 <li><%= link_to "About", about_path, class: "ajax" %></li>
                 <li><%= link_to "Client Reviews", reviews_path, class: "ajax" %></li>
                 <li><%= link_to "Gulf (GCC)", gcc_path, class: "ajax" %></li>
                 <li><%= link_to "Contact", contact_path, class: "ajax" %></li>
               </ul>
+              </div>
             </li>
             <li class="menu-item menu-item-cta">
               <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="nav booking-btn-menu">

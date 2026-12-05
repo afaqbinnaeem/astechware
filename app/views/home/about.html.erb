@@ -1,7 +1,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "The Team Behind the Software",
-    description: "Ahmad Kamran leads A'sTechware, building software for legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.",
+    description: "Ahmad Kamran leads A'sTechware (AsTechware LLC), building software for legal teams, clinics, contractors, wholesalers, field crews and brokerages.",
     keywords: "A'sTechware, about A'sTechware, software development company, automation engineering, Ahmad Kamran, legal tech software, healthcare software, construction software, logistics automation"
   ) %>
   <% about_base = Rails.env.production? ? "https://astechware.com" : root_url.chomp("/") %>
@@ -12,7 +12,7 @@
     "name" => "Ahmad Kamran",
     "url" => "#{about_base}/about",
     "jobTitle" => "Founder & CEO",
-    "worksFor" => { "@type" => "Organization", "name" => "A'sTechware", "url" => about_base },
+    "worksFor" => { "@id" => "https://astechware.com/#organization" },
     "knowsAbout" => ["AI Agent Development", "Platform Engineering", "Custom Software", "Production AI", "Python Development", "FastAPI", "Node.js Development", "React", "Next.js", "Legal Tech Engineering", "Healthcare AI", "Construction Software", "Logistics Automation", "Trucking Dispatch", "Workflow Automation"],
     "sameAs" => ["https://www.linkedin.com/in/engr-ahmad-kamran"]
   }.to_json) %>

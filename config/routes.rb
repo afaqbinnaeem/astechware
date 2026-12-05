@@ -60,6 +60,9 @@ Rails.application.routes.draw do
   get '/about', to: 'home#about', as: 'about'
   get '/services', to: 'home#services', as: 'services'
   get '/case-studies', to: 'home#portfolio', as: 'case_studies'
+  get '/case-studies/medical-voice-ai', to: redirect('/case-studies/private-clinic-booking-scribe', status: 301)
+  get '/case-studies/flss-legal-process-serving', to: redirect('/case-studies/serva-legal-process-serving', status: 301)
+  get '/case-studies/golfpay360-saas', to: redirect('/case-studies/golfpay360-tee-time-booking', status: 301)
   get '/case-studies/:slug', to: 'home#case_study', as: 'case_study'
   get '/integrations', to: 'integrations#index', as: 'integrations'
   get '/integrations/:slug', to: 'integrations#show', as: 'integration'

@@ -4,8 +4,18 @@ class SitemapController < ApplicationController
   layout false
   skip_before_action :verify_authenticity_token
 
-  # ISO date used for static pages until per-page lastmod is available.
-  SITE_LASTMOD = "2026-12-02"
+  # Old case-study URLs that 301 elsewhere. Never list them.
+  REDIRECTED_CASE_STUDY_SLUGS = %w[
+    medical-voice-ai
+    flss-legal-process-serving
+    golfpay360-saas
+  ].freeze
+
+  # Shared templates that change the HTML of every public page.
+  SHARED_SOURCES = %w[
+    app/views/layouts/application.html.erb
+    app/helpers/application_helper.rb
+  ].freeze
 
   def index
     @urls = sitemap_urls
@@ -35,23 +45,23 @@ class SitemapController < ApplicationController
   end
 
   def core_page_urls(base)
-    paths = [
-      ["", true],
-      [about_path, route_defined?(:about_path)],
-      [services_path, route_defined?(:services_path)],
-      [contact_path, route_defined?(:contact_path)],
-      [case_studies_path, route_defined?(:case_studies_path)],
-      [reviews_path, route_defined?(:reviews_path)],
-      [methodology_path, route_defined?(:methodology_path)],
-      [gcc_path, route_defined?(:gcc_path)],
-      [derisk_projects_path, route_defined?(:derisk_projects_path)],
-      [blogs_path, route_defined?(:blogs_path)]
+    pages = [
+      ["", "app/views/home/index.html.erb"],
+      [about_path, "app/views/home/about.html.erb"],
+      [services_path, "app/views/home/services.html.erb"],
+      [contact_path, "app/views/home/contact.html.erb"],
+      [case_studies_path, "app/views/home/portfolio.html.erb", "config/case_study_cards.yml"],
+      [reviews_path, "app/views/home/reviews.html.erb"],
+      [methodology_path, "app/views/home/methodology.html.erb"],
+      [gcc_path, "app/views/home/gcc.html.erb"],
+      [derisk_projects_path, "app/views/home/derisk_projects.html.erb"],
+      [blogs_path, "app/views/blogs/index.html.erb"],
+      [privacy_policy_path, "app/views/home/privacy_policy.html.erb"],
+      [terms_of_service_path, "app/views/home/terms_of_service.html.erb"]
     ]
 
-    paths.filter_map do |path, exists|
-      next unless exists
-
-      { loc: path.empty? ? base : "#{base}#{path}", lastmod: SITE_LASTMOD }
+    pages.map do |path, *sources|
+      url_entry(base, path, *sources)
     end
   end
 
@@ -70,7 +80,7 @@ class SitemapController < ApplicationController
     named.filter_map do |helper|
       next unless route_defined?(helper)
 
-      { loc: "#{base}#{public_send(helper)}", lastmod: SITE_LASTMOD }
+      url_entry(base, public_send(helper), view_for(helper))
     end
   end
 
@@ -95,7 +105,7 @@ class SitemapController < ApplicationController
     named.filter_map do |helper|
       next unless route_defined?(helper)
 
-      { loc: "#{base}#{public_send(helper)}", lastmod: SITE_LASTMOD }
+      url_entry(base, public_send(helper), view_for(helper))
     end
   end
 
@@ -104,19 +114,24 @@ class SitemapController < ApplicationController
     named.filter_map do |helper|
       next unless route_defined?(helper)
 
-      { loc: "#{base}#{public_send(helper)}", lastmod: SITE_LASTMOD }
+      url_entry(base, public_send(helper), view_for(helper))
     end
   end
 
   def integration_urls(base)
     return [] unless route_defined?(:integrations_path)
 
-    urls = [{ loc: "#{base}#{integrations_path}", lastmod: SITE_LASTMOD }]
+    urls = [url_entry(base, integrations_path, "app/views/integrations/index.html.erb", "app/models/integration_catalog.rb")]
     if defined?(IntegrationCatalog)
       IntegrationCatalog.slugs.each do |slug|
         next unless route_defined?(:integration_path)
 
-        urls << { loc: "#{base}#{integration_path(slug)}", lastmod: SITE_LASTMOD }
+        urls << url_entry(
+          base,
+          integration_path(slug),
+          "app/views/integrations/show.html.erb",
+          "app/models/integration_catalog.rb"
+        )
       end
     end
     urls
@@ -125,17 +140,44 @@ class SitemapController < ApplicationController
   def case_study_urls(base)
     return [] unless route_defined?(:case_study_path)
 
-    CaseStudyCatalog.slugs.map do |slug|
-      { loc: "#{base}#{case_study_path(slug)}", lastmod: SITE_LASTMOD }
+    CaseStudyCatalog.slugs.filter_map do |slug|
+      next if REDIRECTED_CASE_STUDY_SLUGS.include?(slug)
+
+      url_entry(
+        base,
+        case_study_path(slug),
+        "app/views/home/case_studies/#{slug}.html.erb",
+        "app/models/case_study_catalog.rb",
+        "config/case_study_cards.yml"
+      )
     end
   end
 
   def blog_urls(base)
     blog_articles_list.filter_map do |article|
+      slug = article[:slug].to_s
       path = article[:path].call
-      lastmod = article[:updated_iso].presence || article[:date_iso].presence || SITE_LASTMOD
-      { loc: "#{base}#{path}", lastmod: lastmod }
+      body = "app/views/blogs/bodies/_#{slug.tr('-', '_')}.html.erb"
+      url_entry(base, path, "app/views/blogs/show.html.erb", body)
     end
+  end
+
+  def url_entry(base, path, *sources)
+    loc = path.blank? ? base : "#{base}#{path}"
+    { loc: loc, lastmod: lastmod_for(*SHARED_SOURCES, *sources) }
+  end
+
+  # Date of the newest source file for this page, so lastmod moves when the page changes.
+  def lastmod_for(*relative_paths)
+    mtimes = relative_paths.filter_map do |relative|
+      file = Rails.root.join(relative)
+      file.file? ? file.mtime : nil
+    end
+    (mtimes.max || Time.current).to_date.iso8601
+  end
+
+  def view_for(helper_name)
+    "app/views/home/#{helper_name.to_s.delete_suffix('_path')}.html.erb"
   end
 
   def blog_articles_list

@@ -42,6 +42,8 @@
       twitter: {
         card: 'summary_large_image',
         site: '@astechware',
+        title: :full_title,
+        description: :description,
         image: og_image_url
       }
     ) %>
@@ -120,9 +122,12 @@
     <link rel="preload" as="image" href="<%= asset_path('astechware-transparent-logo.webp') %>" />
     <% end %>
 
-    <%# JSON-LD Organization (all pages, single source) %>
+    <%# JSON-LD Organization and WebSite (all pages, one script each) %>
     <script type="application/ld+json">
     <%= raw(organization_json_ld.to_json) %>
+    </script>
+    <script type="application/ld+json">
+    <%= raw(website_json_ld.to_json) %>
     </script>
     <%# BreadcrumbList for non-home pages (blog show has its own in content_for :head) %>
     <% if request.path.present? && request.path != "/" && !request.path.match?(/\A\/blogs\/[^\/]+\z/) %>

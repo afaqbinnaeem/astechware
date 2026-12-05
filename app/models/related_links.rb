@@ -8,7 +8,7 @@ class RelatedLinks
     "services/ai-agent-development" => [
       { label: "Healthcare AI solutions", path: :industry_healthcare_path },
       { label: "Legal tech engineering", path: :industry_legal_path },
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
       { label: "Twilio voice & SMS", path: "/integrations/twilio" },
       { label: "Hire AI engineers", path: :hire_ai_engineers_path }
     ],
@@ -27,14 +27,14 @@ class RelatedLinks
       { label: "How we de-risk projects", path: :derisk_projects_path }
     ],
     "services/custom-software" => [
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "Construction management platform", path: -> { case_study_path("construction-management-platform") } },
       { label: "MVP development", path: :mvp_development_path },
       { label: "Hire dedicated developers", path: :hire_dedicated_developers_path },
       { label: "GCC delivery model", path: :gcc_path }
     ],
     "services/mvp-development" => [
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "InstaShowing real estate", path: -> { case_study_path("instashowing-real-estate") } },
       { label: "AI Deal Analyzer", path: -> { case_study_path("ai-deal-analyzer") } },
       { label: "Custom software, web & mobile", path: :custom_software_path },
@@ -64,7 +64,7 @@ class RelatedLinks
     "services/devops-engineering" => [
       { label: "Platform modernization", path: :platform_modernization_path },
       { label: "Word-of-mouth modernization", path: -> { case_study_path("word-of-mouth-modernization") } },
-      { label: "GolfPay360 SaaS case study", path: -> { case_study_path("golfpay360-saas") } },
+      { label: "GolfPay360 SaaS case study", path: -> { case_study_path("golfpay360-tee-time-booking") } },
       { label: "Methodology", path: :methodology_path },
       { label: "Hire dedicated developers", path: :hire_dedicated_developers_path }
     ],
@@ -79,19 +79,19 @@ class RelatedLinks
   # —— Industries / solutions ——
     "solutions/healthcare" => [
       { label: "Private clinics", path: :industry_private_clinics_path },
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
       { label: "FHIR / EHR integration", path: "/integrations/fhir-ehr" },
       { label: "Twilio voice & SMS", path: "/integrations/twilio" },
       { label: "AI agent development", path: :ai_agent_development_path }
     ],
     "solutions/private-clinics" => [
       { label: "Healthcare AI engineering", path: :industry_healthcare_path },
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
       { label: "FHIR / EHR integration", path: "/integrations/fhir-ehr" },
       { label: "Hire AI engineers", path: :hire_ai_engineers_path }
     ],
     "solutions/legal" => [
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "DocuSign integration", path: "/integrations/docusign" },
       { label: "Custom software development", path: :custom_software_path },
       { label: "AI agent development", path: :ai_agent_development_path }
@@ -127,7 +127,7 @@ class RelatedLinks
       { label: "Custom software", path: :custom_software_path }
     ],
     "solutions/b2b-saas" => [
-      { label: "GolfPay360 case study", path: -> { case_study_path("golfpay360-saas") } },
+      { label: "GolfPay360 case study", path: -> { case_study_path("golfpay360-tee-time-booking") } },
       { label: "Restaurant marketplace rescue", path: -> { case_study_path("restaurant-resource-rescue") } },
       { label: "EventVesta marketing automation", path: -> { case_study_path("eventvesta-ai-marketing") } },
       { label: "Platform modernization", path: :platform_modernization_path }
@@ -141,7 +141,7 @@ class RelatedLinks
     "solutions/education-technology" => [
       { label: "Custom software development", path: :custom_software_path },
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path },
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "Machine learning engineering", path: :machine_learning_path }
     ],
     "solutions/fitness-studios" => [
@@ -153,13 +153,13 @@ class RelatedLinks
     ],
 
   # —— Case studies ——
-    "case-studies/medical-voice-ai" => [
+    "case-studies/private-clinic-booking-scribe" => [
       { label: "Healthcare AI engineering", path: :industry_healthcare_path },
       { label: "Private clinics", path: :industry_private_clinics_path },
       { label: "FHIR / EHR integration", path: "/integrations/fhir-ehr" },
       { label: "Twilio voice & SMS", path: "/integrations/twilio" }
     ],
-    "case-studies/flss-legal-process-serving" => [
+    "case-studies/serva-legal-process-serving" => [
       { label: "Legal services software", path: :industry_legal_path },
       { label: "Custom software development", path: :custom_software_path },
       { label: "Medical records workflow example", path: -> { case_study_path("medical-records-completeness") } }
@@ -189,7 +189,7 @@ class RelatedLinks
       { label: "Stripe integration", path: "/integrations/stripe" },
       { label: "Custom software", path: :custom_software_path }
     ],
-    "case-studies/golfpay360-saas" => [
+    "case-studies/golfpay360-tee-time-booking" => [
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path },
       { label: "Stripe integration", path: "/integrations/stripe" },
       { label: "DevOps & cloud", path: :devops_engineering_path }
@@ -224,7 +224,7 @@ class RelatedLinks
       { label: "Custom software development", path: :custom_software_path }
     ],
     "case-studies/medical-records-completeness" => [
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "Legal services software", path: :industry_legal_path }
     ],
     "case-studies/rolloff-weight-charge" => [
@@ -248,7 +248,7 @@ class RelatedLinks
       { label: "Custom software development", path: :custom_software_path }
     ],
     "case-studies/multi-club-member-activity" => [
-      { label: "GolfPay360", path: -> { case_study_path("golfpay360-saas") } },
+      { label: "GolfPay360", path: -> { case_study_path("golfpay360-tee-time-booking") } },
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path }
     ],
     "case-studies/eventvesta-ai-marketing" => [
@@ -261,7 +261,7 @@ class RelatedLinks
     "hire-ai-engineers" => [
       { label: "AI agent development", path: :ai_agent_development_path },
       { label: "Machine learning engineering", path: :machine_learning_path },
-      { label: "Clinic booking case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Clinic booking case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
       { label: "Healthcare solutions", path: :industry_healthcare_path },
       { label: "Methodology", path: :methodology_path }
     ],
@@ -291,11 +291,11 @@ class RelatedLinks
     "integrations/stripe" => [
       { label: "Financial / fintech", path: :industry_financial_path },
       { label: "Vestra payments case study", path: -> { case_study_path("vestra-payments") } },
-      { label: "GolfPay360 case study", path: -> { case_study_path("golfpay360-saas") } },
+      { label: "GolfPay360 case study", path: -> { case_study_path("golfpay360-tee-time-booking") } },
       { label: "Payment gateway migration", path: "/integrations/payment-gateway-migration" }
     ],
     "integrations/twilio" => [
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } },
+      { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
       { label: "Shoreline logistics case study", path: -> { case_study_path("shoreline-waste-logistics") } },
       { label: "Red Dragon HVAC case study", path: -> { case_study_path("red-dragon-hvac") } },
       { label: "AI agent development", path: :ai_agent_development_path }
@@ -313,13 +313,13 @@ class RelatedLinks
     ],
     "integrations/docusign" => [
       { label: "Legal tech engineering", path: :industry_legal_path },
-      { label: "Serva Legal", path: -> { case_study_path("flss-legal-process-serving") } },
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
       { label: "Real estate solutions", path: :industry_real_estate_path }
     ],
     "integrations/fhir-ehr" => [
       { label: "Healthcare AI engineering", path: :industry_healthcare_path },
       { label: "Private clinics", path: :industry_private_clinics_path },
-      { label: "Medical voice AI case study", path: -> { case_study_path("medical-voice-ai") } }
+      { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } }
     ],
     "integrations/reso-mls" => [
       { label: "Real estate solutions", path: :industry_real_estate_path },

@@ -1,7 +1,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Book a 30-min Call with Ahmad Kamran",
-    description: "Book a 30-minute call with founder Ahmad Kamran or send a project message. We reply within one business day for teams in the US, UK, Canada and Australia.",
+    description: "Book a 30-minute call with A'sTechware founder Ahmad Kamran, or send a project message. We reply within one business day.",
     keywords: "contact A'sTechware, schedule consultation, hire software engineers, book a call, US UK Canada Australia"
   ) %>
 <% end %>
@@ -32,7 +32,7 @@
       <%= form_for :form, url: submit_form_path, method: :post, class: 'contact-form home-contact-form', data: {turbo: false, remote: true} do |f| %>
       <div class="row g-4 align-items-start">
         <div class="col-12 col-lg-7">
-          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-contact", submit_class: "btn btn-primary rounded-pill" %>
+          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-contact", submit_class: "btn btn-primary rounded-pill", nosnippet_need: true %>
         </div>
         <div class="col-12 col-lg-5">
           <%= render "shared/founder_book_box" %>

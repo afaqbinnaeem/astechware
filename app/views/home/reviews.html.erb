@@ -59,30 +59,19 @@ reviews = [
 ]
 %>
 
+<% @organization_reviews = reviews.map do |r|
+  {
+    "@type" => "Review",
+    "author" => { "@type" => "Person", "name" => r[:name] },
+    "reviewBody" => r[:text]
+  }
+end %>
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Client Reviews",
     description: "Client reviews for A'sTechware on Upwork and LinkedIn from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource and other production clients.",
-    keywords: "A'sTechware reviews, GolfPay360 review, Shoreline Waste review, InstaShowing review, Restaurant Resource review, Upwork reviews, LinkedIn recommendations",
-    og: { title: "Client Reviews", description: "Verified feedback from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource, and other production engagements.", url: safe_request_url, type: 'website', site_name: "A'sTechware" },
-    twitter: { card: 'summary', title: "Client Reviews", description: "Verified feedback from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource, and other production engagements." }
+    keywords: "A'sTechware reviews, GolfPay360 review, Shoreline Waste review, InstaShowing review, Restaurant Resource review, Upwork reviews, LinkedIn recommendations"
   ) %>
-  <script type="application/ld+json">
-  <%= raw({
-    "@context" => "https://schema.org",
-    "@type" => "Organization",
-    "@id" => "#{base_url}/#organization",
-    "name" => "A'sTechware",
-    "url" => base_url,
-    "review" => reviews.map do |r|
-      {
-        "@type" => "Review",
-        "author" => { "@type" => "Person", "name" => r[:name] },
-        "reviewBody" => r[:text]
-      }
-    end
-  }.to_json) %>
-  </script>
 <% end %>
 
 <!-- Hero Section -->

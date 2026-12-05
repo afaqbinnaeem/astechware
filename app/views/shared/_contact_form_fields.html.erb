@@ -16,7 +16,7 @@
     <%= f.text_field :company_name, class: "form-control", placeholder: "Company Name" %>
   </div>
 </div>
-<div class="col-12 mb-4">
+<div class="col-12 mb-4"<% if local_assigns[:nosnippet_need] %> data-nosnippet<% end %>>
   <%= f.select :need_type,
     [
       ["Web or mobile app", "Web or mobile app"],

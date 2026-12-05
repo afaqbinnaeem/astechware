@@ -29,7 +29,7 @@
 <p>It should not give medical advice. When a caller describes symptoms, it should send them to emergency services or arrange a call back from clinical staff.</p>
 <h2 id="why-clinics-add-one">Why clinics add one</h2>
 <p>The main reasons are missed calls and no-shows. A patient who can't get through books elsewhere. A patient who can't easily reschedule simply doesn't turn up.</p>
-<p>We built voice booking, web booking and reminders on one platform for a <a href="/case-studies/medical-voice-ai">US multi-location private clinic group</a>. Booking, reminders and rescheduling all ran through the same system.</p>
+<p>We built voice booking, web booking and reminders on one platform for a <a href="/case-studies/private-clinic-booking-scribe">US multi-location private clinic group</a>. Booking, reminders and rescheduling all ran through the same system.</p>
 <h2 id="how-it-works-under-the-hood">How it works under the hood</h2>
 <p>A call comes in through a phone provider such as <a href="/integrations/twilio">Twilio</a>. Speech is turned into text, a language model works out what the caller wants, and the system checks the schedule and books the slot. The reply is spoken back in a natural voice.</p>
 <p>The important design choice is what the language model sees. In our build, names, dates of birth and record numbers are replaced with tokens before any text reaches the model. Our server puts the real values back afterwards, and call audio is not stored.</p>

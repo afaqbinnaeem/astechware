@@ -6,7 +6,7 @@
           Tee-time booking and payments platform for golf courses
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A serverless first booking platform built for &ldquo;tee time drops&rdquo; with strict tenant isolation, distributed locking, and POS/payment integrations that survive peak traffic.
+          A serverless first booking platform built for “tee time drops” with strict tenant isolation, distributed locking, and POS/payment integrations that survive peak traffic.
         </p>
       </div>
     </div>
@@ -18,7 +18,9 @@
   <%= render "home/case_studies/in_short",
             problem: "Tee-time drops caused race conditions, double bookings and lost revenue.",
             built: "Tee-time booking and payments that guarantee atomic bookings under peak traffic.",
-            result: "Shifted the majority of bookings from phone to web and app." %>
+            result: "More than 70% of bookings now come through web and app." %>
+
+  <%= render "home/case_studies/client_quote", slug: "golfpay360-tee-time-booking" %>
 
   <section class="py-5 bg-white" id="problem">
     <div class="container">
@@ -26,11 +28,11 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
           <p class="large-para mb-3">
-            Public and private golf courses face extreme traffic bursts (e.g., 7:00 AM &ldquo;tee time drops&rdquo;). Legacy monolithic platforms suffered race conditions, resulting in double bookings
+            Public and private golf courses face extreme traffic bursts (e.g., 7:00 AM “tee time drops”). Legacy monolithic platforms suffered race conditions, resulting in double bookings
             and lost revenue.
           </p>
           <p class="large-para mb-0">
-            The platform required a multi tenant architecture that could scale to hundreds of courses while maintaining strict data isolation for each course&rsquo;s financial records.
+            The platform required a multi tenant architecture that could scale to hundreds of courses while maintaining strict data isolation for each course’s financial records.
             Under peak traffic, the system must guarantee atomic bookings without degrading UX through heavy database locks.
           </p>
         </div>
@@ -71,7 +73,7 @@
         <ul class="service-page-list mb-4">
           <li><strong>Distributed locking:</strong> Redis based Redlock ensures atomic booking operations across multiple server instances.</li>
           <li><strong>Edge optimized availability:</strong> CloudFront Functions serve tee sheet availability from the nearest edge location, reducing latency globally.</li>
-          <li><strong>Architecture:</strong> Next.js (Frontend) &rarr; AWS Lambda &rarr; DynamoDB (NoSQL for sub millisecond lookups).</li>
+          <li><strong>Architecture:</strong> Next.js (Frontend) → AWS Lambda → DynamoDB (NoSQL for sub millisecond lookups).</li>
           <li><strong>Integrations:</strong> Clover/Square POS SDKs; Stripe Terminal for card present transactions; Twilio Programmable Messaging. Payments migrated from CardConnect to Linked2Pay, with multi-merchant (MID) support.</li>
           <li><strong>Card vaulting:</strong> Cards are vaulted with a $1 authorize-and-void. Only payment tokens and the last 4 are stored, via webhook. No card data on our servers.</li>
           <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; strict per tenant isolation; JWT based RBAC.</li>
@@ -81,7 +83,7 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/demo_walkthrough", youtube_id: "GURPDQW7iVI", iframe_title: "Golfpay golf operations and payments demo" %>
+  <%= render "home/case_studies/demo_walkthrough", youtube_id: "GURPDQW7iVI", iframe_title: "Golfpay golf operations and payments" %>
 
   <section class="py-5 bg-light-grey track-lines-section"  id="results">
   <%= render "shared/track_lines_background", tone: "gradient" %>
@@ -89,7 +91,7 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li><strong>Higher digital adoption:</strong> shifted the majority of bookings from phone to web/app.</li>
+          <li><strong>Higher digital adoption:</strong> more than 70% of bookings now come through web and app.</li>
           <li><strong>Prevents double bookings:</strong> distributed locking + idempotent retries protect commit paths under load.</li>
           <li><strong>Reduced administrative overhead:</strong> automated check ins and self service rescheduling cut manual work.</li>
         </ul>
@@ -107,9 +109,8 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/gallery", slug: "golfpay360-saas" %>
-  <%= render "home/case_studies/client_quote", slug: "golfpay360-saas" %>
-  <%= render "home/case_studies/cta", blurb: "We&rsquo;ll design concurrency, inventory locking, and payment flows to survive real peak traffic." %>
+  <%= render "home/case_studies/gallery", slug: "golfpay360-tee-time-booking" %>
+  <%= render "home/case_studies/cta", blurb: "Bring your busiest tee-time release. We’ll trace what happens when two golfers reach the same slot." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

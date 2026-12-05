@@ -20,11 +20,16 @@
             built: "A process serving platform for intake, GPS proof, affidavits and invoices.",
             result: "GPS proof, affidavits and invoices in one system." %>
 
+  <%# TODO: redacted screenshot from Ahmad, client's written OK %>
+  <%= render "home/case_studies/proof_record" %>
+  <%= render "home/case_studies/client_quote", text: "more legally defensible than what we had before", name: "Serva" %>
+  <%= render "home/case_studies/rollout_notes", body: "We launched email intake and case records first, then dispatch, affidavits, signing and invoicing. Serva’s office checked each draft case against the original instruction. For two weeks, real instructions ran through both the platform and the old Google Sheets and Apps Script setup, and the affidavits and invoices were compared line by line. Now every server note passes through the office’s approval queue before it reaches an affidavit, and our team handles fixes and changes." %>
+
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">
-          Also on this page: <%= link_to "proof from an outside server", "#outside-server" %>, a related workflow example on sample data, separate from this client’s build.
+          A related workflow example on sample data, separate from this client’s build: <%= link_to "“The attempt was logged offline. Which time goes into review?”", "#outside-server" %>
         </p>
         <p class="large-para mb-0">
           At Serva Legal, a law firm’s instruction arrived in Gmail with a court document attached. The office copied details into a spreadsheet, assigned the work and gathered the server’s account of the attempt. A transcription error early in the day could follow the file all the way into an affidavit or invoice.
@@ -69,11 +74,8 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Serva</h2>
-        <p class="large-para mb-4">
-          Serva’s intake, dispatch, affidavits and invoicing moved off Gmail, Google Sheets and a long Apps Script onto one platform. Every affidavit and invoice now traces back to the original instruction and the server’s reviewed account.
-        </p>
         <p class="large-para mb-0">
-          Serva described the platform as “more legally defensible than what we had before,” largely because of the note approval queue.
+          Serva’s intake, dispatch, affidavits and invoicing moved off Gmail, Google Sheets and a long Apps Script onto one platform. Every affidavit and invoice now traces back to the original instruction and the server’s reviewed account.
         </p>
       </div>
     </div>
@@ -84,7 +86,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <div class="workflow-card p-4 p-lg-5">
           <p class="small text-muted mb-2">Related workflow example · Sample data</p>
-          <h2 class="h4 mb-3">An outside server working one assignment</h2>
+          <h2 class="h4 mb-3">The attempt was logged offline. Which time goes into review?</h2>
           <p class="large-para mb-4">
             This related example uses sample data and is separate from Serva’s platform. An agency grants a verified outside server access to one assigned job. When that server records an attempt offline, we’d keep the attempt time the server reports alongside the time the platform receives the record. If the evidence arrives late, the reviewer could see both times and ask the server to clarify before the affidavit moves forward. Serva’s build used Canadian jurisdiction rules; an agency’s own approved forms and signing process would shape a new rollout.
           </p>
@@ -117,7 +119,7 @@
         <div class="workflow-card p-4 p-lg-5">
           <ul class="mb-0 ps-3" style="line-height: 2;">
             <li>AI is best for unstructured-to-structured work, like parsing documents and drafting language, and worst for deterministic calculation. Use it where it has an edge and replace it with code where it doesn’t.</li>
-            <li>Every digital artifact in a legal workflow has to be traceable: who created it, when, who changed it and when. If you cannot answer those four questions for any record, your system is not court grade. Build the audit log first.</li>
+            <li>Every digital artifact in a legal workflow has to be traceable: who created it, when, who changed it and when. If you cannot answer those four questions for any record, your system isn’t ready for a court challenge. Build the audit log first.</li>
             <li>Tenant isolation cannot be a discipline. It has to be enforced by infrastructure. Application-level filtering plus tests plus code review will eventually fail.</li>
             <li>Field operatives are not legal writers. Build the approval queue between them and the legal record. It is the single most valuable compliance control in any legal operations platform we have built.</li>
             <li>Jurisdiction logic is the most boring part of the system and the most expensive part to get wrong. Encode it as deterministic rules, not AI prompts, and version it like any other regulated logic.</li>
@@ -127,8 +129,7 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/gallery", slug: "flss-legal-process-serving", caption: "Serva Legal" %>
-  <%= render "home/case_studies/client_quote", slug: "flss-legal-process-serving" %>
+  <%= render "home/case_studies/gallery", slug: "serva-legal-process-serving", caption: "Serva Legal" %>
   <%= render "home/case_studies/cta", blurb: "Bring a redacted instruction and the affidavit your team prepares from it. We’ll follow one file together." %>
 
   <section class="py-4 bg-light-grey">

@@ -1,0 +1,18 @@
+<%# locals: image:, caption:, alt:, sample: false. Renders nothing when image is blank. %>
+<% if local_assigns[:image].present? %>
+  <section class="py-5 bg-white" id="proof-record">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <figure class="mb-0 case-study-screenshot">
+          <p class="small text-muted mb-2"><%= local_assigns[:sample] ? "Sample record" : "Redacted client record, shared with permission" %></p>
+          <%= link_to image_path(image), target: "_blank", rel: "noopener" do %>
+            <%= image_tag image, class: "img-fluid rounded shadow-sm", alt: local_assigns[:alt].to_s, loading: "lazy" %>
+          <% end %>
+          <% if local_assigns[:caption].present? %>
+            <figcaption class="small text-muted mt-2"><%= caption %></figcaption>
+          <% end %>
+        </figure>
+      </div>
+    </div>
+  </section>
+<% end %>

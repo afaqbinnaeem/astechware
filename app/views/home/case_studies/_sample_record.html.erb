@@ -1,0 +1,29 @@
+<%# locals: headers:, rows:, amount_columns: [], emphasize_last: false %>
+<% amount_columns = Array(local_assigns[:amount_columns]) %>
+<% emphasize_last = local_assigns[:emphasize_last] %>
+<figure class="sample-record mt-4 mb-0">
+  <figcaption class="small text-muted mb-2">Sample record</figcaption>
+  <div class="sample-record-scroll">
+    <table class="sample-record-table">
+      <thead>
+        <tr>
+          <% headers.each_with_index do |header, index| %>
+            <%= tag.th(header, class: ("text-end" if amount_columns.include?(index))) %>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.each_with_index do |row, row_index| %>
+          <% emphasize = emphasize_last && row_index == rows.length - 1 %>
+          <tr>
+            <% row.each_with_index do |cell, index| %>
+              <%= tag.td(class: ("text-end" if amount_columns.include?(index))) do %>
+                <%= emphasize ? tag.strong(cell) : cell %>
+              <% end %>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</figure>

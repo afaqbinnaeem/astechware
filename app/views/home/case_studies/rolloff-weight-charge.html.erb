@@ -38,6 +38,13 @@
         <p class="large-para mb-0">
           The same agreement includes seven rental days and charges $10 for each extra day. The container dropped on the 3rd is swapped on the 14th, so the invoice preview would show eleven days on site, four extra days and a $40 charge. The drop and swap photos mark the start and end of the rental, and the contract decides whether the delivery day counts.
         </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Charge", "How it’s worked out", "Evidence", "Amount"],
+              rows: [
+                ["Weight over allowance", "2.60 t on the ticket − 2.00 t included = 0.60 t × $80", "Scale ticket image", "$48.00"],
+                ["Extra rental days", "Dropped the 3rd, swapped the 14th: 11 days − 7 included = 4 × $10", "Drop and swap photos", "$40.00"]
+              ],
+              amount_columns: [3] %>
       </div>
     </div>
   </section>

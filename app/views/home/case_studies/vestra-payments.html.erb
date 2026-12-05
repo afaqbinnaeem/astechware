@@ -18,7 +18,9 @@
   <%= render "home/case_studies/in_short",
             problem: "Rent payments had to be split between owners, reserves and platform fees, and manual reconciliation caused accounting errors.",
             built: "A payment orchestration layer that automates ledgering and split payouts at the point of transaction.",
-            result: "Instant payouts rather than 3 to 5 day ACH waits." %>
+            result: "Instant payouts to eligible accounts, instead of a 3 to 5 day ACH wait." %>
+
+  <%= render "home/case_studies/client_quote", slug: "vestra-payments" %>
 
   <section class="py-5 bg-white" id="problem">
     <div class="container">
@@ -70,19 +72,19 @@
         <ul class="service-page-list mb-4">
           <li><strong>Double entry ledgering:</strong> Database level ledger tracks virtual balances before triggering bank movements.</li>
           <li><strong>Idempotency protection:</strong> Every request is tagged with a unique key to prevent duplicate charges or split errors during timeouts.</li>
-          <li><strong>Architecture:</strong> Next.js &rarr; NestJS &rarr; Stripe Connect (Custom/Express).</li>
+          <li><strong>Architecture:</strong> Next.js → NestJS → Stripe Connect (Custom/Express).</li>
           <li><strong>Integrations:</strong> Plaid API for instant ACH verification (KYC/KYB) + Stripe for cards/wallets.</li>
           <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; AES 256 bank level encryption; automated SAR flagging; multi sig approvals for large withdrawals.</li>
           <li><strong>AI features:</strong> Anomaly detection monitors transaction velocity and pauses suspected account takeover (ATO) attempts.</li>
         </ul>
         <p class="large-para mb-3"><strong>Ledger first correctness:</strong> Every transaction produces balanced entries before settlement; split logic is deterministic and versioned; reconciliation is a query, not a manual month end process; dispute/chargeback workflows maintain an auditable trail.</p>
-        <p class="large-para mb-3"><strong>Reliability patterns:</strong> Idempotency keys across charge/split/payout operations; retry policies with backoff and dead letter handling; webhook verification and replay protection; state machines for payout lifecycle (pending &rarr; cleared &rarr; paid).</p>
+        <p class="large-para mb-3"><strong>Reliability patterns:</strong> Idempotency keys across charge/split/payout operations; retry policies with backoff and dead letter handling; webhook verification and replay protection; state machines for payout lifecycle (pending → cleared → paid).</p>
         <p class="large-para mb-0"><strong>Operational readiness:</strong> Alerts on payout failures and duplicate events; runbooks for chargebacks and reconciliation audits; backfills and replay tooling for webhook driven systems; environment separation for testing money movement safely.</p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/demo_walkthrough", youtube_id: "fsyCximqlWs", iframe_title: "Vestra property management platform demo" %>
+  <%= render "home/case_studies/demo_walkthrough", youtube_id: "fsyCximqlWs", iframe_title: "Vestra property management platform" %>
 
   <section class="py-5 bg-light-grey track-lines-section"  id="results">
   <%= render "shared/track_lines_background", tone: "gradient" %>
@@ -90,8 +92,8 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li><strong>Zero manual reconciliation:</strong> accounting automated via real time webhooks.</li>
-          <li><strong>Instant liquidity:</strong> owners receive funds via instant payouts rather than 3 to 5 day ACH waits.</li>
+          <li>Each payout ties back to the ledger entries that produced it.</li>
+          <li><strong>Instant liquidity:</strong> owners receive funds via instant payouts to eligible accounts, instead of a 3 to 5 day ACH wait.</li>
           <li><strong>Compliance ready:</strong> automated tax reporting and 1099 K generation.</li>
         </ul>
       </div>
@@ -99,8 +101,7 @@
   </section>
 
   <%= render "home/case_studies/gallery", slug: "vestra-payments" %>
-  <%= render "home/case_studies/client_quote", slug: "vestra-payments" %>
-  <%= render "home/case_studies/cta", blurb: "We&rsquo;ll design your ledger + settlement flows for correctness, auditability, and reliability under real payment failures." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one payment your team still splits by hand. We’ll follow it from the charge to each payout." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

@@ -128,7 +128,7 @@ module ApplicationHelper
         path: -> { blog_show_path("ai-receptionist-for-clinics") },
         title: "AI receptionist for clinics: what it does, what it costs to run, and what to check",
         seo_title: "AI Receptionist for Clinics: A Buyer's Guide",
-        meta_description: "What an AI receptionist for clinics does: answering calls, booking patients and handing off to staff, plus the costs to run it and the checks before you buy.",
+        meta_description: "A'sTechware: What an AI receptionist for clinics does: answering calls, booking patients and handing off to staff, plus the costs to run it.",
         keywords: "AI receptionist for clinics, AI phone answering for medical practice, after-hours clinic calls, voice AI appointment booking, virtual receptionist clinic",
         category: "Private clinics",
         category_slug: "private-clinics",
@@ -141,7 +141,7 @@ module ApplicationHelper
         { q: "Is an AI receptionist HIPAA compliant?", a: "No software is compliant on its own. A system can be HIPAA-ready, with BAAs, encryption, audit logs and access controls. Your clinic's own policies and staff training complete the picture." },
         { q: "Will patients know they're talking to AI?", a: "They should. Say so at the start of the call and always offer a person. Most patients care more about getting booked quickly than about who books them." }
         ],
-        case_study_path: "/case-studies/medical-voice-ai",
+        case_study_path: "/case-studies/private-clinic-booking-scribe",
         integration_path: "/integrations/twilio",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
@@ -150,7 +150,7 @@ module ApplicationHelper
         path: -> { blog_show_path("ai-scribe-for-clinics-soap-notes") },
         title: "AI scribe for clinics: how SOAP note automation works from visit to EHR",
         seo_title: "AI Scribe for Clinics: How SOAP Notes Work",
-        meta_description: "How an AI scribe for clinics turns a visit into a draft SOAP note: recording, transcription, de-identification, provider approval and the push into your EHR.",
+        meta_description: "A'sTechware: How an AI scribe turns a clinic visit into a draft SOAP note, with provider approval before the note is pushed into the EHR.",
         keywords: "AI scribe for clinics, SOAP note automation, AI medical scribe, ambient clinical documentation, AI clinical notes EHR",
         category: "Private clinics",
         category_slug: "private-clinics",
@@ -163,7 +163,7 @@ module ApplicationHelper
         { q: "Does an AI scribe keep the visit recording?", a: "It shouldn't need to. In our design, audio is streamed for transcription and then discarded." },
         { q: "Which EHRs can it write notes into?", a: "Any EHR that gives write access through an API. In our build that was athenahealth through FHIR R4. Check which write permissions your EHR vendor allows before you start." }
         ],
-        case_study_path: "/case-studies/medical-voice-ai",
+        case_study_path: "/case-studies/private-clinic-booking-scribe",
         integration_path: "/integrations/fhir-ehr",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
@@ -172,7 +172,7 @@ module ApplicationHelper
         path: -> { blog_show_path("process-server-software-guide") },
         title: "Process server software: what to look for, and when to build your own",
         seo_title: "Process Server Software: What to Look For",
-        meta_description: "What process server software needs to do: intake from email and PDFs, dispatch with GPS proof, affidavits and invoicing, and when building your own pays off.",
+        meta_description: "A'sTechware: What process server software needs: intake from email and PDFs, dispatch with GPS proof, affidavits and invoicing your team checks.",
         keywords: "process server software, process serving management software, process server app, service of process software, legal process serving platform",
         category: "Legal & process serving",
         category_slug: "legal",
@@ -185,7 +185,7 @@ module ApplicationHelper
         { q: "Can the software read service requests straight from email?", a: "Yes. It reads the email and the attached PDFs and fills the job record for someone to check." },
         { q: "Does GPS proof hold up in court?", a: "GPS location, timestamps and photos make your record of each attempt much stronger. What a court accepts depends on your jurisdiction's rules, so check local requirements." }
         ],
-        case_study_path: "/case-studies/flss-legal-process-serving",
+        case_study_path: "/case-studies/serva-legal-process-serving",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
       {
@@ -193,7 +193,7 @@ module ApplicationHelper
         path: -> { blog_show_path("automate-affidavit-of-service") },
         title: "How to automate affidavits of service (without losing control)",
         seo_title: "How to Automate Affidavits of Service",
-        meta_description: "How affidavit of service automation works: job data, attempts, GPS and photos fill a court-ready template, and a person still checks every line.",
+        meta_description: "A'sTechware: How affidavit of service automation works: job data, attempts, GPS and photos fill a template, and a person still checks every line.",
         keywords: "affidavit of service automation, proof of service template, affidavit of service software, e-sign affidavit of service, process server affidavit generator",
         category: "Legal & process serving",
         category_slug: "legal",
@@ -206,7 +206,7 @@ module ApplicationHelper
         { q: "Can an affidavit of service be signed electronically?", a: "Many jurisdictions accept e-signatures, but some still need a notary or commissioner." },
         { q: "What if each court wants a different format?", a: "Keep one template per format. The court on the job selects the template automatically, so staff never pick the wrong one." }
         ],
-        case_study_path: "/case-studies/flss-legal-process-serving",
+        case_study_path: "/case-studies/serva-legal-process-serving",
         integration_path: "/integrations/docusign",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
@@ -215,7 +215,7 @@ module ApplicationHelper
         path: -> { blog_show_path("construction-estimating-automation") },
         title: "Construction estimating from plan PDFs: what automation can and can't do",
         seo_title: "Construction Estimating from Plan PDFs",
-        meta_description: "How construction estimating automation drafts estimates from plan PDFs: reading quantities, applying your own prices and keeping an estimator in control.",
+        meta_description: "A'sTechware: How construction estimating automation drafts estimates from plan PDFs, using your prices, with an estimator still in control.",
         keywords: "construction estimating automation, AI construction estimating, estimate from plan PDF, construction takeoff automation, contractor estimating software",
         category: "Construction",
         category_slug: "construction",
@@ -236,7 +236,7 @@ module ApplicationHelper
         path: -> { blog_show_path("multi-company-construction-software-quickbooks") },
         title: "Running several construction companies on one platform, each with its own QuickBooks",
         seo_title: "Multi-Company Construction Software",
-        meta_description: "Running more than one construction company? How one platform can handle estimates, subcontracts and invoices while each company syncs to its own QuickBooks.",
+        meta_description: "A'sTechware: How one platform handles estimates, subcontracts and invoices for more than one construction company, each with its own QuickBooks.",
         keywords: "multi-company construction software, construction software QuickBooks integration, construction management software for multiple companies, subcontract management, QuickBooks Online construction",
         category: "Construction",
         category_slug: "construction",
@@ -258,7 +258,7 @@ module ApplicationHelper
         path: -> { blog_show_path("route-planning-software-service-businesses") },
         title: "Route planning software for service businesses: when static routes stop working",
         seo_title: "Route Planning Software for Service Routes",
-        meta_description: "Route planning software for service businesses: when static routes waste fuel, what dynamic planning needs, and how dispatchers stay in control of the day.",
+        meta_description: "A'sTechware: Route planning software for service businesses: when static routes waste fuel, and how dispatchers stay in control of the day.",
         keywords: "route planning software for service businesses, route optimization for field service, dispatch software, service route planning app, fleet route planner",
         category: "Logistics & field service",
         category_slug: "logistics",
@@ -279,7 +279,7 @@ module ApplicationHelper
         path: -> { blog_show_path("proof-of-service-app-photo-gps") },
         title: "Proof of service app: how photo and GPS logs end \"you never came\" disputes",
         seo_title: "Proof of Service App: End Pickup Disputes",
-        meta_description: "A proof of service app with geofenced photo logs ends 'you never came' disputes. What to capture at each stop, how billing ties in, and how to roll it out.",
+        meta_description: "A'sTechware: A proof of service app with geofenced photo logs. What to capture at each stop, how billing ties in, and how to roll it out.",
         keywords: "proof of service app, photo proof of delivery, GPS proof of service, field service photo app, missed pickup disputes",
         category: "Logistics & field service",
         category_slug: "logistics",
@@ -301,7 +301,7 @@ module ApplicationHelper
         path: -> { blog_show_path("google-business-profile-hvac-job-photos") },
         title: "Google Business Profile posts for HVAC: turn job photos into posts automatically",
         seo_title: "Google Business Profile Posts for HVAC",
-        meta_description: "How HVAC companies can turn technician job photos into Google Business Profile posts automatically, with an approval step, so local search gets fresh work.",
+        meta_description: "A'sTechware: How HVAC companies turn job photos into Google Business Profile posts, with an approval step before anything publishes.",
         keywords: "Google Business Profile for HVAC, HVAC local SEO, Google Business Profile posts automation, HVAC marketing automation, job photos to Google posts",
         category: "Home services & HVAC",
         category_slug: "home-services",
@@ -323,7 +323,7 @@ module ApplicationHelper
         path: -> { blog_show_path("home-service-business-automation") },
         title: "Home service business automation: what to automate first",
         seo_title: "Home Service Automation: What to Automate",
-        meta_description: "Home service business automation that pays back first: missed-call follow-up, booking reminders, job photos, invoices and reviews, in the order to tackle them.",
+        meta_description: "A'sTechware: Home service automation that pays back first: missed-call follow-up, booking reminders, job photos, invoices and reviews.",
         keywords: "home service business automation, HVAC business automation, plumbing business automation, missed call text back, field service automation",
         category: "Home services & HVAC",
         category_slug: "home-services",
@@ -344,7 +344,7 @@ module ApplicationHelper
         path: -> { blog_show_path("reso-web-api-mls-integration") },
         title: "RESO Web API: how to integrate MLS data into your app",
         seo_title: "RESO Web API: How to Integrate MLS Data",
-        meta_description: "How RESO Web API integration works: getting MLS access, OData queries, media and replication, rate limits, and what to plan for before you build a property app.",
+        meta_description: "A'sTechware: How RESO Web API integration works: MLS access, OData queries, media, replication, rate limits, and what to plan before you build.",
         keywords: "RESO Web API integration, MLS API integration, MLS data feed developer, RESO Data Dictionary, IDX integration, real estate API developer",
         category: "Real estate",
         category_slug: "real-estate",
@@ -366,7 +366,7 @@ module ApplicationHelper
         path: -> { blog_show_path("real-estate-deal-analysis-automation") },
         title: "Real estate deal analysis automation: from an address to an offer in under 90 seconds",
         seo_title: "Real Estate Deal Analysis: Address to Offer",
-        meta_description: "How real estate deal analysis software turns an address into comps, repair estimates and offer prices in under 90 seconds, with the math kept out of the AI.",
+        meta_description: "A'sTechware: How real estate deal analysis turns an address into comps, repair estimates and offer prices, with the math kept out of the AI.",
         keywords: "real estate deal analysis software, real estate deal analyzer, automated comps analysis, wholesale deal calculator, investor underwriting software",
         category: "Real estate",
         category_slug: "real-estate",
@@ -387,7 +387,7 @@ module ApplicationHelper
         path: -> { blog_show_path("stripe-connect-split-payouts-marketplace") },
         title: "Stripe Connect split payouts for marketplaces: a build guide",
         seo_title: "Stripe Connect Split Payouts for Marketplaces",
-        meta_description: "How to build Stripe Connect split payments for a marketplace: account types, a ledger first, split rules, refunds and payout states that reconcile themselves.",
+        meta_description: "A'sTechware: How to build Stripe Connect split payments: a ledger first, split rules, refunds and payout states that reconcile themselves.",
         keywords: "Stripe Connect split payments, marketplace payouts, Stripe Connect developer, split payment marketplace, Stripe Connect Express vs Custom",
         category: "Fintech & payments",
         category_slug: "fintech",
@@ -409,7 +409,7 @@ module ApplicationHelper
         path: -> { blog_show_path("payment-gateway-migration-guide") },
         title: "Payment gateway migration without downtime or lost transactions",
         seo_title: "Payment Gateway Migration Without Downtime",
-        meta_description: "A payment gateway migration plan that avoids lost transactions: token migration, running both processors in parallel, webhook mapping and reconciliation.",
+        meta_description: "A'sTechware: A payment gateway migration that avoids lost transactions: token migration, both processors in parallel, and webhook mapping.",
         keywords: "payment gateway migration, switch payment processor, migrate to Stripe, Authorize.net to Stripe migration, card token migration",
         category: "Fintech & payments",
         category_slug: "fintech",
@@ -430,7 +430,7 @@ module ApplicationHelper
         path: -> { blog_show_path("prevent-double-booking-saas") },
         title: "How to prevent double bookings in a SaaS booking system",
         seo_title: "How to Prevent Double Bookings in SaaS",
-        meta_description: "How to prevent double booking in a SaaS booking system under burst traffic: locking, idempotent retries and separating browsing from committing a slot.",
+        meta_description: "A'sTechware: How to prevent double booking under burst traffic: locking, idempotent retries, and keeping browsing separate from committing a slot.",
         keywords: "prevent double booking, booking system race condition, distributed locking booking, idempotent booking API, booking platform development",
         category: "B2B SaaS",
         category_slug: "b2b-saas",
@@ -443,7 +443,7 @@ module ApplicationHelper
         { q: "Is a database rule enough on its own?", a: "It stops the bad booking, but the user only learns at the final step that the slot is gone. Holds and locks give a much better experience under load." },
         { q: "What if we allow some overbooking on purpose?", a: "Model it as capacity: each slot has a limit, and a booking only succeeds while the count is under it. The same locking rules apply." }
         ],
-        case_study_path: "/case-studies/golfpay360-saas",
+        case_study_path: "/case-studies/golfpay360-tee-time-booking",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
       {
@@ -451,7 +451,7 @@ module ApplicationHelper
         path: -> { blog_show_path("legacy-saas-modernization-without-downtime") },
         title: "Modernize a legacy SaaS app without downtime: the strangler fig approach",
         seo_title: "Modernize a Legacy SaaS App Without Downtime",
-        meta_description: "Legacy application modernization without a risky rewrite: the strangler fig approach, an edge layer, moving one feature at a time and keeping users online.",
+        meta_description: "A'sTechware: Legacy modernization without a risky rewrite: the strangler fig approach, moving one feature at a time and keeping users online.",
         keywords: "legacy application modernization, strangler fig pattern, legacy SaaS rewrite, platform modernization, migrate PHP to React",
         category: "B2B SaaS",
         category_slug: "b2b-saas",
@@ -472,7 +472,7 @@ module ApplicationHelper
         path: -> { blog_show_path("fhir-ehr-integration-guide") },
         title: "FHIR EHR integration: a practical guide for healthtech teams",
         seo_title: "FHIR EHR Integration: A Practical Guide",
-        meta_description: "A practical guide to FHIR EHR integration for healthtech teams: which resources you need, sandbox access, auth, sync rules and what breaks in production.",
+        meta_description: "A'sTechware: A practical guide to FHIR EHR integration: which resources you need, sandbox access, auth, sync rules and what breaks in production.",
         keywords: "FHIR EHR integration, FHIR API integration, SMART on FHIR, EHR integration developer, athenahealth FHIR integration, HL7 FHIR R4",
         category: "Healthcare & EHR",
         category_slug: "healthcare",
@@ -485,7 +485,7 @@ module ApplicationHelper
         { q: "Is FHIR the same in every EHR?", a: "The core resources are the same, but supported resources, write permissions, extensions and the approval process differ by vendor." },
         { q: "Do I need FHIR, or can I use the EHR's own API?", a: "Use FHIR where it covers what you need, because it carries over to other EHRs. Use the vendor's own API for gaps, such as some scheduling actions FHIR doesn't support." }
         ],
-        case_study_path: "/case-studies/medical-voice-ai",
+        case_study_path: "/case-studies/private-clinic-booking-scribe",
         integration_path: "/integrations/fhir-ehr",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
@@ -494,7 +494,7 @@ module ApplicationHelper
         path: -> { blog_show_path("hipaa-ready-software-vendor-questions") },
         title: "HIPAA-ready software: the questions to ask a development vendor",
         seo_title: "HIPAA-Ready Software: Questions to Ask",
-        meta_description: "Building software that touches patient data? The questions to ask a development vendor about BAAs, PHI flow, audit logs and access before you sign anything.",
+        meta_description: "A'sTechware: Questions to ask before you sign, when software touches patient data: BAAs, PHI flow, audit logs and who can access it.",
         keywords: "HIPAA-ready software development, HIPAA software development company, PHI data handling, BAA software vendor, healthcare app security checklist",
         category: "Healthcare & EHR",
         category_slug: "healthcare",
@@ -507,7 +507,7 @@ module ApplicationHelper
         { q: "Can we use ChatGPT or Claude with patient data?", a: "Only through a business plan or API where the provider signs a BAA, and only with the data you actually need." },
         { q: "Do we need a HIPAA certification?", a: "There is no official HIPAA certification for software. Some vendors hold security audits such as SOC 2, which are separate. Ask what an audit covered rather than relying on a badge." }
         ],
-        case_study_path: "/case-studies/medical-voice-ai",
+        case_study_path: "/case-studies/private-clinic-booking-scribe",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
       {
@@ -515,7 +515,7 @@ module ApplicationHelper
         path: -> { blog_show_path("client-intake-automation-professional-services") },
         title: "Client intake automation for professional services firms",
         seo_title: "Client Intake Automation for Service Firms",
-        meta_description: "Client intake automation for professional services firms: reading emails and documents, filling your system, checking conflicts and keeping a person in charge.",
+        meta_description: "A'sTechware: Client intake automation for professional services: reading emails and documents, filling your system, and checking conflicts.",
         keywords: "client intake automation, law firm intake automation, accounting firm client onboarding, document intake automation, professional services workflow automation",
         category: "Professional services",
         category_slug: "professional-services",
@@ -528,7 +528,7 @@ module ApplicationHelper
         { q: "Will it work with our practice management software?", a: "If your software has an API or accepts imports, yes." },
         { q: "Is client information sent to an AI provider?", a: "Only the text needed for extraction, through providers that don't train on your data. Identifiers can be masked first if your rules require it." }
         ],
-        case_study_path: "/case-studies/flss-legal-process-serving",
+        case_study_path: "/case-studies/serva-legal-process-serving",
         integration_path: "/integrations/microsoft-365-outlook",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
@@ -537,7 +537,7 @@ module ApplicationHelper
         path: -> { blog_show_path("quickbooks-automation-accounting-firms") },
         title: "QuickBooks automation for accounting firms: automate the routine work, keep the accountant in charge",
         seo_title: "QuickBooks Automation for Accounting Firms",
-        meta_description: "QuickBooks automation for accounting firms: build the routine work on top of QuickBooks Online so accountants review entries instead of typing them by hand.",
+        meta_description: "A'sTechware: QuickBooks automation for accounting firms, so accountants review entries instead of typing the routine work in by hand.",
         keywords: "QuickBooks automation, QuickBooks Online API integration, bookkeeping automation, accounting firm automation, automate bank reconciliation QuickBooks",
         category: "Professional services",
         category_slug: "professional-services",
@@ -558,7 +558,7 @@ module ApplicationHelper
         path: -> { blog_show_path("custom-lms-vs-off-the-shelf") },
         title: "Custom LMS vs off-the-shelf: when it's time to build your own",
         seo_title: "Custom LMS vs Off-the-Shelf: When to Build",
-        meta_description: "Custom LMS development or an off-the-shelf platform? The signs that you have outgrown your LMS, what a custom build involves, and how to move without losing data.",
+        meta_description: "A'sTechware: Custom LMS or an off-the-shelf platform: signs you have outgrown your LMS, what a custom build involves, and how to move your data.",
         keywords: "custom LMS development, build an LMS, custom learning platform, LMS migration, course platform development",
         category: "Education technology",
         category_slug: "edtech",
@@ -578,7 +578,7 @@ module ApplicationHelper
         path: -> { blog_show_path("ai-grading-feedback-what-to-automate") },
         title: "AI grading and feedback: what's safe to automate and what isn't",
         seo_title: "AI Grading and Feedback: What to Automate",
-        meta_description: "AI grading software can draft feedback, but teachers should own the grade. What is safe to automate, what is not, and how to design the review step properly.",
+        meta_description: "A'sTechware: AI grading can draft feedback, but teachers should own the grade. What is safe to automate, and how to design the review step.",
         keywords: "AI grading software, AI feedback on student writing, automated essay feedback, AI for teachers, rubric-based AI grading",
         category: "Education technology",
         category_slug: "edtech",
@@ -598,7 +598,7 @@ module ApplicationHelper
         path: -> { blog_show_path("fitness-studio-booking-app") },
         title: "Fitness studio booking app: build your own or rent a platform?",
         seo_title: "Fitness Studio Booking App: Build or Rent?",
-        meta_description: "Should a fitness studio build its own booking app? What a branded app adds over a marketplace platform, what it costs to run, and the features that matter.",
+        meta_description: "A'sTechware: Should a fitness studio build its own booking app? What a branded app adds over a marketplace, and what it costs to run.",
         keywords: "fitness studio booking app, branded fitness app, pilates studio booking software, yoga studio app, custom gym booking app",
         category: "Fitness studios",
         category_slug: "fitness",
@@ -618,7 +618,7 @@ module ApplicationHelper
         path: -> { blog_show_path("class-booking-memberships-waitlists") },
         title: "Class booking logic: class packs, memberships, waitlists and late cancels",
         seo_title: "Class Booking: Packs, Memberships, Waitlists",
-        meta_description: "How class booking software handles class packs, memberships, waitlists and late cancels, and the rules studios should decide before building the system.",
+        meta_description: "A'sTechware: How class booking software handles class packs, memberships, waitlists and late cancels, and the rules to decide before you build.",
         keywords: "class booking software, class pack system, studio membership management, waitlist booking system, late cancel policy software",
         category: "Fitness studios",
         category_slug: "fitness",
@@ -1015,19 +1015,43 @@ module ApplicationHelper
     text
   end
 
+  # Absolute URL of the logo used in the header and footer (app/assets/images/logo.png).
+  def organization_logo_url
+    path = asset_path("logo.png")
+    return path if path.to_s.start_with?("http")
+
+    path = "/#{path}" unless path.to_s.start_with?("/")
+    "https://astechware.com#{path}"
+  end
+
+  # Profile URLs linked in the footer and on /reviews. Do not add profiles that are not in those templates.
+  ORGANIZATION_SAME_AS = [
+    "https://www.linkedin.com/company/astechware",
+    "https://www.upwork.com/freelancers/ahmadkamrans",
+    "https://clutch.co/profile/astechware"
+  ].freeze
+
   # Single Organization JSON-LD for the whole site (rendered once in the layout).
   def organization_json_ld
-    base = Rails.env.production? ? "https://astechware.com" : base_url
-    logo_url = seo_og_image_url
-    {
+    data = {
       "@context" => "https://schema.org",
       "@type" => "Organization",
       "@id" => "https://astechware.com/#organization",
       "name" => "A'sTechware",
-      # [[AHMAD: exact registered name, e.g. "Astechware LLC"]] — keep AsTechware LLC until confirmed
+      "alternateName" => ["AsTechware", "AsTechware LLC"],
       "legalName" => "AsTechware LLC",
-      "url" => base,
-      "logo" => logo_url.present? ? { "@type" => "ImageObject", "url" => logo_url } : nil,
+      "url" => "https://astechware.com",
+      "logo" => organization_logo_url,
+      "founder" => {
+        "@type" => "Person",
+        "name" => "Ahmad Kamran"
+      },
+      "address" => {
+        "@type" => "PostalAddress",
+        "addressRegion" => "WY",
+        "addressCountry" => "US"
+      },
+      "sameAs" => ORGANIZATION_SAME_AS,
       "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. AsTechware LLC is based in Wyoming, with engineering in Lahore.",
       "email" => "ahmad@astechware.com",
       "foundingDate" => "2022",
@@ -1036,36 +1060,28 @@ module ApplicationHelper
         "minValue" => 20,
         "maxValue" => 25
       },
-      "founder" => {
-        "@type" => "Person",
-        "name" => "Ahmad Kamran",
-        "jobTitle" => "Founder & CEO",
-        "url" => "#{base}/about",
-        "sameAs" => [
-          "https://www.linkedin.com/in/engr-ahmad-kamran",
-          "https://www.upwork.com/freelancers/ahmadkamrans",
-          "https://www.upwork.com/freelancers/~01eb09bb74c3e6d04b",
-          "https://www.youtube.com/@ahmadkamran518"
-        ]
-      },
-      "sameAs" => [
-        "https://www.linkedin.com/company/astechware",
-        "https://www.youtube.com/@ahmadkamran518",
-        "https://clutch.co/profile/astechware"
-      ],
       "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
-      "address" => {
-        "@type" => "PostalAddress",
-        "addressRegion" => "WY",
-        "addressCountry" => "US"
-      },
       "contactPoint" => {
         "@type" => "ContactPoint",
         "email" => "ahmad@astechware.com",
         "contactType" => "sales",
-        "url" => "#{base}/contact"
+        "url" => "https://astechware.com/contact"
       }
-    }.compact
+    }
+    data["review"] = @organization_reviews if @organization_reviews.present?
+    data
+  end
+
+  # Single WebSite JSON-LD for the whole site (rendered once in the layout).
+  def website_json_ld
+    {
+      "@context" => "https://schema.org",
+      "@type" => "WebSite",
+      "name" => "A'sTechware",
+      "alternateName" => "AsTechware",
+      "url" => "https://astechware.com",
+      "publisher" => { "@id" => "https://astechware.com/#organization" }
+    }
   end
 
   # JSON-LD for case study detail pages

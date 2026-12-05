@@ -1,225 +1,160 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Case Studies and Workflow Examples",
-    description: "Client projects for legal, healthcare, construction, logistics, real estate, fitness and fintech teams, plus workflow examples that use sample data.",
+    description: "A'sTechware client projects for construction, logistics, legal, real estate, healthcare and more, plus workflow examples on sample data.",
     keywords: "case studies, construction software case study, logistics automation, legal tech case study, healthcare AI case study, real estate software, fintech payments, B2B SaaS"
   ) %>
 <% end %>
 
-<div class="hero-section hero-portfolio py-4">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-12 col-lg-8 text-start py-4">
-        <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Case studies
-        </h1>
-        <p class="mb-0 hero-lead" style="max-width: 36rem;">
-          Client projects we&rsquo;ve delivered for legal, healthcare, construction, logistics, real estate, fitness and fintech teams, plus workflow examples that use sample data to show how we&rsquo;d approach a specific operating problem.
-        </p>
+<div data-controller="case-study-filter">
+  <div class="hero-section hero-portfolio">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-8 text-start">
+          <h1 class="display-4 fw-bold mb-2" data-page-h1>Case studies</h1>
+          <p class="mb-0 hero-lead" style="max-width: 40rem;">
+            Client projects we’ve delivered for legal, healthcare, construction, logistics, real estate, fitness and fintech teams, plus workflow examples that use sample data to show how we’d approach a specific operating problem.
+          </p>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="inner-sections">
-  <section class="py-5 bg-light-grey track-lines-section" id="case-studies-gallery">
+  <section class="pb-4" id="featured-client-projects" data-case-study-filter-target="featured">
+    <div class="container">
+      <h2 class="h4 mb-3">Featured client projects</h2>
+      <div class="row g-4">
+        <% CaseStudyCards.featured.each do |card| %>
+          <div class="col-12 col-md-6">
+            <%= link_to case_study_path(card[:slug]), class: "text-decoration-none text-dark d-block h-100" do %>
+              <div class="case-study-tile-card case-featured-card p-4 h-100">
+                <p class="case-kind case-kind-client mb-2"><%= CaseStudyCards.label_line(card) %></p>
+                <h3 class="h4 mb-2"><%= card[:title] %></h3>
+                <p class="mb-3"><%= card[:description] %></p>
+                <span class="fw-semibold">Read the case study</span>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 bg-light-grey track-lines-section" id="case-studies-gallery">
     <%= render "shared/track_lines_background", tone: "gradient" %>
     <div class="container track-lines-content">
       <div class="row track-lines-grid">
         <div class="col-12 col-lg-11 mx-auto">
-          <div class="text-center mb-4">
-            <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Filter</h2>
-            <div class="d-flex flex-wrap gap-2 justify-content-center case-filter-controls" role="tablist" aria-label="Filter case studies">
-              <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 case-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="client" aria-pressed="false">Client projects</button>
-              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-filter-btn" data-filter="workflow" aria-pressed="false">Workflow examples</button>
+          <div class="text-center mb-3">
+            <h2 class="heading-border heading-center mb-2 pb-2 d-inline-block">Filter</h2>
+            <div class="d-flex flex-wrap gap-2 justify-content-center case-filter-controls" role="group" aria-label="Filter by type">
+              <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-case-study-filter-target="typeButton" data-action="click->case-study-filter#selectType" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-case-study-filter-target="typeButton" data-action="click->case-study-filter#selectType" data-filter="client" aria-pressed="false">Client projects</button>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-case-study-filter-target="typeButton" data-action="click->case-study-filter#selectType" data-filter="workflow" aria-pressed="false">Workflow examples</button>
             </div>
-            <div class="d-flex flex-wrap gap-2 justify-content-center case-industry-controls mt-3" role="group" aria-label="Filter by industry">
+            <div class="d-flex flex-wrap gap-2 justify-content-center case-industry-controls mt-2" role="group" aria-label="Filter by industry">
               <% [
+                ["all", "All industries"],
                 ["construction", "Construction"],
-                ["logistics", "Logistics"],
-                ["hvac", "HVAC"],
-                ["freight", "Freight"],
-                ["waste_hauling", "Waste hauling"],
-                ["home_services", "Home services"],
-                ["recreation", "Recreation"],
+                ["logistics_field_service", "Logistics & field service"],
                 ["legal", "Legal"],
                 ["real_estate", "Real estate"],
-                ["fitness", "Health & Fitness"],
                 ["healthcare", "Healthcare"],
-                ["fintech", "Fintech"],
-                ["b2b_saas", "B2B SaaS"]
+                ["more", "More industries"]
               ].each do |key, label| %>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 case-industry-btn" data-industry="<%= key %>" aria-pressed="false"><%= label %></button>
+                <button type="button" class="btn btn-sm <%= key == "all" ? "btn-primary" : "btn-outline-primary" %> rounded-pill px-3" data-case-study-filter-target="industryButton" data-action="click->case-study-filter#selectIndustry" data-industry="<%= key %>" aria-pressed="<%= key == "all" %>"><%= label %></button>
               <% end %>
             </div>
           </div>
 
-          <div class="row g-4 track-lines-grid justify-content-center" id="caseStudiesGrid">
-            <% [
-              { kind: :client, key: "construction", slug: "construction-management-platform", pill: "Construction", title: "From estimate line to paid subcontract", teaser: "Three companies, one login, each with its own QuickBooks." },
-              { kind: :workflow, key: "construction", slug: "option-change-after-orders", industry: "Construction", title: "An option change after orders go out", teaser: "How we’d revise purchase orders to match what the homeowner signed." },
-              { kind: :related, key: "construction", slug: "construction-management-platform", anchor: "procore-sage-mismatch", industry: "Construction", title: "A Procore change mapped to the wrong Sage company", teaser: "How we’d catch the mismatch before anything posts." },
-              { kind: :related, key: "construction", slug: "construction-management-platform", anchor: "change-order-pay-application", industry: "Construction", title: "An approved change order missing from the pay application", teaser: "How we’d catch completed change-order work before the pay application goes out." },
+          <section id="client-projects" data-case-study-filter-target="section">
+            <h2 class="h4 mb-3">Client projects</h2>
+            <div class="row g-4 mb-5">
+              <% CaseStudyCards.clients.each do |card| %>
+                <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-case-study-filter-target="card" data-filter-type="<%= CaseStudyCards.filter_type(card) %>" data-industry="<%= card[:filter_group] %>">
+                  <%= link_to case_study_path(card[:slug]), class: "text-decoration-none text-dark d-block h-100" do %>
+                    <div class="case-study-tile-card p-4 h-100">
+                      <p class="case-kind case-kind-client mb-2"><%= CaseStudyCards.label_line(card) %></p>
+                      <h3 class="h5 mb-2"><%= card[:title] %></h3>
+                      <p class="mb-0 small"><%= card[:description] %></p>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </section>
 
-              { kind: :client, key: "logistics", slug: "shoreline-waste-logistics", pill: "Logistics", title: "Route and proof-of-service platform", teaser: "Customer portal, messaging, and booking sync, alongside the routes." },
-              { kind: :workflow, key: "logistics", slug: "shipper-order-to-pick", industry: "Logistics", title: "A shipper’s first order", teaser: "How we’d turn a file the warehouse can’t pick into one it can, over CSV or EDI." },
+          <section id="workflow-examples" data-case-study-filter-target="section">
+            <h2 class="h4 mb-2">Workflow examples</h2>
+            <p class="mb-3">Illustrative scenarios on sample data, built from problems operators in these industries describe. They show how we’d approach the work. They aren’t client deployments.</p>
+            <div class="row g-4">
+              <% CaseStudyCards.workflows.each do |card| %>
+                <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-case-study-filter-target="card" data-filter-type="<%= CaseStudyCards.filter_type(card) %>" data-industry="<%= card[:filter_group] %>">
+                  <%= link_to (card[:anchor].present? ? case_study_path(card[:slug], anchor: card[:anchor]) : case_study_path(card[:slug])), class: "text-decoration-none text-dark d-block h-100" do %>
+                    <div class="case-study-tile-card p-4 h-100">
+                      <p class="case-kind case-kind-example mb-2"><%= CaseStudyCards.label_line(card) %></p>
+                      <h3 class="h5 mb-2"><%= card[:title] %></h3>
+                      <p class="mb-0 small"><%= card[:description] %></p>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </section>
 
-              { kind: :client, key: "hvac", slug: "red-dragon-hvac", pill: "HVAC", title: "Job photos to Google posts", teaser: "The workflow requires only a text message." },
-              { kind: :workflow, key: "hvac", slug: "hvac-inquiry-ownership", industry: "HVAC", title: "Who owns the inquiry after marketing", teaser: "How we’d match web inquiries to booked jobs, branch by branch." },
-
-              { kind: :workflow, key: "freight", slug: "freight-load-billing", industry: "Freight", title: "A delivered load that can’t be billed yet", teaser: "How we’d tie each charge to its own document and approval." },
-
-              { kind: :workflow, key: "waste_hauling", slug: "rolloff-weight-charge", industry: "Waste hauling", title: "Roll-off swaps and weight charges", teaser: "How we’d trace every tonnage and rental-day charge to its ticket and photos." },
-
-              { kind: :workflow, key: "home_services", slug: "acquired-brands-job-counts", industry: "Home services", title: "When acquired brands count jobs differently", teaser: "How we’d build one weekly report on shared definitions, traced back to each brand’s own data." },
-
-              { kind: :client, key: "recreation", slug: "golfpay360-saas", pill: "B2B SaaS", title: "Golf booking and payments", teaser: "Shifted the majority of bookings from phone to web and app." },
-              { kind: :workflow, key: "recreation", slug: "multi-club-member-activity", industry: "Recreation", title: "One member across several clubs", teaser: "How we’d check activity across clubs before anyone sends a win-back message." },
-
-              { kind: :client, key: "legal", slug: "flss-legal-process-serving", pill: "Legal", title: "Serva Legal", teaser: "From an emailed instruction to a signed affidavit and invoice." },
-              { kind: :workflow, key: "legal", slug: "medical-records-completeness", industry: "Legal", title: "Medical records that arrive incomplete", teaser: "How we’d track received and complete separately, so partial packets don’t slip through." },
-              { kind: :related, key: "legal", slug: "flss-legal-process-serving", anchor: "outside-server", industry: "Legal", title: "An outside server working one assignment", teaser: "How we’d hold an outside server’s proof to the same standard as your own." },
-
-              { kind: :client, key: "real_estate", slug: "instashowing-real-estate", pill: "Real estate", title: "Showings, offers and signatures in one place", teaser: "Faster offer to contract cycles." },
-              { kind: :client, key: "real_estate", slug: "ai-deal-analyzer", pill: "Real estate", title: "AI real estate deal analyzer", teaser: "From a property address to an offer price in minutes." },
-              { kind: :related, key: "real_estate", slug: "instashowing-real-estate", anchor: "closings-report", industry: "Real estate", title: "What belongs in Monday’s closings report", teaser: "How we’d build a closings forecast that shows which event moved it." },
-
-              { kind: :client, key: "fitness", slug: "atp-pilates-platform", pill: "Health & Fitness", title: "ATP", teaser: "Studio booking and guided practice in one app." },
-              { kind: :related, key: "fitness", slug: "atp-pilates-platform", anchor: "members-slipping", industry: "Health & Fitness", title: "Guided practice and the members who are slipping", teaser: "How we’d put between-class practice next to attendance, so each follow-up fits." },
-
-              { kind: :client, key: "healthcare", slug: "medical-voice-ai", pill: "Healthcare", title: "From booking to provider-approved note", teaser: "Visit notes drafted for the provider to sign, synced to athenahealth." },
-              { kind: :related, key: "healthcare", slug: "medical-voice-ai", anchor: "room-or-video-visit", industry: "Healthcare", title: "Visits that need a room or a video link", teaser: "How we’d check provider, room and video rules before a time is offered." },
-              { kind: :client, key: "fintech", slug: "vestra-payments", pill: "Fintech", title: "Marketplace split payments", teaser: "Instant payouts rather than 3 to 5 day ACH waits." },
-              { kind: :client, key: "fintech", slug: "zofi-cash-fintech", pill: "Fintech", title: "Earned wage access", teaser: "Zero manual HR work across the advance to repayment lifecycle." },
-              { kind: :client, key: "b2b_saas", slug: "word-of-mouth-modernization", pill: "B2B SaaS", title: "Legacy platform modernization", teaser: "Incremental cutovers with safe routing and rollback paths." },
-              { kind: :client, key: "b2b_saas", slug: "restaurant-resource-rescue", pill: "B2B SaaS", title: "Hard-to-find parts, made searchable", teaser: "Sub-second part lookup while supplier stock keeps changing." },
-              { kind: :related, key: "b2b_saas", slug: "restaurant-resource-rescue", anchor: "customer-priced-order", industry: "B2B supply", title: "From identified part to customer-priced order", teaser: "How we’d check contract prices and emailed orders before release." },
-              { kind: :client, key: "b2b_saas", slug: "eventvesta-ai-marketing", pill: "B2B SaaS", title: "AI drafts for posts and ads", teaser: "Post calendars and ad drafts in minutes instead of days." }
-            ].each do |card| %>
-              <div class="col-12 col-md-6 col-lg-4 case-study-tile" data-categories="<%= card[:kind] == :client ? "client" : "workflow" %>" data-industry="<%= card[:key] %>">
-                <%= link_to (card[:anchor] ? case_study_path(card[:slug], anchor: card[:anchor]) : case_study_path(card[:slug])), class: "text-decoration-none text-dark d-block h-100" do %>
-                  <div class="case-study-tile-card p-4 h-100">
-                    <% if card[:kind] == :client %>
-                      <span class="case-pill"><%= card[:pill] %></span>
-                    <% elsif card[:kind] == :workflow %>
-                      <span class="case-pill">Workflow example</span>
-                      <p class="small text-muted mb-1"><%= card[:industry] %></p>
-                    <% else %>
-                      <span class="case-pill">Related workflow example</span>
-                      <p class="small text-muted mb-1"><%= card[:industry] %> · Sample data</p>
-                    <% end %>
-                    <h3 class="h5 mb-2"><%= card[:title] %></h3>
-                    <p class="mb-0 small"><%= card[:teaser] %></p>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-          <p id="caseStudiesEmpty" class="text-center text-muted mt-4 mb-0 d-none">Nothing in this filter yet.</p>
+          <p id="caseStudiesEmpty" class="text-center text-muted mt-4 mb-0 d-none" data-case-study-filter-target="empty">Nothing in this filter yet.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-5 bg-white" id="case-studies-cta">
-    <div class="container">
-      <div class="col-12 col-lg-8 mx-auto text-center">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Want something similar?</h2>
-        <p class="large-para mb-4">Tell us what you are building. We will be direct about whether we can help.</p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
       </div>
     </div>
   </section>
 </div>
 
+<section class="py-5 bg-white" id="case-studies-cta">
+  <div class="container">
+    <div class="col-12 col-lg-8 mx-auto text-center">
+      <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Want something similar?</h2>
+      <p class="large-para mb-4">Tell us what you are building. We will be direct about whether we can help.</p>
+      <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5"
+         data-controller="book-call"
+         data-book-call-page-slug-value="case-studies"
+         data-action="click->book-call#track">
+        Book a 30-min call
+      </a>
+    </div>
+  </div>
+</section>
+
 <style>
-  .hero-portfolio {
-    min-height: auto;
+  .hero-portfolio.hero-section {
+    padding-top: 1.25rem;
+    padding-bottom: 0.75rem;
   }
 
-  .case-study-tile.is-hidden {
+  .case-study-tile.is-hidden,
+  .case-filter-section.is-hidden,
+  #featured-client-projects.is-hidden,
+  #client-projects.is-hidden,
+  #workflow-examples.is-hidden {
     display: none !important;
   }
+
+  .case-kind {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-kind-client {
+    font-weight: 700;
+    color: #242a3b;
+  }
+
+  .case-kind-example {
+    font-weight: 600;
+    color: #6b5420;
+  }
+
+  .case-featured-card {
+    border: 1px solid rgba(36, 42, 59, 0.08);
+  }
 </style>
-
-<script>
-  (function() {
-    if (window.__astechCaseStudiesFilteringInit) return;
-    window.__astechCaseStudiesFilteringInit = true;
-
-    function initCaseStudiesFiltering() {
-      const grid = document.getElementById('caseStudiesGrid');
-      if (!grid || grid.dataset.filteringBound === '1') return;
-      grid.dataset.filteringBound = '1';
-
-      const typeButtons = Array.from(document.querySelectorAll('.case-filter-btn'));
-      const industryButtons = Array.from(document.querySelectorAll('.case-industry-btn'));
-      const tiles = Array.from(grid.querySelectorAll('.case-study-tile'));
-      const empty = document.getElementById('caseStudiesEmpty');
-      let typeFilter = 'all';
-      let industryFilter = 'all';
-
-      function setPressed(buttons, activeBtn) {
-        buttons.forEach((btn) => {
-          const isActive = btn === activeBtn;
-          btn.classList.toggle('is-active', isActive);
-          btn.classList.toggle('btn-primary', isActive);
-          btn.classList.toggle('btn-outline-primary', !isActive);
-          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
-      }
-
-      function applyFilters() {
-        let visible = 0;
-        tiles.forEach((tile) => {
-          const categories = (tile.getAttribute('data-categories') || '').split(/\s+/).filter(Boolean);
-          const industry = tile.getAttribute('data-industry') || '';
-          const typeOk = typeFilter === 'all' || categories.includes(typeFilter);
-          const industryOk = industryFilter === 'all' || industry === industryFilter;
-          const show = typeOk && industryOk;
-          tile.classList.toggle('is-hidden', !show);
-          if (show) visible += 1;
-        });
-        if (empty) empty.classList.toggle('d-none', visible !== 0);
-      }
-
-      typeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          typeFilter = btn.getAttribute('data-filter') || 'all';
-          if (typeFilter === 'all') {
-            industryFilter = 'all';
-            setPressed(industryButtons, null);
-          }
-          setPressed(typeButtons, btn);
-          applyFilters();
-        });
-      });
-
-      industryButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.getAttribute('data-industry') || 'all';
-          if (industryFilter === next) {
-            industryFilter = 'all';
-            setPressed(industryButtons, null);
-          } else {
-            industryFilter = next;
-            setPressed(industryButtons, btn);
-          }
-          applyFilters();
-        });
-      });
-
-      const defaultBtn = typeButtons.find((b) => b.getAttribute('data-filter') === 'all') || typeButtons[0];
-      if (defaultBtn) {
-        setPressed(typeButtons, defaultBtn);
-        applyFilters();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', initCaseStudiesFiltering);
-    document.addEventListener('turbo:load', initCaseStudiesFiltering);
-  })();
-</script>

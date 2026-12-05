@@ -4,11 +4,15 @@
   <div class="container">
     <div class="col-12 col-lg-8 mx-auto text-center">
       <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Want something similar?</h2>
-      <p class="large-para mb-4">
+      <p class="large-para fw-semibold mb-4">
         <%= local_assigns[:blurb].presence || "Tell us what you are building. We will be direct about whether we can help." %>
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
+        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5"
+           data-controller="book-call"
+           data-book-call-page-slug-value="<%= params[:slug] %>"
+           data-book-call-card-type-value="<%= CaseStudyCards.tracking_type(params[:slug]) %>"
+           data-action="click->book-call#track">
           Book a 30-min call
         </a>
         <% if route_helper_defined?(:contact_path) %>

@@ -28,6 +28,8 @@ RSpec.describe "Structured data", type: :request do
         expect(block).to be_a(Hash)
       end
       expect_one_organization(blocks, path)
+      websites = blocks.select { |b| b["@type"] == "WebSite" }
+      expect(websites.length).to eq(1), "#{path}: expected exactly one WebSite, got #{websites.length}"
     end
   end
 
@@ -35,11 +37,11 @@ RSpec.describe "Structured data", type: :request do
   include_examples "valid ld+json with one Organization", "/solutions/healthcare"
 
   it "parses ld+json on a case study with one Organization" do
-    get "/case-studies/medical-voice-ai"
+    get "/case-studies/private-clinic-booking-scribe"
     expect(response).to have_http_status(:ok)
     blocks = ld_blocks(response.body)
     expect(blocks).not_to be_empty
-    expect_one_organization(blocks, "/case-studies/medical-voice-ai")
+    expect_one_organization(blocks, "/case-studies/private-clinic-booking-scribe")
   end
 
   it "parses ld+json on a blog post with one Organization" do

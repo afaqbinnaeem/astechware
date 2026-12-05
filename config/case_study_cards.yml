@@ -1,0 +1,253 @@
+- position: 1
+  slug: construction-management-platform
+  type: client_project
+  title: "How one contractor keeps three companies’ subcontract bills in the right QuickBooks"
+  description: "Estimates, subcontracts, bills and payments from one login, each company syncing to its own QuickBooks."
+  label: Construction
+  client_name: Las Vegas general contractor
+  filter_group: construction
+  featured: true
+- position: 2
+  slug: shoreline-waste-logistics
+  type: client_project
+  title: "From a rental checkout to a photo-verified pickup and monthly bill"
+  description: "Rental bookings set the pickups, drivers capture GPS-verified photos, and invoices go out monthly."
+  label: Waste hauling
+  client_name: Shoreline Waste
+  filter_group: logistics_field_service
+  featured: true
+- position: 3
+  slug: red-dragon-hvac
+  type: client_project
+  title: "How an HVAC technician’s text becomes a manager-approved Google post"
+  description: "A texted job photo becomes a drafted post, and a manager approves it before it publishes."
+  label: HVAC
+  client_name: Red Dragon HVAC
+  filter_group: logistics_field_service
+  featured: false
+- position: 4
+  slug: serva-legal-process-serving
+  type: client_project
+  title: "How Serva turns a law firm’s email into a signed affidavit and invoice"
+  description: "Intake, GPS proof, reviewed server notes, affidavits signed in its own tool, and invoicing in one platform."
+  label: Legal
+  client_name: Serva Legal
+  filter_group: legal
+  featured: true
+- position: 5
+  slug: instashowing-real-estate
+  type: client_project
+  title: "Which offer did the seller see and sign?"
+  description: "Showings, offer versions and signatures kept on the listing, with every view of an offer logged."
+  label: Real estate
+  client_name: InstaShowing
+  filter_group: real_estate
+  featured: true
+- position: 6
+  slug: ai-deal-analyzer
+  type: client_project
+  title: "From a property address to an offer price an investor can check"
+  description: "Comps, the numbers and the reasoning behind the offer price, side by side."
+  label: Real estate
+  client_name: Deal analyzer
+  filter_group: real_estate
+  featured: false
+- position: 7
+  slug: vestra-payments
+  type: client_project
+  title: "How one rent payment gets split between the owner, reserves and fees"
+  description: "Each payment split between owner, maintenance reserve and platform fee as it’s paid, with the ledger entries recorded automatically."
+  label: Real estate payments
+  client_name: Vestra
+  filter_group: real_estate
+  featured: false
+- position: 8
+  slug: private-clinic-booking-scribe
+  type: client_project
+  title: "How a private clinic books visits and keeps unsigned notes out of the chart"
+  description: "Booking, a drafted visit note, and nothing in the chart until the provider approves it."
+  label: Healthcare
+  client_name: Private clinic group
+  filter_group: healthcare
+  featured: true
+- position: 9
+  slug: restaurant-resource-rescue
+  type: client_project
+  title: "How buyers find the right equipment part while supplier stock keeps changing"
+  description: "Part numbers with punctuation and typos found in under a second, with stock updated from supplier feeds."
+  label: Distribution
+  client_name: Restaurant Resource
+  filter_group: more
+  featured: false
+- position: 10
+  slug: atp-pilates-platform
+  type: client_project
+  title: "How ATP members book a class and keep practicing between visits"
+  description: "A member app for booking and guided practice, and a studio dashboard staff control."
+  label: Fitness
+  client_name: ATP Pilates
+  filter_group: more
+  featured: false
+- position: 11
+  slug: golfpay360-tee-time-booking
+  type: client_project
+  title: "When two golfers try to book the same 7 a.m. tee time"
+  description: "Tee-time booking and payment that commits one booking under peak traffic, never two."
+  label: Recreation
+  client_name: GolfPay360
+  filter_group: more
+  featured: false
+- position: 12
+  slug: zofi-cash-fintech
+  type: client_project
+  title: "From earned wages to an advance payroll can settle"
+  description: "Real-time wage accrual, advances, and repayment through payroll deductions."
+  label: Fintech
+  client_name: Zofi Cash
+  filter_group: more
+  featured: false
+- position: 13
+  slug: word-of-mouth-modernization
+  type: client_project
+  title: "How Word of Mouth moved a live marketplace off legacy PHP in stages"
+  description: "Old and new systems ran side by side, with routing that could send traffic back."
+  label: Software
+  client_name: Word of Mouth
+  filter_group: more
+  featured: false
+- position: 14
+  slug: eventvesta-ai-marketing
+  type: client_project
+  title: "From one event brief to an approved calendar of posts and ads"
+  description: "Drafted posts and ad copy for each event, edited and approved before anything runs."
+  label: Marketing
+  client_name: EventVesta
+  filter_group: more
+  featured: false
+- position: 15
+  slug: construction-management-platform
+  anchor: procore-sage-mismatch
+  type: related_workflow_example
+  title: "A Procore change mapped to the wrong Sage company"
+  description: "How we’d catch it before anything posts to Sage."
+  label: Construction
+  filter_group: construction
+  featured: false
+- position: 16
+  slug: construction-management-platform
+  anchor: change-order-pay-application
+  type: related_workflow_example
+  title: "An approved change order missing from the pay application"
+  description: "How we’d put earned change-order work on the next pay application, with retainage shown."
+  label: Construction
+  filter_group: construction
+  featured: false
+- position: 17
+  slug: option-change-after-orders
+  type: workflow_example
+  title: "The buyer changed the shower after trade orders went out"
+  description: "How we’d revise each trade’s order and hold the invoice that still bills the old tub."
+  label: Construction
+  filter_group: construction
+  featured: false
+- position: 18
+  slug: shipper-order-to-pick
+  type: workflow_example
+  title: "The shipper ordered 10 cases. The warehouse would have picked 10 pieces."
+  description: "How we’d hold the order until the case size is confirmed, then send 120 pieces to pick."
+  label: "3PL & fulfillment"
+  filter_group: logistics_field_service
+  featured: false
+- position: 19
+  slug: freight-load-billing
+  type: workflow_example
+  title: "A delivered load that can’t be billed yet"
+  description: "How we’d tie the linehaul and the detention charge to their own documents and approvals."
+  label: Freight
+  filter_group: logistics_field_service
+  featured: false
+- position: 20
+  slug: rolloff-weight-charge
+  type: workflow_example
+  title: "Where the $48 overweight charge came from"
+  description: "How we’d tie each tonnage and rental-day charge to its scale ticket and photos."
+  label: Waste hauling
+  filter_group: logistics_field_service
+  featured: false
+- position: 21
+  slug: hvac-inquiry-ownership
+  type: workflow_example
+  title: "The homeowner booked by phone. Why is the branch still calling?"
+  description: "How we’d link a web inquiry to the job booked by phone."
+  label: HVAC
+  filter_group: logistics_field_service
+  featured: false
+- position: 22
+  slug: acquired-brands-job-counts
+  type: workflow_example
+  title: "One brand closed 106 jobs. Which 100 belong in the group report?"
+  description: "How we’d keep each brand’s own count while the group reports one definition."
+  label: Home services
+  filter_group: logistics_field_service
+  featured: false
+- position: 23
+  slug: medical-records-completeness
+  type: workflow_example
+  title: "Three months of records came back. Why can’t the demand go out?"
+  description: "How we’d track “received” and “complete” separately, so a partial packet can’t slip through."
+  label: Personal injury
+  filter_group: legal
+  featured: false
+- position: 24
+  slug: serva-legal-process-serving
+  anchor: outside-server
+  type: related_workflow_example
+  title: "The attempt was logged offline. Which time goes into review?"
+  description: "How we’d keep the reported attempt time beside the time the record arrived."
+  label: Legal
+  filter_group: legal
+  featured: false
+- position: 25
+  slug: instashowing-real-estate
+  anchor: closings-report
+  type: related_workflow_example
+  title: "The contract is signed. Does it belong in Monday’s closings total?"
+  description: "How we’d show which event moved the closings forecast."
+  label: Real estate
+  filter_group: real_estate
+  featured: false
+- position: 26
+  slug: private-clinic-booking-scribe
+  anchor: room-or-video-visit
+  type: related_workflow_example
+  title: "The provider is free. Is the room?"
+  description: "How we’d check provider, room and video rules before a time is offered."
+  label: Healthcare
+  filter_group: healthcare
+  featured: false
+- position: 27
+  slug: restaurant-resource-rescue
+  anchor: customer-priced-order
+  type: related_workflow_example
+  title: "An emailed order in the customer’s own part numbers"
+  description: "How we’d match each line to the catalog and price it at the account’s contract price."
+  label: Distribution
+  filter_group: more
+  featured: false
+- position: 28
+  slug: atp-pilates-platform
+  anchor: members-slipping
+  type: related_workflow_example
+  title: "Attendance dropped. Is the member still practicing at home?"
+  description: "How we’d put between-class practice next to attendance before anyone follows up."
+  label: Fitness
+  filter_group: more
+  featured: false
+- position: 29
+  slug: multi-club-member-activity
+  type: workflow_example
+  title: "Why an active member landed on the win-back list"
+  description: "How we’d check activity across clubs before a win-back message goes out."
+  label: Recreation
+  filter_group: more
+  featured: false

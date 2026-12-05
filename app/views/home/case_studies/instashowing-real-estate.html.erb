@@ -18,13 +18,18 @@
   <%= render "home/case_studies/in_short",
             problem: "Agents, sellers and buyers coordinated showings and offers across SMS, email and calls.",
             built: "A centralized scheduling and offer ledger for the listing.",
-            result: "Faster offer to contract cycles." %>
+            result: "Every offer version and signature kept on the listing, with each view logged." %>
+
+  <%# TODO: redacted screenshot from Ahmad, client's written OK %>
+  <%= render "home/case_studies/proof_record" %>
+  <%= render "home/case_studies/client_quote", slug: "instashowing-real-estate" %>
+  <%= render "home/case_studies/rollout_notes", body: "We launched showing scheduling and seller approvals first, then the offer ledger and signatures. InstaShowing’s team tested the workflow on real listings, checking that every showing, offer version and signature was recorded in the right order. Scheduling conflicts and offer questions are now handled by the team inside the platform, and our team handles fixes and changes." %>
 
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">
-          Also on this page: <%= link_to "a weekly closings report drawn from several systems", "#closings-report" %>, a related workflow example on sample data, separate from this client’s build.
+          A related workflow example on sample data, separate from this client’s build: <%= link_to "“The contract is signed. Does it belong in Monday’s closings total?”", "#closings-report" %>
         </p>
         <p class="large-para mb-0">
           A listing agent can approve a showing by text, receive a revised offer by email and send a document out for signature before reaching the office. A transaction coordinator joining the file later needs to know which offer the seller actually saw. InstaShowing brought that sequence together around the listing.
@@ -64,7 +69,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for InstaShowing</h2>
         <p class="large-para mb-0">
-          Showing requests move through one workflow with clear approvals. Offers are managed in one place with consistent follow-up, which shortens the time from offer to contract, and agents get fast, mobile-first workflows that still leave an audit trail.
+          Showing requests move through one workflow with clear approvals. Offers are managed in one place with consistent follow-up, and agents get fast, mobile-first workflows that still leave an audit trail.
         </p>
       </div>
     </div>
@@ -75,10 +80,15 @@
       <div class="col-12 col-lg-10 mx-auto">
         <div class="workflow-card p-4 p-lg-5">
           <p class="small text-muted mb-2">Related workflow example · Sample data</p>
-          <h2 class="h4 mb-3">What belongs in Monday’s closings report?</h2>
+          <h2 class="h4 mb-3">The contract is signed. Does it belong in Monday’s closings total?</h2>
           <p class="large-para mb-4">
             This related example uses sample data and is separate from InstaShowing’s platform. It carries the same distinction into a weekly brokerage view. A signed agreement would appear under contract with its expected close date. If the closing slips a week, the forecast changes. The transaction would move to closed only after the coordinator records the agreed closing evidence, and the broker-owner could open the line to see which event changed the forecast.
           </p>
+          <%= render "home/case_studies/sample_record",
+                headers: ["Transaction", "Expected close", "Revised close", "Closing evidence", "In Monday’s closed total?"],
+                rows: [
+                  ["418 Birch Ln (sample)", "Fri, Dec 4", "Fri, Dec 11", "Not yet recorded", "No, still under contract"]
+                ] %>
           <p class="large-para mb-0">
             The report would draw on more than one system: the agent’s pipeline from sample CRM records, contract and closing dates from transaction-management records, and commission from accounting. Each transaction would keep its ID from all three. A closing date that disagrees between systems, or a commission that doesn’t match the contract, would go to the coordinator instead of into the forecast. A new office or system could join the same model rather than starting another spreadsheet.
           </p>
@@ -102,7 +112,6 @@
   </section>
 
   <%= render "home/case_studies/gallery", slug: "instashowing-real-estate" %>
-  <%= render "home/case_studies/client_quote", slug: "instashowing-real-estate" %>
   <%= render "home/case_studies/cta", blurb: "Bring one listing whose status differs between the agent’s pipeline and the office report. We’ll follow the offer that moved it." %>
 
   <section class="py-4 bg-white">

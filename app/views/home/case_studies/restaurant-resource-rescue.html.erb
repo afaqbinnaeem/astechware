@@ -20,11 +20,13 @@
             built: "A stabilized platform and a dedicated search index for complex part numbers.",
             result: "Faster search results through dedicated indexing." %>
 
+  <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
+
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">
-          Also on this page: <%= link_to "turning a found part, or an emailed order, into a customer-priced order", "#customer-priced-order" %>, a related workflow example on sample data, separate from this client’s build.
+          A related workflow example on sample data, separate from this client’s build: <%= link_to "“An emailed order in the customer’s own part numbers”", "#customer-priced-order" %>
         </p>
         <p class="large-para mb-0">
           A restaurant equipment buyer often has the part number in hand. At Restaurant Resource, punctuation in the number could defeat a search, and a slow search could tie up the same system the office used to process orders. A previous vendor had already failed to build search that could handle those part numbers. Supplier stock was changing in the background. Fixing the search box alone would have left the business with an unstable store.
@@ -75,13 +77,23 @@
       <div class="col-12 col-lg-10 mx-auto">
         <div class="workflow-card p-4 p-lg-5">
           <p class="small text-muted mb-2">Related workflow example · Sample data</p>
-          <h2 class="h4 mb-3">From identified part to customer-priced order</h2>
+          <h2 class="h4 mb-3">An emailed order in the customer’s own part numbers</h2>
           <p class="large-para mb-4">
             This related example uses sample ERP records and is separate from Restaurant Resource’s build. The same part has a public price and an effective contract price for one buying account. Before releasing an order, the order desk could inspect the account, pack size, price and stock timestamp. If the latest supplier update is stale, we’d send the order to review. Resending an approved order would keep its original order reference.
           </p>
           <p class="large-para mb-0">
             Many accounts still order by email. Here a buyer emails a request for six items, two of them written with the customer’s own part numbers. We’d match each line to the catalog, using the account’s saved part-number crosswalk where one exists, and price it at that account’s contract price. The order desk would check the draft quote and send it, and an accepted quote would become the order. Signed in to the storefront, the same buyer would see the same contract price and current stock.
           </p>
+          <%= render "home/case_studies/sample_record",
+                headers: ["One line of the emailed order", "Sample value"],
+                rows: [
+                  ["Customer’s part number", "KIT-14"],
+                  ["Matched by", "The account’s saved part-number list"],
+                  ["Catalog item", "RR-55231 · Door gasket, 20 × 26 in"],
+                  ["Pack size", "1 each"],
+                  ["Price for this account", "$38.40 contract price (list $46.00)"],
+                  ["Stock", "12 available · supplier update today, 08:42"]
+                ] %>
         </div>
       </div>
     </div>
@@ -101,9 +113,8 @@
     </div>
   </section>
 
-  <%= render "home/case_studies/demo_walkthrough", youtube_id: "volhF9mZS5k", iframe_title: "Restaurant Resource directory and marketplace demo" %>
+  <%= render "home/case_studies/demo_walkthrough", youtube_id: "volhF9mZS5k", iframe_title: "Restaurant Resource directory and marketplace" %>
   <%= render "home/case_studies/gallery", slug: "restaurant-resource-rescue" %>
-  <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
   <%= render "home/case_studies/cta", blurb: "Bring one part customers call about even though it’s in your catalog. We’ll follow it from their search phrase to the order desk." %>
 
   <section class="py-4 bg-white">

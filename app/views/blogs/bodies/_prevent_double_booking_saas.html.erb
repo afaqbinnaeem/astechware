@@ -35,5 +35,5 @@
 <h2 id="test-the-busy-moment">Test the busy moment</h2>
 <p>Simulate hundreds of users booking the same few slots at the same second. Check that exactly one booking succeeds per slot and every other user gets a clear "just taken" message.</p>
 <h2 id="what-changes-in-practice">What changes in practice</h2>
-<p><a href="/case-studies/golfpay360-saas">GolfPay360</a> had double-booked tee times whenever traffic spiked. We rebuilt booking with distributed locking, idempotent retries, and browsing separated from booking. Double bookings stopped, most bookings moved online, and courses spent less time on admin. See our <a href="/solutions/b2b-saas">B2B SaaS page</a> for more.</p>
+<p><a href="/case-studies/golfpay360-tee-time-booking">GolfPay360</a> had double-booked tee times whenever traffic spiked. We rebuilt booking with distributed locking, idempotent retries, and browsing separated from booking. Double bookings stopped, most bookings moved online, and courses spent less time on admin. See our <a href="/solutions/b2b-saas">B2B SaaS page</a> for more.</p>
 <p>Getting double bookings when traffic spikes? <a href="/contact">Book a 30-min call</a> and we'll review where your booking flow can race.</p>

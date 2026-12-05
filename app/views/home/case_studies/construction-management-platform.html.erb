@@ -20,6 +20,10 @@
             built: "One platform for estimating, subcontracts, invoices and payments, with a company toggle.",
             result: "Each company syncs to its own QuickBooks." %>
 
+  <%# TODO: redacted screenshot from Ahmad, client's written OK %>
+  <%= render "home/case_studies/proof_record" %>
+  <%= render "home/case_studies/rollout_notes", body: "We launched estimating and subcontracts first, then invoices, payments and the QuickBooks sync. The owner approved each stage, and the estimator tested estimates on live bids. Before switching over, we ran a month of real subcontractor bills through the platform alongside the existing QuickBooks process and checked that each one landed in the right company with the right numbering. Today a bill over its contract balance, or from a sub whose insurance has lapsed, is held for the office to approve, and our team handles fixes and changes." %>
+
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
@@ -106,6 +110,16 @@
           <p class="large-para mb-0">
             This related example uses sample records and is separate from the Las Vegas build, which syncs to QuickBooks. A $12,400 commitment change is approved on the project side and waits for accounting to accept it for export to Sage 300 CRE. Before that step, we’d compare the Procore change with the Sage mapping it would post to, by company, job, commitment, cost code and amount. Here the amount matches, but the mapping points to a different company. The reviewer would correct the mapping and rerun the check before anything posts. Procore’s existing connector still handles the export.
           </p>
+          <%= render "home/case_studies/sample_record",
+                headers: ["What accounting would check", "Sample record"],
+                rows: [
+                  ["Approved change", "Commitment change order, $12,400"],
+                  ["Expected company", "Company A, from the controller-approved project-to-company mapping"],
+                  ["Company the export would post to", "Company B"],
+                  ["Decision", "Held before posting. A reviewer checks the job and commitment, corrects the mapping and reruns the check."],
+                  ["After the correction", "Ready for the existing accounting acceptance and export to Sage"]
+                ] %>
+          <p class="large-para mt-3 mb-0">Checking the amount alone would pass this change. Checking which company owns the commitment catches it.</p>
         </div>
       </div>
     </div>
@@ -120,6 +134,17 @@
           <p class="large-para mb-4">
             On the Las Vegas platform, approved change orders already post to job actuals. This related example looks at the owner-billing step, using sample records. The owner approves an $8,600 change order in the middle of the month. By the billing cutoff the work is complete and earned, and nothing has been billed against it. We’d read the change order from the project side instead of asking accounting to retype it, and check every approved change order against the schedule of values as the next pay application is prepared. This one would appear on an unbilled list with the contract’s 10% retainage applied: $8,600 earned, $860 retained and $7,740 requested on the draft application.
           </p>
+          <%= render "home/case_studies/sample_record",
+                headers: ["Draft owner pay application, this change order", "Amount"],
+                rows: [
+                  ["Change-order work earned through the cutoff", "$8,600"],
+                  ["Previously billed against this change", "$0"],
+                  ["Retainage held this period (10%)", "$860"],
+                  ["Requested this period", "$7,740"]
+                ],
+                amount_columns: [1],
+                emphasize_last: true %>
+          <p class="large-para mt-3 mb-0">The controller could open the signed change order before including the line, and the $860 would stay visible as owner-held retainage until release.</p>
           <p class="large-para mb-0">
             Retainage would stay visible by owner contract and by subcontract until it is released, so before closeout the controller could see what the owner still holds from the company and what the company still holds from each sub.
           </p>

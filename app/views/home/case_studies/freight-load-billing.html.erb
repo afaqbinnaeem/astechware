@@ -35,9 +35,17 @@
         <p class="large-para mb-4">
           In this scenario the carrier requests two hours of detention. The receipt supports delivery, but the rate agreement requires separate authorization for detention. Billing would see that the linehaul has supporting evidence while the additional charge needs approval. If the shipper requires one complete invoice, the draft stays open. Once approved, the invoice would carry its supporting documents, and the carrier payable would remain a separate record.
         </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Load L-20419", "Amount", "Evidence", "Status"],
+              rows: [
+                ["Linehaul", "$2,150.00", "Rate confirmation, signed delivery receipt", "Ready to bill"],
+                ["Detention, 2 hours", "$120.00", "Arrival and departure times, broker notified", "Waiting for broker approval"]
+              ],
+              amount_columns: [1] %>
         <p class="large-para mb-4">
           The load record itself would start from the rate confirmation. When one arrives by email as a PDF, we’d read the load number, pickup and delivery details, linehaul and listed accessorials, and a reviewer would check them beside the original before the load is created.
         </p>
+        <h3 class="h5 mt-4 mb-3">When the receivables are factored</h3>
         <p class="large-para mb-0">
           If the company factors its receivables, the approved invoice would go out as the packet the factoring company asks for, with the rate confirmation and signed receipt attached, and the factor’s advance would be recorded apart from the shipper’s payment. On the brokerage side, a hauling carrier that has assigned its receivables to a factor would show the factor as the payee.
         </p>
