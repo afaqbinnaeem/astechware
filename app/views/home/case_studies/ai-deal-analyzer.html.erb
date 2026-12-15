@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          From property address to offer price in minutes
+          An acquisitions manager can inspect the comps behind a proposed offer
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          Feed it a property address. Get ARV, multiple exit strategies, a recommended offer price, and a plain English explanation, the way a senior acquisitions manager would explain it.
+          Client project. Python calculates the figures and Claude explains them. The deal, the properties and the numbers on this page are a worked example. The property market is not taken from the client’s office.
         </p>
       </div>
     </div>
@@ -18,7 +18,7 @@
   <%= render "home/case_studies/in_short",
             problem: "Underwriting a property took too long when a seller was on the phone.",
             built: "An analyzer that pulls comps, runs the numbers and explains the offer price.",
-            result: "From a property address to an offer price in minutes." %>
+            result: "The reviewer can see which comps were used and which sale was left out." %>
 
   <section class="py-5 bg-white" id="problem">
     <div class="container">
@@ -32,14 +32,14 @@
             That means analysis capacity becomes the constraint, not deal flow. The bottleneck isn’t finding properties. It’s the analysis. Pulling the right comparable sales, calculating ARV correctly, running the numbers for multiple exit strategies, and deciding on an offer price, all of it requires experience, judgment, and time that most investors don’t have enough of.
           </p>
           <p class="large-para mb-0">
-            Junior analysts get the comps wrong. Spreadsheets don’t explain their reasoning. And when a motivated seller is on the phone right now, there’s no time to go run numbers in a separate tool before responding.
+            The inputs are the address and the investor’s condition notes. The property market is chosen for that analysis. It is not assumed from the client’s office in the United Arab Emirates.
           </p>
         </div>
         <div class="col-12 col-lg-5">
           <%= render "home/case_studies/at_a_glance",
             industry: "Real estate investing",
             client: "Confidential",
-            country: "United Arab Emirates",
+            country: "Client in the United Arab Emirates. Property market is set per analysis.",
             what_we_built: "AI deal analyzer: ARV, exit strategies, offer price, and plain-English explanation",
             integrations: "ATTOM Data API, county assessor APIs",
             stack: "FastAPI (Python), Claude, Next.js, deterministic Python financial logic" %>
@@ -57,7 +57,7 @@
           An AI deal analyzer that takes a property address and structured data as input and outputs a complete investment analysis, ARV calculation with comp justification, four exit strategy projections, recommended offer price, profit potential, risk level, and a plain English explanation written the way an experienced acquisitions manager would explain it to a client.
         </p>
         <p class="large-para mb-0">
-          Not a calculator. Not a spreadsheet. An analyst that works fast and never gets tired.
+          This page uses a synthetic deal. One excluded sale is listed with a reason. Changing the repair budget changes the offer. The figures are illustrative until they are checked against the product’s formula.
         </p>
       </div>
     </div>
@@ -72,7 +72,7 @@
           <li><strong>Step 2, ARV with justified comp selection:</strong> Comparable sales are selected using appraiser-style criteria (radius, size, beds/baths, recency, condition adjustments), with narrative explaining which comps were included or excluded.</li>
           <li><strong>Step 3, four exit strategies:</strong> Wholesale (MAO), fix and flip, subject-to, and seller finance projections run side by side with profit, ROI, and risk flags against investor thresholds.</li>
           <li><strong>Step 4, plain English recommendation:</strong> The system recommends the strongest exit strategy, flags risk level, and outputs a natural language summary an acquisitions manager would give on a call.</li>
-          <li><strong>Deterministic math layer:</strong> Python calculates every number using fixed, auditable formulas. Claude receives pre-calculated numbers and generates the explanation only. Offer prices cannot be hallucinated.</li>
+          <li><strong>Who calculates:</strong> Python calculates the figures from the selected inputs. Claude writes the explanation of those figures. The explanation does not replace the calculation.</li>
           <li><strong>Comp scoring:</strong> Weighted filtering (distance, recency, size similarity, condition) before comps reach the AI narrative layer.</li>
           <li><strong>Investor configuration:</strong> Per-user thresholds (minimum flip margin, wholesale fee, cash-on-cash return) calibrate recommendations to each investor’s strategy.</li>
           <li><strong>Stack:</strong> FastAPI backend, Claude reasoning layer, Next.js dashboard, structured JSON + PDF export, ATTOM and county assessor data sources.</li>
@@ -90,12 +90,8 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li>Deal analysis time reduced from lengthy manual work to a fast, repeatable workflow</li>
-          <li>Investors analyze more deals per week without adding headcount</li>
-          <li>Every analysis shows its comps and assumptions, so a senior reviewer can check a junior analyst’s work quickly.</li>
-          <li>Fewer deals lost to slow response, investors give sellers an answer while still on the phone</li>
-          <li>Offer accuracy improved, fewer overbids on marginal deals, fewer good deals passed on due to under analysis</li>
-          <li>Acquisitions managers focus on negotiation and relationships instead of running spreadsheets</li>
+          <li>The reviewer sees the comps that were used, one sale that was excluded, and the reason.</li>
+          <li>Two repair budgets produce two offer figures. Both stay labeled as a sample until checked against the formula.</li>
         </ul>
       </div>
     </div>
@@ -103,7 +99,7 @@
 
   <%= render "home/case_studies/gallery", slug: "ai-deal-analyzer" %>
   <%= render "home/case_studies/client_quote", slug: "ai-deal-analyzer" %>
-  <%= render "home/case_studies/cta", blurb: "Bring one deal you passed on. We’ll trace which comps and assumptions set the price." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll use a fictional property and show one excluded sale and two repair budgets." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

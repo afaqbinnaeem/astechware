@@ -22,7 +22,6 @@
 
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
-  <%= render "home/case_studies/client_quote", text: "more legally defensible than what we had before", name: "Serva" %>
   <%= render "home/case_studies/rollout_notes", body: "We launched email intake and case records first, then dispatch, affidavits, signing and invoicing. Serva’s office checked each draft case against the original instruction. For two weeks, real instructions ran through both the platform and the old Google Sheets and Apps Script setup, and the affidavits and invoices were compared line by line. Now every server note passes through the office’s approval queue before it reaches an affidavit, and our team handles fixes and changes." %>
 
   <section class="py-5 bg-white">
@@ -44,7 +43,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One instruction through the agency<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-4">
-          We built a platform that opens the original PDF beside a draft case record. An administrator checks the names, file number, address and instructions before dispatch. The assigned server records the attempt, location, photos and observations against that case. The office can look up what happened when the instructing firm calls.
+          We built a platform that opens the original PDF beside a draft case record. If the office corrects a name, that first change stays next to the emailed instruction. An administrator checks the names, file number, address and instructions before dispatch. The assigned server records the attempt, location, photos and observations against that case. The office can look up what happened when the instructing firm calls.
         </p>
         <p class="large-para mb-4">
           The same platform assigns each job to an available server in the right service area, plans each server’s daily attempts, and keeps skip tracing and court services on the same file as service of process. It was built so other process-serving agencies can run on it too, each seeing only its own cases, servers and invoices. Each agency gets its own branding, pricing, templates and team, and the platform owner earns a subscription from each one. Inside an agency, five user roles share the work, and the owner sees aged receivables, revenue by law firm and the tax collected for reporting.
@@ -64,7 +63,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we built it this way</h2>
         <p class="large-para mb-0">
-          A pin can show where an attempt was recorded. It cannot say who answered the door. We kept the location evidence, the server’s own account and the office’s review distinct. An administrator can correct a transcription error without losing the source the signer needs to examine. The record is also hard to alter. An attempt cannot be logged without GPS captured at that moment, the timestamp in the affidavit comes from the platform’s clock rather than the phone’s, and a photo cannot be replaced once it is uploaded.
+          A pin can show where an attempt was recorded. It does not say who answered the door. The office keeps the server’s raw note beside the approved wording. The affidavit uses the approved wording. The reported time, the time the platform received the note, and the time of the signature are three different events.
         </p>
       </div>
     </div>

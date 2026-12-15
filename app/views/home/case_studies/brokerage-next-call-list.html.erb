@@ -40,8 +40,17 @@
                 ["Total", "8,400", "8,400"]
               ],
               emphasize_last: true %>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Eligible calls, a breakdown of the row above", "At list creation", "After C-42 opts out"],
+              rows: [
+                ["Promised callbacks eligible to call", "12", "11"],
+                ["Unanswered phone requests", "18", "18"],
+                ["Previously agreed follow-ups", "10", "10"],
+                ["Eligible and due", "40", "39"]
+              ],
+              emphasize_last: true %>
         <p class="large-para mt-4 mb-0">
-          Jo’s 10, then 9, is a subset of the eligible row. It is not added on top of 8,400. Of the 40 eligible calls, promised callbacks go from 12 to 11, unanswered requests stay 18 and agreed follow-ups stay 10. Four agents each have room for 10. If the team runs out of time slots, the supervisor reviews the remaining requests. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. The list does not invent urgency, and it does not place a call on its own.
+          Jo’s 10, then 9, is a subset of the eligible row. It is not added on top of the 8,400 contacts, and it is not added again onto 40 or 39. Four agents each have room for 10. If the team runs out of time slots, the supervisor reviews the remaining requests. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. The list does not invent urgency, and it does not place a call on its own.
         </p>
       </div>
     </div>
@@ -52,7 +61,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check before the first call</h2>
         <p class="large-para mb-4">
-          We’d change a contact’s call preference after the morning list is built and check every agent’s list before the first call. That check is a proposal. It is not a result from a past rollout.
+          We’d change a contact’s call preference after the morning list is built and check every agent’s list before the first call.
         </p>
         <p class="large-para mb-0">
           <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps showing requests and feedback on a listing. A team-wide callback list would be a further step.

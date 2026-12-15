@@ -55,7 +55,7 @@
           The scribe turns the encounter transcript into a draft SOAP note. A topic that wasn’t discussed is marked “Not discussed,” and anything uncertain is flagged “VERIFY” and highlighted on the review screen so the clinician can check it before signing. Suggested ICD-10 codes are checked against the CMS code table before the provider sees them. Every draft carries an “AI generated. Review before saving” banner.
         </p>
         <p class="large-para mb-0">
-          Appointments sync with athenahealth separately, as bookings change. A visit note reaches the chart only after the provider approves that note. There is no auto-push and no “approve all.” The approved note goes to the chart in a structured SOAP format, with checked diagnosis codes that support the claim.
+          Appointments sync with athenahealth separately, as bookings change. A visit note reaches the chart only after the provider approves that note. If the provider changes a flagged phrase, the chart receives the corrected wording. A code checked against the CMS table means the code is on that table. It does not confirm the diagnosis or the reimbursement.
         </p>
       </div>
     </div>
@@ -80,7 +80,7 @@
           Telephony, transcription, hosting and EHR-integration vendors work under signed BAAs. To limit what the language model sees, names, dates of birth, phone numbers, addresses and record numbers are replaced with tokens before any text reaches it, and our server restores them after the response comes back. Visit audio is discarded once it has been transcribed.
         </p>
         <p class="large-para mb-0">
-          Patient data is encrypted in transit and at rest, staff sign in with MFA, and everything runs on US-region infrastructure. The audit log is append-only at the database level, so even a compromised application cannot edit or delete an entry. When a covering provider needs a record they would not normally see, break-glass access asks for a written reason, alerts an admin, logs the whole session and expires on its own.
+          Patient data is encrypted in transit and at rest, staff sign in with MFA, and the deployment uses US-region infrastructure. The audit log is append-only. When a covering provider needs a record they would not normally see, access asks for a written reason, alerts an admin, logs the session and expires on its own.
         </p>
       </div>
     </div>

@@ -24,13 +24,13 @@ class CaseStudyCatalog
     },
     "shoreline-waste-logistics" => {
       title: "Route & Proof-of-Service Platform",
-      description: "A'sTechware: From a rental checkout to a photo-verified pickup and a monthly bill, with GPS-verified photos and invoices sent monthly.",
-      keywords: "logistics automation, trucking dispatch software, route optimization, fleet management, waste logistics, case study",
+      description: "A'sTechware: Shoreline Waste Solution takes rental cans to the curb and brings them back. A visit photo shows the stop, not that the town emptied the can.",
+      keywords: "can-to-curb software, route planning, proof of service, vacation rental trash service, case study",
       quote_name: "Zach Marion"
     },
     "vestra-payments" => {
       title: "Marketplace Split Payments Platform",
-      description: "A'sTechware: How one rent payment is split between the owner, reserves and fees as it is paid, with the ledger entries recorded.",
+      description: "A'sTechware: A $1,000 rent sample divides into $920, $50 and $30. Finance can see that allocation before the payout becomes eligible to send.",
       keywords: "marketplace payments, split payouts, Stripe Connect, payment settlement, fintech engineering, case study",
       quote_name: "Nathan"
     },
@@ -42,7 +42,7 @@ class CaseStudyCatalog
     },
     "golfpay360-tee-time-booking" => {
       title: "Golf Booking & Payments Platform",
-      description: "A'sTechware: When two golfers try to book the same 7 a.m. tee time, booking and payment commit one reservation under peak traffic, never two.",
+      description: "A'sTechware: Two golfers try for the last player spot in the 7 a.m. group. One booking is confirmed. The other request does not become a second booking.",
       keywords: "golf booking software, tee time booking, Stripe Terminal, POS integration, multi-tenant SaaS, case study",
       quote_name: "Dale Merritt"
     },
@@ -60,19 +60,19 @@ class CaseStudyCatalog
     },
     "instashowing-real-estate" => {
       title: "Showings, Offers and Signatures Together",
-      description: "A'sTechware: Which offer did the seller see and sign? Showings, offer versions and signatures stay on the listing, and every view is logged.",
+      description: "A'sTechware: InstaShowing keeps showing requests and seller approvals on the listing. Opening a document is separate from sending it for signature.",
       keywords: "real estate software, property showing automation, offer management, InstaShowing, case study",
       quote_name: "Joseph Chiavatti"
     },
     "word-of-mouth-modernization" => {
       title: "Legacy Platform Modernization",
       description: "A'sTechware: How Word of Mouth moved a live marketplace off legacy PHP in stages, with old and new systems running side by side.",
-      keywords: "platform modernization, legacy software modernization, marketplace transformation, zero downtime migration, case study",
+      keywords: "platform modernization, legacy software modernization, marketplace transformation, staged migration, case study",
       quote_name: nil
     },
     "restaurant-resource-rescue" => {
       title: "Hard-to-Find Parts, Made Searchable",
-      description: "A'sTechware: How buyers find the right equipment part while supplier stock keeps changing, including part numbers with punctuation and typos.",
+      description: "A'sTechware: Restaurant Resource’s public site is a supplier directory. A part-number order on this page is sample data, kept separate from that directory.",
       keywords: "marketplace search, Meilisearch, restaurant equipment parts, inventory search, case study",
       quote_name: "Brianne Harvey"
     },

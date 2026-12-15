@@ -17,8 +17,8 @@
 
   <%= render "home/case_studies/in_short",
             problem: "Technicians finished good work every day, but posting it took steps nobody had time for, so the company’s local profiles went stale.",
-            built: "A pipeline that turns a texted job photo into a drafted Google Business Profile and Facebook post, published only after a manager approves it.",
-            result: "Technicians post by sending a text: no app, no login, no caption writing." %>
+            built: "A draft from the technician’s text and photo. Nothing is published until a manager approves it.",
+            result: "The technician submits a photo. A manager approves the draft before it appears under the company name." %>
 
   <section class="py-5 bg-white">
     <div class="container">
@@ -36,7 +36,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From a text to a post<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-0">
-          A technician texts a job photo to the company’s number. The system strips the photo’s metadata, keeps the location for a local caption, and identifies the equipment in the shot, for example a Carrier Infinity furnace, so the caption is technically accurate. It drafts a post for Google Business Profile and Facebook or Instagram. A manager reviews each draft in a dashboard and approves it or stops it before anything publishes.
+          A technician sends a job photo by text. The draft can use the image and the location on the message. It does not decide whether the technician repaired or replaced the equipment. A manager checks the caption and approves it, or stops it, before anything appears under the company’s name.
         </p>
       </div>
     </div>
@@ -58,7 +58,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Red Dragon</h2>
         <p class="large-para mb-0">
-          Job photos reach the company’s Google and Facebook profiles as approved posts, without technicians installing an app or writing a word. Red Dragon reports higher local search rankings and more leads since the posts started going out.
+          The office gets a draft it can check. Nothing is published until a manager approves it. Sending the text does not publish the post.
         </p>
       </div>
     </div>
@@ -71,9 +71,9 @@
           industry: "HVAC / home services",
           client: "Red Dragon HVAC",
           country: "United States",
-          what_we_built: "MMS-to-social headless pipeline with Vision AI captions and approval-gated publishing",
-          integrations: "Twilio (MMS), Google Business Profile API, Meta Graph API (Facebook/Instagram)",
-          stack: "FastAPI, LangChain, OpenAI Vision API (GPT-4o)" %>
+          what_we_built: "A draft from the technician’s text and photo. A manager approves it before it is published.",
+          integrations: "Text in from the technician. Publishing waits on the manager.",
+          stack: "The draft uses the photo and the technician’s note" %>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
   </section>
 
   <%= render "home/case_studies/gallery", slug: "red-dragon-hvac" %>
-  <%= render "home/case_studies/cta", blurb: "Bring a week of your technicians’ job photos. We’ll talk through what each could become as a post your manager approves." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll use one fictional job photo and walk through the draft a manager would approve." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

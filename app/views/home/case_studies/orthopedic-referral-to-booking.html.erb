@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Eighty-six referrals are still 86 people. R-204 is missing an outside report. Referral desk B owns it, with a follow-up on Thursday. When the report arrives, R-204 is ready to book and 35 are still unbooked. Only a confirmed appointment moves booked from 51 to 52 and unbooked from 35 to 34. This sample does not rank patients, and it does not give clinical advice.
+          Eighty-six referrals are still 86 people. R-204 is missing an outside report. Referral desk B owns it, with a follow-up on Thursday. Confirming the outside report makes R-204 ready to schedule, and 35 are still unbooked. Confirming the appointment closes the booking task: booked moves from 51 to 52 and unbooked from 35 to 34. This sample does not rank patients, and it does not give clinical advice.
         </p>
       </div>
     </div>
@@ -30,12 +30,12 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From a missing report to a booked visit<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["86 referrals", "Now", "Report confirmed", "Appointment confirmed"],
+              headers: ["86 referrals", "Initial", "Report verified", "Appointment booked"],
               rows: [
-                ["R-204", "Missing outside report. Desk B. Thursday.", "Ready to book", "Appointment confirmed"],
+                ["R-204", "Missing outside report. Desk B. Thursday.", "Ready to schedule", "Appointment booked"],
                 ["Booked", "51", "51", "52"],
                 ["Missing documents", "12", "11", "11"],
-                ["Ready to offer", "0", "1", "0"],
+                ["Ready to schedule", "0", "1", "0"],
                 ["Awaiting verification", "8", "8", "8"],
                 ["Awaiting response", "9", "9", "9"],
                 ["Unassigned", "6", "6", "6"],
@@ -54,7 +54,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check with the referral desk</h2>
         <p class="large-para mb-4">
-          We’d ask a referral coordinator to check a de-identified log with duplicate faxes and cancellations, looking for anyone left without an owner. That check is a proposal. It is not a result from a past rollout.
+          We’d ask a referral coordinator to check a de-identified log with duplicate faxes and cancellations, looking for anyone left without an owner.
         </p>
         <p class="large-para mb-0">
           Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> keeps phone and online appointments in sync with the EHR as bookings change. This example follows the work before a booking exists.

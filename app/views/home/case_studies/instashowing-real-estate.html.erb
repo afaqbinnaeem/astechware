@@ -18,11 +18,10 @@
   <%= render "home/case_studies/in_short",
             problem: "Agents, sellers and buyers coordinated showings and offers across SMS, email and calls.",
             built: "A centralized scheduling and offer ledger for the listing.",
-            result: "Every offer version and signature kept on the listing, with each view logged." %>
+            result: "Showing requests and seller approvals stay on the listing. Opening a document is logged separately from sending it for signature." %>
 
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
-  <%= render "home/case_studies/client_quote", slug: "instashowing-real-estate" %>
   <%= render "home/case_studies/rollout_notes", body: "We launched showing scheduling and seller approvals first, then the offer ledger and signatures. InstaShowing’s team tested the workflow on real listings, checking that every showing, offer version and signature was recorded in the right order. Scheduling conflicts and offer questions are now handled by the team inside the platform, and our team handles fixes and changes." %>
 
   <section class="py-5 bg-white">
@@ -47,7 +46,7 @@
           The platform draws listing information through an MLS integration and checks availability across the Google, Outlook and iCloud calendars people already use. A showing request goes to the seller for approval. The parties receive SMS alerts, and the platform collects feedback after the showing. Agents’ feedback rolls up into a market sentiment report that highlights recurring concerns.
         </p>
         <p class="large-para mb-0">
-          When offers come in, the agent can compare them on the listing and follow the version sent for signature through DocuSign. Offer documents are encrypted, agents sign in with two-factor authentication, and every view of an offer is logged. The coordinator can answer which version moved forward without piecing together the agent’s email and text threads.
+          Showing requests and seller approvals are the workflow this page describes as delivered. A document that was opened is a different event from a document sent for signature. A logged view means the document was opened. It does not establish that the seller read it.
         </p>
       </div>
     </div>
@@ -104,7 +103,7 @@
           industry: "Real estate",
           client: "InstaShowing",
           country: "United States",
-          what_we_built: "Centralized showing scheduling and a tamper-resistant offer ledger",
+          what_we_built: "Showing scheduling and seller approvals. Opening a document is separate from sending it for signature.",
           integrations: "RESO Web API (MLS), DocuSign (offers), Twilio (SMS alerts)",
           stack: "React, Ruby on Rails, PostgreSQL" %>
       </div>

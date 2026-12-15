@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          Tee-time booking and payments platform for golf courses
+          When two golfers try for the last spot in the 7 a.m. group
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A serverless first booking platform built for “tee time drops” with strict tenant isolation, distributed locking, and POS/payment integrations that survive peak traffic.
+          Two golfers try for the last player spot in the 7 a.m. group. One booking is confirmed. The other request does not become a second booking.
         </p>
       </div>
     </div>
@@ -16,9 +16,9 @@
 <div class="inner-sections">
 
   <%= render "home/case_studies/in_short",
-            problem: "Tee-time drops caused race conditions, double bookings and lost revenue.",
-            built: "Tee-time booking and payments that guarantee atomic bookings under peak traffic.",
-            result: "More than 70% of bookings now come through web and app." %>
+            problem: "At the morning release, two golfers can reach the last player spot in the same group.",
+            built: "Tee-time booking and payments. The write for that last spot accepts one booking.",
+            result: "One booking is confirmed for the last player spot. The other request does not become a second booking." %>
 
   <%= render "home/case_studies/client_quote", slug: "golfpay360-tee-time-booking" %>
 
@@ -28,12 +28,7 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
           <p class="large-para mb-3">
-            Public and private golf courses face extreme traffic bursts (e.g., 7:00 AM “tee time drops”). Legacy monolithic platforms suffered race conditions, resulting in double bookings
-            and lost revenue.
-          </p>
-          <p class="large-para mb-0">
-            The platform required a multi tenant architecture that could scale to hundreds of courses while maintaining strict data isolation for each course’s financial records.
-            Under peak traffic, the system must guarantee atomic bookings without degrading UX through heavy database locks.
+            Two golfers try for the last player spot in the 7 a.m. group. One booking is confirmed. The other request does not become a second booking. A tee time can still hold more than one golfer when the course has remaining capacity. This example is the last open spot.
           </p>
         </div>
         <div class="col-12 col-lg-5">
@@ -41,7 +36,7 @@
             industry: "Golf / hospitality SaaS",
             client: "GolfPay360",
             country: "United States",
-            what_we_built: "Multi-tenant tee-time booking with distributed locking and POS payments",
+            what_we_built: "Tee-time booking and payments. One confirmed booking for the last player spot in this example.",
             integrations: "Clover/Square POS SDKs, Stripe Terminal (card present), Twilio Programmable Messaging, Linked2Pay (migrated from CardConnect, multi-merchant MIDs)",
             stack: "Next.js, AWS Lambda, DynamoDB" %>
         </div>
@@ -55,12 +50,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-3">
-          We architected a serverless first booking platform designed for high concurrency event handling. By moving away from a traditional database locking model and toward event sourced
-          patterns, we eliminated collision errors during peak traffic.
-        </p>
-        <p class="large-para mb-0">
-          The system separates browse from commit: availability is edge optimized for low latency reads, while booking writes are protected by distributed locks and idempotent retries.
-          This keeps the tee sheet fast worldwide while guaranteeing atomic bookings at the point of transaction.
+          The tee sheet can be browsed while the booking write is held to one result. Two requests for the same last player spot do not both succeed. The other request does not become a second booking.
         </p>
       </div>
     </div>
@@ -71,13 +61,12 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
         <ul class="service-page-list mb-4">
-          <li><strong>Distributed locking:</strong> Redis based Redlock ensures atomic booking operations across multiple server instances.</li>
-          <li><strong>Edge optimized availability:</strong> CloudFront Functions serve tee sheet availability from the nearest edge location, reducing latency globally.</li>
-          <li><strong>Architecture:</strong> Next.js (Frontend) → AWS Lambda → DynamoDB (NoSQL for sub millisecond lookups).</li>
+          <li><strong>One winner for the last spot:</strong> the booking write accepts one request. A second request for that same spot does not create a second booking.</li>
+          <li><strong>Browse and book:</strong> golfers can look at the tee sheet while the booking itself is decided once.</li>
           <li><strong>Integrations:</strong> Clover/Square POS SDKs; Stripe Terminal for card present transactions; Twilio Programmable Messaging. Payments migrated from CardConnect to Linked2Pay, with multi-merchant (MID) support.</li>
           <li><strong>Card vaulting:</strong> Cards are vaulted with a $1 authorize-and-void. Only payment tokens and the last 4 are stored, via webhook. No card data on our servers.</li>
           <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; strict per tenant isolation; JWT based RBAC.</li>
-          <li><strong>AI features:</strong> Dynamic yield management suggests real time price surges/discounts using weather data and historical no show rates.</li>
+          <li><strong>Pricing:</strong> Course prices stay with the course. This page does not describe automatic price changes.</li>
         </ul>
       </div>
     </div>
@@ -91,9 +80,9 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li><strong>Higher digital adoption:</strong> more than 70% of bookings now come through web and app.</li>
-          <li><strong>Prevents double bookings:</strong> distributed locking + idempotent retries protect commit paths under load.</li>
-          <li><strong>Reduced administrative overhead:</strong> automated check ins and self service rescheduling cut manual work.</li>
+          <li>One confirmed booking for the last player spot in the sample 7 a.m. group.</li>
+          <li>The other request does not become a second booking.</li>
+          <li>Golfers can check in and reschedule from the product.</li>
         </ul>
       </div>
     </div>
@@ -110,7 +99,7 @@
   </section>
 
   <%= render "home/case_studies/gallery", slug: "golfpay360-tee-time-booking" %>
-  <%= render "home/case_studies/cta", blurb: "Bring your busiest tee-time release. We’ll trace what happens when two golfers reach the same slot." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll walk through two fictional golfers reaching the last player spot in a 7 a.m. group." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

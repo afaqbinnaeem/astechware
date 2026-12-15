@@ -6,7 +6,7 @@
           Automated split payouts for a marketplace
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          A payment orchestration layer that automates ledgering and split payouts at the point of transaction, built for correctness, auditability, and AML aware workflows.
+          Vestra records how rent is divided between the owner, maintenance reserve and platform. Finance can follow each allocation through to the payout.
         </p>
       </div>
     </div>
@@ -18,7 +18,7 @@
   <%= render "home/case_studies/in_short",
             problem: "Rent payments had to be split between owners, reserves and platform fees, and manual reconciliation caused accounting errors.",
             built: "A payment orchestration layer that automates ledgering and split payouts at the point of transaction.",
-            result: "Instant payouts to eligible accounts, instead of a 3 to 5 day ACH wait." %>
+            result: "On a $1,000 sample, the ledger shows $920, $50 and $30. A payout stays pending until that funding can be paid." %>
 
   <%= render "home/case_studies/client_quote", slug: "vestra-payments" %>
 
@@ -28,8 +28,7 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
           <p class="large-para mb-3">
-            A PropTech marketplace struggled with complex flow of funds. Rent payments needed to be split between Property Owners (92%), Maintenance Reserves (5%), and Platform Fees (3%) instantly.
-            Manual reconciliation caused accounting errors, delayed disbursements, and potential AML compliance gaps.
+            When a tenant pays $1,000, Vestra records $920 for the owner, $50 for the maintenance reserve and $30 for the platform. That split is the allocation. It is not the same thing as money the owner can withdraw. Under Stripe Connect rules, an ACH debit has to settle before those funds qualify for Instant Payouts. Vestra’s own funding method, card, bank debit or an advance, is a separate fact.
           </p>
           <p class="large-para mb-0">
             The hard part is correctness under failure: webhooks arrive out of order, retries happen, and partial outages are inevitable. Without ledger backed accounting and idempotent execution,
@@ -55,11 +54,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-3">
-          We built a custom payment orchestration layer that automates ledgering and distribution of funds at the point of transaction, ensuring sub account accuracy and instant transparency.
-        </p>
-        <p class="large-para mb-0">
-          The system treats payments as stateful financial events: every charge produces ledger entries, split rules are deterministic, and payouts occur only when balances reconcile.
-          Month end becomes a predictable audit step rather than a manual fire drill.
+          Every charge writes the three allocations before a payout is requested. The payout can be pending, eligible or paid. A failed payout stays visible for finance to retry. It does not rewrite the original split.
         </p>
       </div>
     </div>
@@ -74,8 +69,7 @@
           <li><strong>Idempotency protection:</strong> Every request is tagged with a unique key to prevent duplicate charges or split errors during timeouts.</li>
           <li><strong>Architecture:</strong> Next.js → NestJS → Stripe Connect (Custom/Express).</li>
           <li><strong>Integrations:</strong> Plaid API for instant ACH verification (KYC/KYB) + Stripe for cards/wallets.</li>
-          <li><strong>Security:</strong> Card data stays with the payment provider (e.g. Stripe), so it never touches your servers; AES 256 bank level encryption; automated SAR flagging; multi sig approvals for large withdrawals.</li>
-          <li><strong>AI features:</strong> Anomaly detection monitors transaction velocity and pauses suspected account takeover (ATO) attempts.</li>
+          <li><strong>Card data:</strong> card details stay with Stripe. The ledger stores the allocation, not the card number.</li>
         </ul>
         <p class="large-para mb-3"><strong>Ledger first correctness:</strong> Every transaction produces balanced entries before settlement; split logic is deterministic and versioned; reconciliation is a query, not a manual month end process; dispute/chargeback workflows maintain an auditable trail.</p>
         <p class="large-para mb-3"><strong>Reliability patterns:</strong> Idempotency keys across charge/split/payout operations; retry policies with backoff and dead letter handling; webhook verification and replay protection; state machines for payout lifecycle (pending → cleared → paid).</p>
@@ -92,16 +86,15 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li>Each payout ties back to the ledger entries that produced it.</li>
-          <li><strong>Instant liquidity:</strong> owners receive funds via instant payouts to eligible accounts, instead of a 3 to 5 day ACH wait.</li>
-          <li><strong>Compliance ready:</strong> automated tax reporting and 1099 K generation.</li>
+          <li>A $1,000 sample divides into $920, $50 and $30.</li>
+          <li>The payout is pending, eligible or paid. Allocation is recorded before that status changes.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <%= render "home/case_studies/gallery", slug: "vestra-payments" %>
-  <%= render "home/case_studies/cta", blurb: "Bring one payment your team still splits by hand. We’ll follow it from the charge to each payout." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll walk through a fictional $1,000 rent payment and show the three ledger lines before any payout." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

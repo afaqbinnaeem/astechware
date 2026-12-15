@@ -10,10 +10,10 @@
 - position: 2
   slug: shoreline-waste-logistics
   type: client_project
-  title: "From a rental checkout to a photo-verified pickup and monthly bill"
-  description: "Rental bookings set the pickups, drivers capture GPS-verified photos, and invoices go out monthly."
-  label: Waste hauling
-  client_name: Shoreline Waste
+  title: "How Shoreline Waste Solution takes rental cans to the curb and back"
+  description: "Rental bookings set the curb visits, drivers photograph each stop, and invoices follow the service agreement."
+  label: Can-to-curb
+  client_name: Shoreline Waste Solution
   filter_group: logistics_field_service
   featured: true
 - position: 3
@@ -37,8 +37,8 @@
 - position: 5
   slug: instashowing-real-estate
   type: client_project
-  title: "Which offer did the seller see and sign?"
-  description: "Showings, offer versions and signatures kept on the listing, with every view of an offer logged."
+  title: "Showing requests and seller approvals on the listing"
+  description: "Opening a document is recorded separately from sending it for signature."
   label: Real estate
   client_name: InstaShowing
   filter_group: real_estate
@@ -56,7 +56,7 @@
   slug: vestra-payments
   type: client_project
   title: "How one rent payment gets split between the owner, reserves and fees"
-  description: "Each payment split between owner, maintenance reserve and platform fee as it’s paid, with the ledger entries recorded automatically."
+  description: "A $1,000 sample divides into $920, $50 and $30. The payout stays separate from the allocation."
   label: Real estate payments
   client_name: Vestra
   filter_group: real_estate
@@ -73,8 +73,8 @@
 - position: 9
   slug: restaurant-resource-rescue
   type: client_project
-  title: "How buyers find the right equipment part while supplier stock keeps changing"
-  description: "Part numbers with punctuation and typos found in under a second, with stock updated from supplier feeds."
+  title: "Restaurant Resource’s public site is a supplier directory"
+  description: "A supplier directory. Part-number matching is shown separately, on sample data, until the product scope is confirmed."
   label: Distribution
   client_name: Restaurant Resource
   filter_group: distribution
@@ -91,8 +91,8 @@
 - position: 11
   slug: golfpay360-tee-time-booking
   type: client_project
-  title: "When two golfers try to book the same 7 a.m. tee time"
-  description: "Tee-time booking and payment that commits one booking under peak traffic, never two."
+  title: "When two golfers try for the last spot in the 7 a.m. group"
+  description: "One confirmed booking for the last player spot. The other request does not become a second booking."
   label: Recreation
   client_name: GolfPay360
   filter_group: more

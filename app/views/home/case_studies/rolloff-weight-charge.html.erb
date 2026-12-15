@@ -36,15 +36,17 @@
           The sample agreement includes two tons and charges $80 per additional ton. The ticket shows 2.60 net tons, so the invoice preview would show the 0.60-ton difference and the $48 charge, with the source ticket attached. The same facility ticket uploaded twice would be flagged as a duplicate. A disputed ticket would stay on hold while other approved charges remain available to billing, and a ticket that arrives weeks after the haul would still match to it, so a late weight charge can be billed with its evidence.
         </p>
         <p class="large-para mb-0">
-          The same agreement includes seven rental days and charges $10 for each extra day. The container dropped on the 3rd is swapped on the 14th, so the invoice preview would show eleven days on site, four extra days and a $40 charge. The drop and swap photos mark the start and end of the rental, and the contract decides whether the delivery day counts.
+          The same agreement includes seven rental days and charges $10 for each extra day. The sample counts the 3rd through the 13th and leaves out the 14th: 11 days on site, four days over the allowance, and a $40 charge. Weight adds $48. When both are approved, the extras are $88. The drop and swap photos mark the start and end of the rental.
         </p>
         <%= render "home/case_studies/sample_record",
               headers: ["Charge", "How it’s worked out", "Evidence", "Amount"],
               rows: [
                 ["Weight over allowance", "2.60 t on the ticket − 2.00 t included = 0.60 t × $80", "Scale ticket image", "$48.00"],
-                ["Extra rental days", "Dropped the 3rd, swapped the 14th: 11 days − 7 included = 4 × $10", "Drop and swap photos", "$40.00"]
+                ["Extra rental days", "3rd through the 13th, 14th excluded: 11 days − 7 included = 4 × $10", "Drop and swap photos for C-18 and C-22", "$40.00"],
+                ["Both extras approved", "Weight $48 + days $40", "Ticket for C-18 and the two photos", "$88.00"]
               ],
-              amount_columns: [3] %>
+              amount_columns: [3],
+              emphasize_last: true %>
       </div>
     </div>
   </section>
@@ -57,7 +59,7 @@
           A photo at the job establishes which container the driver handled. The scale ticket establishes the measured weight. The contract establishes the charge. Keeping the three linked lets the office explain a bill from the original evidence, even after the dispatcher’s shift has ended.
         </p>
         <p class="large-para mb-0">
-          Our related work for <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connected routes, location-verified service photos, a customer portal and monthly invoicing. This example would add roll-off container movements and scale-ticket pricing.
+          <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> rolls cans to the curb and back, with a photo of each visit. This sample is a separate dumpster charge. Outgoing container C-18 goes to the scale. Replacement C-22 stays on site. The rate card and the ticket both use C-18 for the weight.
         </p>
       </div>
     </div>

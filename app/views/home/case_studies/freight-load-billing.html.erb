@@ -33,14 +33,14 @@
           The load record would identify the shipper, hauling carrier, billing entity and agreed linehaul from the rate confirmation. A driver or carrier submits a photo of the signed proof of delivery, and the reviewer would see the original beside the extracted load number and delivery date. An ambiguous reference would hold the document for matching, and forwarding the same receipt again would attach no second charge.
         </p>
         <p class="large-para mb-4">
-          In this scenario the carrier requests two hours of detention. The receipt supports delivery, but the rate agreement requires separate authorization for detention. Billing would see that the linehaul has supporting evidence while the additional charge needs approval. If the shipper requires one complete invoice, the draft stays open. Once approved, the invoice would carry its supporting documents, and the carrier payable would remain a separate record.
+          The driver waited three hours. Under this sample shipper agreement the first hour is free, leaving two hours at $60, or $120 still under review. The $2,150 is the shipper’s linehaul. The carrier’s agreed rate stays on the carrier’s own record and is not this amount. The shipper’s approval of the detention line is separate from the broker’s decision on the carrier’s claim. A decision on one side does not decide the other. If this shipper requires one invoice, the shipper draft stays held while detention is unresolved.
         </p>
         <%= render "home/case_studies/sample_record",
-              headers: ["Load L-20419", "Amount", "Evidence", "Status"],
-              rows: [
-                ["Linehaul", "$2,150.00", "Rate confirmation, signed delivery receipt", "Ready to bill"],
-                ["Detention, 2 hours", "$120.00", "Arrival and departure times, broker notified", "Waiting for broker approval"]
-              ],
+                headers: ["Load L-20419", "Amount", "Which side", "Status"],
+                rows: [
+                  ["Shipper linehaul", "$2,150.00", "Shipper invoice only", "Supported by the shipper’s rate confirmation and the signed receipt"],
+                  ["Shipper detention", "$120.00", "Shipper draft only", "Three hours waited, first hour free, two hours at $60. Held for the shipper’s approval"]
+                ],
               amount_columns: [1] %>
         <p class="large-para mb-4">
           The load record itself would start from the rate confirmation. When one arrives by email as a PDF, we’d read the load number, pickup and delivery details, linehaul and listed accessorials, and a reviewer would check them beside the original before the load is created.
@@ -61,7 +61,7 @@
           “Delivered,” “ready to bill” and “ready to pay the carrier” answer different questions. A single completed flag hides the exact document that would move the load forward. Giving each charge its own evidence and decision explains a delay to both dispatch and finance.
         </p>
         <p class="large-para mb-0">
-          This example uses sample transportation-system records. Our work for <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> shows the related field-to-billing pattern in route services.
+          This example uses sample transportation records. <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> keeps a curb visit and the monthly invoice on the same property.
         </p>
       </div>
     </div>

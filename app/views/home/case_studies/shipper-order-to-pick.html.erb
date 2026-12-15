@@ -33,7 +33,7 @@
           The shipper’s sample CSV uses its own column names, such as “Qty Ord” and “Ship-To Nm”. The system would suggest a warehouse field for each, and the lead approves every match. A preview would put the ship-to address, order number, item and unit of measure beside the warehouse’s versions. Unit conversions are never suggested: the item without an approved conversion keeps its original value and the reason for the hold, and the order stays out of the pick queue until the lead confirms the case quantity.
         </p>
         <p class="large-para mb-0">
-          Once confirmed, the conversion is saved for this shipper only. If the same purchase order arrives again, its external order number would open the existing order instead of creating another shipment. When the warehouse confirms shipment, the shipper would get a status file with its own order and item references, and a failed file could be resent without touching fulfillment.
+          Once confirmed, the conversion is saved for this shipper, this SKU, this ordering unit and this approved pack version. If that same purchase order arrives again with the same quantity, its external order number opens the existing order instead of creating another shipment. A changed quantity under that same purchase order goes to revision review before anyone picks it. When the warehouse confirms shipment, the shipper would get a status file with its own order and item references, and a failed file could be resent without touching fulfillment.
         </p>
       </div>
     </div>

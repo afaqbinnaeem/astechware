@@ -3,10 +3,10 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          How Shoreline Waste turns a rental checkout into a photo-verified pickup and a monthly bill
+          How Shoreline Waste Solution takes rental cans to the curb and brings them back
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          Client project, Shoreline Waste, United States
+          Client project, Shoreline Waste Solution, United States
         </p>
       </div>
     </div>
@@ -16,20 +16,36 @@
 <div class="inner-sections">
 
   <%= render "home/case_studies/in_short",
-            problem: "Routes came from static sheets, a missed-pickup claim had no photo to check, and service had to follow vacation-rental bookings.",
-            built: "Route planning, an iOS driver app with GPS-verified photos, booking sync with Airbnb, Vrbo and Hostaway, a customer portal, messaging and monthly invoicing.",
-            result: "A pickup can be traced from the booking that created it, to the photo that proves it, to the invoice that bills it." %>
+            problem: "Routes came from static sheets, a questioned curb visit had no photo to check, and service had to follow vacation-rental bookings.",
+            built: "Route planning, an iOS driver app with a GPS-checked photo of each curb visit, booking sync with Airbnb, Vrbo and Hostaway, a customer portal, messaging and monthly invoicing.",
+            result: "The office can show the photo of a curb visit. Monthly invoices follow the service agreement. The photo does not create the invoice, and it does not show that the town emptied the can." %>
 
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
   <%= render "home/case_studies/client_quote", slug: "shoreline-waste-logistics" %>
-  <%= render "home/case_studies/rollout_notes", body: "We launched route planning and the iOS driver app on a first set of routes, then added the customer portal, booking sync and invoicing. Zach, Shoreline’s founder, signed off each stage, and drivers tested the app on real routes. For two weeks the generated routes ran alongside the old route sheets while we compared stop order, completion photos and missed stops. Now drivers flag blocked bins and missed stops in the app, the office handles them from the shared inbox, and our team handles fixes and changes." %>
+  <%= render "home/case_studies/rollout_notes", body: "We launched route planning and the iOS driver app on a first set of routes, then added the customer portal, booking sync and invoicing. Zach Marion, Shoreline Waste Solution’s founder, signed off each stage, and drivers tested the app on real routes. For two weeks the generated routes ran alongside the old route sheets while we compared stop order and the photos from each curb visit. Drivers flag a blocked can or a missed visit in the app, the office handles it from the shared inbox, and our team handles fixes and changes." %>
+
+  <section class="py-5 bg-white" id="clutch-review">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What the owner wrote on Clutch</h2>
+        <blockquote class="large-para mb-3">
+          “A'sTechware's customer service has been impressive. We would not have been able to scale past our current number of customers. Since using this, we have grown 100% over the last 2 years.”
+        </blockquote>
+        <p class="mb-0">
+          Zach Marion, owner of Shoreline Waste Solution.
+          <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer">Read the review on Clutch</a>.
+          The review does not define what the 100% measures.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Shoreline Waste hauls trash for homes and vacation rentals, and for a rental the right pickup day depends on when guests check out. Before the platform, routes came from static sheets, fuel use wasn’t monitored, and when a customer said a bin had been missed, the office had no photo to check. Without proof, a claim tends to turn into a refund.
+          A rental guest checks out before trash day. Shoreline Waste Solution needs to know which homes need their cans brought to the curb, who is on the route, and what the office can show the property manager if a visit is questioned. Before the platform, routes came from static sheets, and a questioned visit had no photo.
         </p>
       </div>
     </div>
@@ -39,12 +55,12 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From a booking to a pickup<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">From a booking to a curb visit<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-4">
-          A booking in Hostaway, Airbnb, Vrbo or any calendar link becomes a service request on its own. Pickup is the first trash day after checkout, plus every trash day during a longer stay. A cancellation comes off the schedule automatically, and in-season weekly service overrides both.
+          Shoreline Waste Solution rolls trash and recycling cans to the curb before collection and brings them back after. The company does not haul the trash. The municipality or the property’s hauler collects it. A booking in Hostaway, Airbnb, Vrbo or any calendar link becomes a service request on its own. The curb visit is the first collection day after checkout, plus every collection day during a longer stay. A cancellation comes off the schedule automatically, and in-season weekly service overrides both.
         </p>
         <p class="large-para mb-0">
-          Dispatch plans routes in the operator app, and drivers are assigned to routes based on who is available. The driver follows turn-by-turn directions in the iOS app. At the stop, photo capture only opens once GPS places the driver inside the customer’s service area, so the photo shows where the work happened. Redo stops and on-call stops added mid-route reach the driver straight away, and the app is designed to keep working offline.
+          Dispatch plans routes in the operator app, and drivers are assigned to routes based on who is available. The driver follows turn-by-turn directions in the iOS app. At the stop, photo capture only opens once GPS places the driver inside the customer’s service area. The photo records that visit. It cannot, by itself, show that the collection truck emptied the can. Redo visits and on-call visits added mid-route reach the driver straight away, and the app is designed to keep working offline.
         </p>
       </div>
     </div>
@@ -53,12 +69,12 @@
   <section class="py-5 bg-white" id="from-photo">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">From the photo to the bill</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">The visit and the monthly invoice</h2>
         <p class="large-para mb-4">
-          Customers see their properties, service months and trash days in a portal, request changes for an admin to approve, and get photo updates. SMS and portal chat land in one inbox, with one conversation per property. Monthly invoices charge the saved card and send reminders, unpaid accounts pause and resume on their own, and pricing is set per town. A completed stop can trigger billing, so dispatch, finance and support work from the same record.
+          Customers see their properties, service months and collection days in a portal, request changes for an admin to approve, and get photo updates. SMS and portal chat land in one inbox, with one conversation per property. Monthly invoices follow the service agreement, charge the saved card and send reminders. Unpaid accounts pause and resume on their own, and pricing is set per town. Dispatch, finance and support can open the visit, the photo and the invoice for the same property.
         </p>
         <p class="large-para mb-0">
-          The platform also runs more than one hauling company: each connects its own Stripe account and gets its own business phone number. Drivers are paid per route, with scheduling against available routes, earnings, cashouts and a monthly bonus.
+          The platform also runs more than one operating company: each connects its own Stripe account and gets its own business phone number. Drivers are paid per route, with scheduling against available routes, earnings, cashouts and a monthly bonus.
         </p>
       </div>
     </div>
@@ -69,7 +85,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we built it this way</h2>
         <p class="large-para mb-0">
-          A route says where a truck should go. A geofenced photo says where it went. An invoice says what the customer owes. Keeping all three on the same stop lets the office answer a missed-pickup claim with evidence instead of a refund.
+          A route says which homes need cans at the curb. A geofenced photo says the driver was at that stop. The invoice follows the service agreement. The photo can support the visit. It cannot, by itself, show that the town or hauler emptied the can.
         </p>
       </div>
     </div>
@@ -80,7 +96,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Shoreline</h2>
         <p class="large-para mb-0">
-          Routes are generated instead of planned by hand, every completed stop carries a GPS-verified photo, and rental bookings set the pickup schedule without anyone retyping them. Shoreline reports less wasted fuel and fewer missed-pickup disputes since routes and photo proof moved onto the platform.
+          Routes are generated instead of planned by hand, every completed curb visit carries a GPS-checked photo, and rental bookings set the visit schedule without anyone retyping them.
         </p>
       </div>
     </div>
@@ -92,8 +108,8 @@
     <div class="container">
       <div class="col-12 col-lg-8 mx-auto">
         <%= render "home/case_studies/at_a_glance",
-          industry: "Logistics / waste hauling",
-          client: "Shoreline Waste",
+          industry: "Logistics / can-to-curb",
+          client: "Shoreline Waste Solution",
           country: "United States",
           what_we_built: "Route planning, iOS driver app, customer portal, messaging, booking calendar sync, and monthly invoicing",
           integrations: "Stripe Connect, Twilio, Google Maps, Hostaway, Airbnb, Vrbo",
@@ -106,14 +122,14 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Our <%= link_to "roll-off billing workflow example", case_study_path("rolloff-weight-charge"), class: "ajax" %> follows a container swap one step further, from the driver’s scale ticket to the weight charge on the customer’s invoice.
+          The <%= link_to "roll-off billing example", case_study_path("rolloff-weight-charge"), class: "ajax" %> is a hypothetical dumpster charge. It is not Shoreline Waste Solution’s service. Shoreline rolls cans to the curb and back. The town or hauler collects the trash.
         </p>
       </div>
     </div>
   </section>
 
   <%= render "home/case_studies/gallery", slug: "shoreline-waste-logistics" %>
-  <%= render "home/case_studies/cta", blurb: "Bring one missed-pickup claim. We’ll trace what your office could show the customer." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll walk through one fictional questioned visit and the photo the office could show a property manager." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

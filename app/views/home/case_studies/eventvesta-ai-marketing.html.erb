@@ -6,8 +6,7 @@
           AI drafts for posts and ads, with approvals, for an events marketing team
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          We modernized a legacy events platform to a React based UI and built an AI driven marketing workflow: generate posts + ad creative, schedule to Meta (Facebook/Instagram), generate campaigns
-          for Meta and Google, and enforce governance with guardrails and explainable “why this copy/targeting” reports.
+          From one event brief, the marketing team can review a proposed post and a pending ad on the same calendar. Approval comes before anything is scheduled. If the venue changes afterward, the promoter checks which posts and ads are already on that calendar.
         </p>
       </div>
     </div>
@@ -31,8 +30,7 @@
             marketing execution becomes repetitive, manual, and error prone, especially when content, creative, and ad setup must be rebuilt for every venue and date.
           </p>
           <p class="large-para mb-0">
-            Billy Martin needed Vesta (EventVesta.com) to support a modern, scalable marketing flow: fast content production, multi channel scheduling, performance safe AI automation,
-            and a calendar based workflow that keeps promoters on track.
+            Billy Martin needed Vesta (EventVesta.com) to turn one event brief into posts and ads a promoter could review on a calendar.
           </p>
         </div>
         <div class="col-12 col-lg-5">
@@ -40,8 +38,8 @@
             industry: "Events / marketing",
             client: "EventVesta (Vesta)",
             country: "United States",
-            what_we_built: "React UI modernization plus AI marketing OS for posts, ads, and scheduling",
-            integrations: "Meta Graph API (Facebook/Instagram), Google Ads API, media storage/CDN",
+            what_we_built: "A calendar of drafts from one event brief, reviewed before scheduling",
+            integrations: "Drafts for the channels the promoter already uses. Paid launch stays with the approver.",
             stack: "React (UI), API services, Postgres, background workers" %>
         </div>
       </div>
@@ -54,12 +52,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What we built<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-3">
-          We rebuilt the front end experience with React and then designed an “AI marketing OS” around Vesta’s event data. The system ingests event details (artist/lineup, venue, timing, ticket
-          tiers, audience segments) and creative inputs (images, brand voice, past performance signals) to generate campaign ready assets.
-        </p>
-        <p class="large-para mb-0">
-          The result is a workflow that holds up: content and ad generation, scheduling, approvals, and a centralized calendar that orchestrates the marketing timeline for each event, from announcement
-          through last call reminders.
+          One event brief can produce a proposed post and a pending ad. The promoter sees what is ready and what still needs a decision. The draft does not schedule a post or launch paid spend.
         </p>
       </div>
     </div>
@@ -70,12 +63,9 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How it works</h2>
         <ul class="service-page-list mb-4">
-          <li><strong>AI content generation with context:</strong> Event metadata + brand voice + creative constraints produce posts and ad copy that stay on message.</li>
-          <li><strong>Multi channel scheduling:</strong> Automated scheduling to Facebook + Instagram, with a calendar view and publishing guardrails.</li>
-          <li><strong>Ad generation with explainability:</strong> Meta + Google campaign drafts include an AI analysis report describing why specific audiences, budgets, and angles were chosen.</li>
-          <li><strong>Safety & governance:</strong> Hard rules, approvals, audit logs, and “do not publish” switches prevent unsafe or off brand automation.</li>
-          <li><strong>Architecture:</strong> React (UI) → API services → Postgres + background workers for generation/scheduling.</li>
-          <li><strong>AI features:</strong> Post + ad copy generation, image analysis, event summarization, and campaign rationale reports.</li>
+          <li><strong>One event:</strong> the brief, one edited post and one ad that is still pending sit on the same calendar.</li>
+          <li><strong>Who decides:</strong> the promoter decides whether a draft is scheduled and whether the pending ad is launched.</li>
+          <li><strong>After a change:</strong> if the venue changes, the promoter checks the posts and ads already on the calendar.</li>
         </ul>
       </div>
     </div>
@@ -89,9 +79,7 @@
       <div class="col-12 col-lg-10 mx-auto track-lines-grid">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Results</h2>
         <ul class="service-page-list mb-0">
-          <li><strong>Faster marketing cycles:</strong> a drafted post calendar and ad copy from one event brief, edited and approved before anything runs.</li>
-          <li><strong>Consistent execution:</strong> repeatable, calendar driven workflows across many concurrent events.</li>
-          <li><strong>Higher confidence automation:</strong> explainable AI reports and approval controls reduce risk while scaling output.</li>
+          <li>One event brief produces a post the promoter can edit and an ad that stays pending until approved.</li>
         </ul>
       </div>
     </div>
@@ -99,7 +87,7 @@
 
   <%= render "home/case_studies/gallery", slug: "eventvesta-ai-marketing" %>
   <%= render "home/case_studies/client_quote", slug: "eventvesta-ai-marketing" %>
-  <%= render "home/case_studies/cta", blurb: "Bring one upcoming event. We’ll map how its posts and ads would go from brief to approval." %>
+  <%= render "home/case_studies/cta", blurb: "We’ll use one fictional event and walk through a post and an ad that are still waiting for approval." %>
 
   <section class="py-4 bg-white">
     <div class="container text-center">

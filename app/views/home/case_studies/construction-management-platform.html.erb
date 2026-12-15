@@ -51,7 +51,7 @@
           The estimator uploads the plans and site-walk notes. The software drafts quantities where the documents support them and groups the work under controlled cost codes. Each line is then priced from the company’s own price book, with a confidence flag on every match, and the estimator confirms or changes each price. The proposal goes to the client as a branded PDF in that company’s format. When the job is won, an approved line can be assigned to a subcontract, written at cost and never at the marked-up client price. That assignment locks the line so a second subcontract cannot claim the same scope. The sub signs the contract on screen.
         </p>
         <p class="large-para mb-0 mt-4">
-          When the sub’s bill reaches the company’s Outlook invoice mailbox, the AP inbox reads it, matches it to that subcontract and warns if it would go over the contract balance. Approval sends the bill to the active company’s QuickBooks account. Before payment, the platform checks for a signed subcontract and current insurance. If a certificate expires between approval and payment, the payment is held. The office can see exactly what needs fixing before the money goes out. Payments go out by Stripe ACH, with retainage held on sub payments.
+          The subcontract is committed cost, written at cost. Bills against it are invoiced cost. Cash paid is a later step. Those three are not added together. When the sub’s bill reaches the company’s Outlook invoice mailbox, the AP inbox reads it and matches it to that subcontract. A bill over the remaining balance raises a warning. It does not, by itself, block approval. Approval sends the bill from the platform to the active company’s QuickBooks account. Cost codes are read from QuickBooks, which stays the source of that list. Before payment, the platform checks for a signed subcontract and current insurance. If a certificate expires between approval and Friday’s payment, the payment is held. Payments go out by Stripe ACH, with retainage held on sub payments.
         </p>
       </div>
     </div>
@@ -68,7 +68,7 @@
           <li><strong>Bid inbox:</strong> incoming email sorted into new bids, client updates and spam, with bid records created and replies drafted from live project data.</li>
           <li><strong>Schedule:</strong> a Gantt chart by phase, with milestones and a weekly view.</li>
           <li><strong>Invoice automation:</strong> reminders for unpaid invoices, and a job-completion checklist that triggers the final invoice.</li>
-          <li><strong>Site QR:</strong> a sub scans the project’s code and verifies the contract number to see the lockbox code, site details and contacts.</li>
+          <li><strong>Site QR:</strong> a signed-in sub scans the project’s code to see site details and contacts.</li>
           <li><strong>Piece workers:</strong> daily task logs, bi-weekly pay runs and pay stubs.</li>
           <li><strong>Integrations:</strong> a separate QuickBooks Online connection for each company, Outlook mailboxes and Stripe ACH.</li>
         </ul>
@@ -176,7 +176,7 @@
             <li>The estimator is not a calculator. It is a document-to-structure tool. The AI’s job is to turn messy inputs into a grouped skeleton. Prices come from the company’s price book, and the estimator confirms them.</li>
             <li>Cost code chaos is the silent killer. It doesn’t crash or throw errors. It slowly makes every report meaningless. The fix is a controlled list with pick-only input and one source of truth.</li>
             <li>Multi-company is not multi-tenant with different logos. Each company has its own estimate structure, contract templates, QuickBooks connection, numbering and insurance requirements. Build this from day one or rebuild everything later.</li>
-            <li>The payment guard is the feature the contractor didn’t know he needed. No payment without a signed contract and current insurance. Once he has it, every other tool feels reckless.</li>
+            <li>Payment is a later check than bill approval. A signed subcontract and current insurance are required before the money goes out.</li>
             <li>Construction plans vary wildly. A restaurant comes with a full plan set. A bar remodel comes with walk notes and a sketch. Build a good-enough extractor with a great review step, not a universal parser.</li>
             <li>Money math is not optional. A contractor’s profit margin lives in the gap between sub cost and client price. A floating-point error shifts that gap invisibly. Use decimals from day one.</li>
           </ul>

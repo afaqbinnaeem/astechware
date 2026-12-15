@@ -95,7 +95,7 @@ class IntegrationCatalog
         },
         {
           q: "Can Stripe trigger downstream ops workflows?",
-          a: "On Shoreline Waste we connected completion and billing flows so operational events and Stripe charges stay aligned. Patterns are similar for confirmations or invoices on other platforms."
+          a: "On Shoreline Waste Solution, a completed curb visit and the customer’s invoice stay on the same property record. The photo records the visit, not the town’s collection."
         },
         {
           q: "Are you a PCI-certified processor?",
