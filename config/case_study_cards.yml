@@ -19,8 +19,8 @@
 - position: 3
   slug: red-dragon-hvac
   type: client_project
-  title: "How an HVAC technician’s text becomes a manager-approved Google post"
-  description: "A texted job photo becomes a drafted post, and a manager approves it before it publishes."
+  title: "How a Red Dragon HVAC technician’s text becomes a draft a manager can approve"
+  description: "A technician texts a photo. The office reviews the draft before it is published."
   label: HVAC
   client_name: Red Dragon HVAC
   filter_group: logistics_field_service
@@ -37,8 +37,8 @@
 - position: 5
   slug: instashowing-real-estate
   type: client_project
-  title: "Showing requests and seller approvals on the listing"
-  description: "Opening a document is recorded separately from sending it for signature."
+  title: "How InstaShowing keeps showing requests and seller approvals on the listing"
+  description: "A showing request and the seller’s decision stay together on the listing."
   label: Real estate
   client_name: InstaShowing
   filter_group: real_estate
@@ -73,8 +73,8 @@
 - position: 9
   slug: restaurant-resource-rescue
   type: client_project
-  title: "Restaurant Resource’s public site is a supplier directory"
-  description: "A supplier directory. Part-number matching is shown separately, on sample data, until the product scope is confirmed."
+  title: "How Restaurant Resource separated catalog search from the stock refresh"
+  description: "Lookup runs on its own index. Supplier updates stay on a background path."
   label: Distribution
   client_name: Restaurant Resource
   filter_group: distribution
@@ -100,8 +100,8 @@
 - position: 12
   slug: zofi-cash-fintech
   type: client_project
-  title: "From earned wages to an advance payroll can settle"
-  description: "Real-time wage accrual, advances, and repayment through payroll deductions."
+  title: "How a payroll deduction points back to the advance"
+  description: "A failed payout or a corrected timesheet stays with the employer."
   label: Fintech
   client_name: Zofi Cash
   filter_group: more

@@ -251,7 +251,7 @@ class IntegrationCatalog
       meta_description: "A'sTechware builds Google Business Profile integration for home services: job photos become local posts only after a manager approves them.",
       intro: [
         "Home services companies lose map-pack visibility when technicians complete great work but nobody publishes fresh, location-relevant proof.",
-        "For Red Dragon HVAC we built a headless pipeline: Twilio MMS ingestion, metadata stripping, Vision AI captions, and management approval before posts hit Google Business Profile (and Meta when enabled).",
+        "For Red Dragon HVAC, a technician texts a job photo. The office receives a draft, and a manager approves it before anything is published.",
         "Technicians only send a text; marketers approve; local SEO content stays accurate without spammy keyword stuffing."
       ],
       use_cases: [
@@ -297,7 +297,7 @@ class IntegrationCatalog
       meta_description: "A'sTechware builds DocuSign integration for legal and real estate: signing order, offer packages, and an audit trail on every document view.",
       intro: [
         "DocuSign integrations fail when envelopes are treated as attachments instead of state machines tied to your database.",
-        "We have shipped a built-in signing tool for court-grade affidavits on Serva Legal (server first, then commissioner) and DocuSign on offer workflows for InstaShowing.",
+        "We have shipped a built-in signing tool for court-grade affidavits on Serva Legal, with the server signing first and the commissioner second.",
         "Both tie webhook status back to operational records so staff cannot advance invoices, payments, or listing stages until signatures match business rules."
       ],
       use_cases: [
@@ -393,7 +393,7 @@ class IntegrationCatalog
       meta_description: "A'sTechware builds MLS and RESO Web API integration so listing data reaches showing and offer workflows without retyping fields from the MLS.",
       intro: [
         "Showing and offer tools break when listing data is copied from MLS exports that are already stale.",
-        "On InstaShowing we integrated RESO Web API for MLS listing data alongside DocuSign offer flows and Twilio SMS alerts: one ledger for showings, feedback, and offers.",
+        "On InstaShowing we integrated RESO Web API for MLS listing data and Twilio SMS alerts for showing requests and seller approvals.",
         "We use adapter patterns so different boards or RESO variants map into one internal listing model your scheduling UI can trust."
       ],
       use_cases: [
@@ -417,7 +417,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Have you integrated RESO Web API in production?",
-          a: "Yes on InstaShowing for MLS listing data alongside showing scheduling and offer management."
+          a: "Yes on InstaShowing for MLS listing data alongside showing scheduling and seller approvals."
         },
         {
           q: "Can you support non-RESO MLS feeds?",

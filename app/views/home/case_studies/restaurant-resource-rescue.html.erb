@@ -3,7 +3,7 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-5 fw-bold mb-3" data-page-h1>
-          Restaurant Resource’s public site is a supplier directory
+          How Restaurant Resource separated catalog search from the stock refresh
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
           Client project, Restaurant Resource, United States
@@ -16,9 +16,9 @@
 <div class="inner-sections">
 
   <%= render "home/case_studies/in_short",
-            problem: "The public company is a supplier and services directory. A separate parts-lookup story still needs a product name and a release period.",
-            built: "Background work was separated from the request a buyer is waiting on.",
-            result: "The emailed order below is a sample. It is not a claim that the live directory takes ERP orders." %>
+            problem: "A catalog search could wait on the same work that refreshed supplier stock.",
+            built: "Lookup moved to its own index. Supplier updates stay on a background path.",
+            result: "A buyer can search while stock updates continue in the background." %>
 
   <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
 
@@ -29,7 +29,7 @@
           A related workflow example on sample data, separate from this client’s build: <%= link_to "“An emailed order in the customer’s own part numbers”", "#customer-priced-order" %>
         </p>
         <p class="large-para mb-0">
-          Restaurant Resource’s public site is a supplier and services directory. The sample further down shows an emailed order in a buyer’s own part numbers. That sample is not the live directory.
+          A buyer searching Restaurant Resource’s catalog could end up waiting on the same work that refreshed supplier stock. We moved lookup onto its own index and left supplier updates on a background path. A search can finish while a stock figure is still as old as the last import.
         </p>
       </div>
     </div>
@@ -63,7 +63,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changed for Restaurant Resource</h2>
         <p class="large-para mb-0">
-          The directory remains the public product. The part-number example further down is sample data.
+          Buyers search the catalog without waiting on the stock refresh. The office can still see when a supplier’s stock figure was last updated.
         </p>
       </div>
     </div>
@@ -103,7 +103,7 @@
           industry: "B2B restaurant supply",
           client: "Restaurant Resource",
           country: "United States",
-          what_we_built: "Meilisearch rebuild, Sidekiq stabilization and real-time inventory ingestion",
+          what_we_built: "Catalog lookup on its own index, with supplier updates on a background path",
           integrations: "Inventory management API plus custom vendor feeds (CSV and XML)",
           stack: "Ruby on Rails, Sidekiq, Meilisearch" %>
       </div>

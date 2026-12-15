@@ -28,7 +28,7 @@
         <div class="col-12 col-lg-7">
           <h2 class="heading-border heading-center heading-left mb-4 pb-3 d-inline-block">The problem</h2>
           <p class="large-para mb-3">
-            When a tenant pays $1,000, Vestra records $920 for the owner, $50 for the maintenance reserve and $30 for the platform. That split is the allocation. It is not the same thing as money the owner can withdraw. Under Stripe Connect rules, an ACH debit has to settle before those funds qualify for Instant Payouts. Vestra’s own funding method, card, bank debit or an advance, is a separate fact.
+            On a $1,000 rent payment, the ledger records $920 for the owner, $50 for the maintenance reserve and $30 for the platform. That allocation is recorded before the payout is pending, eligible or paid. An allocation is not money the owner can withdraw yet.
           </p>
           <p class="large-para mb-0">
             The hard part is correctness under failure: webhooks arrive out of order, retries happen, and partial outages are inevitable. Without ledger backed accounting and idempotent execution,
@@ -41,7 +41,7 @@
             client: "Vestra",
             country: "United States",
             what_we_built: "Payment orchestration with double-entry ledger and automated split payouts",
-            integrations: "Stripe Connect (Custom/Express), Plaid (KYC/KYB signals)",
+            integrations: "Stripe Connect",
             stack: "Next.js, NestJS, Stripe Connect" %>
         </div>
       </div>
@@ -68,11 +68,11 @@
           <li><strong>Double entry ledgering:</strong> Database level ledger tracks virtual balances before triggering bank movements.</li>
           <li><strong>Idempotency protection:</strong> Every request is tagged with a unique key to prevent duplicate charges or split errors during timeouts.</li>
           <li><strong>Architecture:</strong> Next.js → NestJS → Stripe Connect (Custom/Express).</li>
-          <li><strong>Integrations:</strong> Plaid API for instant ACH verification (KYC/KYB) + Stripe for cards/wallets.</li>
+          <li><strong>Integrations:</strong> Stripe Connect. Card details stay with Stripe.</li>
           <li><strong>Card data:</strong> card details stay with Stripe. The ledger stores the allocation, not the card number.</li>
         </ul>
         <p class="large-para mb-3"><strong>Ledger first correctness:</strong> Every transaction produces balanced entries before settlement; split logic is deterministic and versioned; reconciliation is a query, not a manual month end process; dispute/chargeback workflows maintain an auditable trail.</p>
-        <p class="large-para mb-3"><strong>Reliability patterns:</strong> Idempotency keys across charge/split/payout operations; retry policies with backoff and dead letter handling; webhook verification and replay protection; state machines for payout lifecycle (pending → cleared → paid).</p>
+        <p class="large-para mb-3"><strong>Reliability patterns:</strong> Idempotency keys across charge, split and payout operations; retry policies with backoff and dead letter handling; webhook verification and replay protection; payout status moves from pending to eligible to paid.</p>
         <p class="large-para mb-0"><strong>Operational readiness:</strong> Alerts on payout failures and duplicate events; runbooks for chargebacks and reconciliation audits; backfills and replay tooling for webhook driven systems; environment separation for testing money movement safely.</p>
       </div>
     </div>

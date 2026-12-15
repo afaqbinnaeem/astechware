@@ -36,7 +36,7 @@ class CaseStudyCatalog
     },
     "zofi-cash-fintech" => {
       title: "Earned Wage Access App",
-      description: "A'sTechware: From earned wages to an advance payroll can settle, with real-time wage accrual, advances and repayment through payroll deductions.",
+      description: "A'sTechware: A payroll deduction points back to the advance that created it. A failed payout or a corrected timesheet stays with the employer.",
       keywords: "earned wage access, payroll settlement automation, fintech software development, case study",
       quote_name: nil
     },
@@ -48,8 +48,8 @@ class CaseStudyCatalog
     },
     "red-dragon-hvac" => {
       title: "HVAC Marketing Automation",
-      description: "A'sTechware: An HVAC technician's text becomes a manager-approved Google post. A drafted post publishes only after a manager approves it.",
-      keywords: "HVAC marketing automation, field service software, local SEO automation, Google Business Profile, case study",
+      description: "A'sTechware: A technician texts a job photo from the field. The office gets a draft, and a manager approves it before anything is published.",
+      keywords: "HVAC marketing automation, field service software, job photo drafts, manager approval, case study",
       quote_name: nil
     },
     "eventvesta-ai-marketing" => {
@@ -59,9 +59,9 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "instashowing-real-estate" => {
-      title: "Showings, Offers and Signatures Together",
-      description: "A'sTechware: InstaShowing keeps showing requests and seller approvals on the listing. Opening a document is separate from sending it for signature.",
-      keywords: "real estate software, property showing automation, offer management, InstaShowing, case study",
+      title: "Showing Scheduling and Seller Approvals",
+      description: "A'sTechware: InstaShowing keeps showing requests and seller approvals together on the listing, so the office can see which request the seller approved.",
+      keywords: "real estate software, property showing automation, seller approvals, InstaShowing, case study",
       quote_name: "Joseph Chiavatti"
     },
     "word-of-mouth-modernization" => {
@@ -71,8 +71,8 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "restaurant-resource-rescue" => {
-      title: "Hard-to-Find Parts, Made Searchable",
-      description: "A'sTechware: Restaurant Resource’s public site is a supplier directory. A part-number order on this page is sample data, kept separate from that directory.",
+      title: "Catalog Search Apart from the Stock Refresh",
+      description: "A'sTechware: Catalog lookup runs on its own index, so a buyer’s search does not wait on the background jobs that refresh supplier stock levels.",
       keywords: "marketplace search, Meilisearch, restaurant equipment parts, inventory search, case study",
       quote_name: "Brianne Harvey"
     },
@@ -131,7 +131,7 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "multi-club-member-activity" => {
-      title: "One Member Across Several Clubs",
+      title: "A Visit at the Other Club",
       description: "A'sTechware: Why an active member landed on the win-back list. Activity is checked across clubs before a win-back message goes out.",
       keywords: "multi-club recreation software, CourtReserve, member activity, win-back, case study",
       quote_name: nil
@@ -267,7 +267,7 @@ class CaseStudyCatalog
     },
     "Zach Marion" => {
       name: "Zach Marion",
-      role: "Founder, Shoreline Waste Solutions",
+      role: "Founder, Shoreline Waste Solution",
       text: "A'sTechware have been outstanding partners. They are responsive, detail-oriented, and focused on delivering quality results. I highly recommend them for any project. Looking forward to working with them again in the future."
     },
     "Brianne Harvey" => {
