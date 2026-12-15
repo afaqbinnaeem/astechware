@@ -251,6 +251,86 @@ class RelatedLinks
       { label: "GolfPay360", path: -> { case_study_path("golfpay360-tee-time-booking") } },
       { label: "B2B SaaS engineering", path: :industry_b2b_saas_path }
     ],
+    "case-studies/subcontractor-bid-leveling" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Construction industry solutions", path: :industry_construction_path }
+    ],
+    "case-studies/drawing-revision-estimate-impact" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Construction industry solutions", path: :industry_construction_path }
+    ],
+    "case-studies/jobsite-drawing-revision-check" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Construction industry solutions", path: :industry_construction_path }
+    ],
+    "case-studies/construction-estimate-follow-up" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Construction industry solutions", path: :industry_construction_path }
+    ],
+    "case-studies/warehouse-unbilled-services" => [
+      { label: "Shoreline Waste", path: -> { case_study_path("shoreline-waste-logistics") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/warehouse-customer-contribution" => [
+      { label: "Shoreline Waste", path: -> { case_study_path("shoreline-waste-logistics") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/rolloff-container-availability" => [
+      { label: "Shoreline Waste", path: -> { case_study_path("shoreline-waste-logistics") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/carrier-invoice-rate-check" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Logistics automation", path: :industry_logistics_path }
+    ],
+    "case-studies/orthopedic-referral-to-booking" => [
+      { label: "Private clinic booking", path: -> { case_study_path("private-clinic-booking-scribe") } },
+      { label: "Healthcare AI engineering", path: :industry_healthcare_path }
+    ],
+    "case-studies/treatment-plan-follow-up" => [
+      { label: "Private clinic booking", path: -> { case_study_path("private-clinic-booking-scribe") } },
+      { label: "Healthcare AI engineering", path: :industry_healthcare_path }
+    ],
+    "case-studies/waitlist-cancellation-rebooking" => [
+      { label: "Private clinic booking", path: -> { case_study_path("private-clinic-booking-scribe") } },
+      { label: "Healthcare AI engineering", path: :industry_healthcare_path }
+    ],
+    "case-studies/prior-authorization-status-check" => [
+      { label: "Private clinic booking", path: -> { case_study_path("private-clinic-booking-scribe") } },
+      { label: "Healthcare AI engineering", path: :industry_healthcare_path }
+    ],
+    "case-studies/law-firm-inquiry-callbacks" => [
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
+      { label: "Legal services software", path: :industry_legal_path }
+    ],
+    "case-studies/process-service-stop-instructions" => [
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
+      { label: "Legal services software", path: :industry_legal_path }
+    ],
+    "case-studies/client-document-checklist" => [
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
+      { label: "Legal services software", path: :industry_legal_path }
+    ],
+    "case-studies/client-matter-status-update" => [
+      { label: "Serva Legal", path: -> { case_study_path("serva-legal-process-serving") } },
+      { label: "Legal services software", path: :industry_legal_path }
+    ],
+    "case-studies/brokerage-inquiry-matching" => [
+      { label: "InstaShowing", path: -> { case_study_path("instashowing-real-estate") } },
+      { label: "Real estate solutions", path: :industry_real_estate_path }
+    ],
+    "case-studies/brokerage-next-call-list" => [
+      { label: "InstaShowing", path: -> { case_study_path("instashowing-real-estate") } },
+      { label: "Real estate solutions", path: :industry_real_estate_path }
+    ],
+    "case-studies/maintenance-invoice-over-approval" => [
+      { label: "Construction platform", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Real estate solutions", path: :industry_real_estate_path }
+    ],
+    "case-studies/lease-renewal-follow-through" => [
+      { label: "InstaShowing", path: -> { case_study_path("instashowing-real-estate") } },
+      { label: "Real estate solutions", path: :industry_real_estate_path }
+    ],
     "case-studies/eventvesta-ai-marketing" => [
       { label: "Marketing teams and agencies", path: :industry_marketing_path },
       { label: "AI agent development", path: :ai_agent_development_path },

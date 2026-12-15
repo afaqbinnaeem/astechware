@@ -1,0 +1,68 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The consultation is over. Did anyone book the next visit?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Private clinics · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The visit is finished and the provider has named a next step. Some patients leave with an appointment. Some ask to wait. Some leave with a promise the front desk still has to keep. This sample uses invented IDs. It does not say what care is needed, and it does not estimate lost revenue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="next-step">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Separate a booking from a promise<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d start from a next step the provider has already approved, then ask whether scheduling has a visit, a deferral or an open task. Of 24 sample follow-ups, 9 are booked, 4 have no follow-up on the plan, 3 are deferred, 2 were declined, 2 need a care-team clarification and 4 are due for staff. P-14 is a call after May 15. P-15 is booked at North. P-16 asked for a call on May 12.
+        </p>
+        <p class="large-para mb-0">
+          When a visit at South matches the request on P-16, booked would move from 9 to 10 and the staff-due count from 4 to 3. The set stays 24. An unrelated appointment on the same chart would not close the task. A deferral stays a deferral until someone changes it.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["24 sample follow-ups", "Before", "After P-16 is booked"],
+              rows: [
+                ["Booked", "9", "10"],
+                ["No follow-up on the plan", "4", "4"],
+                ["Deferred", "3", "3"],
+                ["Declined", "2", "2"],
+                ["Care-team clarification", "2", "2"],
+                ["Due for staff", "4", "3"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          The front desk can book a time. It cannot invent the next step. Keeping the approved step, the patient’s request to wait and the open task apart shows who still owes the call.
+        </p>
+        <p class="large-para mb-0">
+          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> keeps a signed note separate from a draft. This example follows an explicitly approved next step into scheduling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Show us a blank checkout form and the available follow-up statuses. We’ll trace one handoff between provider and front desk." %>
+</div>

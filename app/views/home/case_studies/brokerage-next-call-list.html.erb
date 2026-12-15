@@ -1,0 +1,67 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The CRM has 8,400 contacts. Who is expecting a call tomorrow?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Real estate brokerage operations · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The agent finishes a showing at six and opens a CRM full of people who clicked on listings. One person asked for a call at ten tomorrow. Another left a question about a tour. The morning list has to start with those promises. This sample does not score leads, guess who can afford a home, or place a call on its own.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="morning-list">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Build the morning list from promises<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d start with contact restrictions and assignment, then look for requests that have a due time. Of 8,400 contacts, 6,900 are outside this team’s active queue, 900 are closed or already served, 380 are excluded from phone outreach under office policy, 180 have no phone action due and 40 are eligible and due. Those 40 are 12 promised callbacks, 18 unanswered phone requests and 10 previously agreed follow-ups. Four agents each have room for 10.
+        </p>
+        <p class="large-para mb-0">
+          Jo’s list of 10 includes three the agent can explain: a 9:15 promised callback for C-21, a 9:40 reply to a requested call for C-88, and a 10:00 promised callback for C-42. A new opt-out on C-42 removes that call and flags the existing commitment for staff review. Eligible contacts become 39, and Jo’s list becomes 9. The contact is not silently reassigned. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. More commitments than the team can cover goes to a supervisor. The list does not invent urgency.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["8,400 contacts", "Count", "Jo’s morning"],
+              rows: [
+                ["Outside this team’s queue", "6,900", "Not on the list"],
+                ["Closed or already served", "900", "Not on the list"],
+                ["Excluded from phone outreach", "380", "Suppression wins over a promise"],
+                ["No phone action due", "180", "Not on the list"],
+                ["Eligible and due", "40, then 39 after C-42 opts out", "Jo has 10, then 9"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          The manager can see what the team has promised and where the morning runs out of room. A list of the most active browsers would hide both.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps showing requests and feedback attached to a listing. A team-wide callback plan would be a separate layer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring one agent’s anonymized task list and callback rules. We’ll map what should appear tomorrow morning." %>
+</div>

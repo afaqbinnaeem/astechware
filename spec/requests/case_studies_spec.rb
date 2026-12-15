@@ -24,7 +24,7 @@ RSpec.describe "Case studies", type: :request do
     end
   end
 
-  it "lists five featured cards, fourteen client cards, and fifteen workflow cards" do
+  it "lists five featured cards, fourteen client cards, and thirty-five workflow cards" do
     get "/case-studies"
     document = Nokogiri::HTML(response.body)
 
@@ -34,12 +34,12 @@ RSpec.describe "Case studies", type: :request do
 
     expect(featured.length).to eq(5)
     expect(clients.length).to eq(14)
-    expect(workflows.length).to eq(15)
+    expect(workflows.length).to eq(35)
     expect(featured.css(".case-kind-client").length).to eq(5)
     expect(clients.css(".case-kind-client").length).to eq(14)
-    expect(workflows.css(".case-kind-example").length).to eq(15)
+    expect(workflows.css(".case-kind-example").length).to eq(35)
     expect(document.css("#client-projects .case-study-tile[data-industry='legal']").length).to eq(1)
-    expect(document.css("#workflow-examples .case-study-tile[data-industry='legal']").length).to eq(2)
+    expect(document.css("#workflow-examples .case-study-tile[data-industry='legal']").length).to eq(6)
     expect(document.css("button[data-industry='distribution']").map { |button| button.text.strip }).to eq(["Distribution"])
     expect(document.css("#client-projects .case-study-tile[data-industry='distribution']").length).to eq(1)
     expect(document.css("#workflow-examples .case-study-tile[data-industry='distribution']").length).to eq(1)

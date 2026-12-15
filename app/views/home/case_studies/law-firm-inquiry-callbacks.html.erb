@@ -1,0 +1,68 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The firm received 63 inquiries. Who is still waiting for a callback?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Law firm intake · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The intake queue shows 63 inquiries from calls, messages and web forms. Some already have a meeting. Some were answered. A few are past the time the firm said it would call back, and three have no owner. This sample is about the promise to respond. It is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="one-callback">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One inquiry, one outstanding promise<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d attach every channel to one intake owner and one callback task. Of the 63, 24 are booked, 12 were reached, 8 are awaiting information, 7 are closed, 9 are overdue and 3 are unassigned. Inquiry IN-31 was due at 10 a.m. An autoresponder went out at 9:08. An unanswered call landed at 9:45. It is now 10:15, so the task is overdue. The autoresponder does not close it. Three events on IN-31 stay one task.
+        </p>
+        <p class="large-para mb-0">
+          When staff mark “reached the caller,” overdue would move from 9 to 8 and reached from 12 to 13. Unassigned stays 3. The set stays 63. Nobody is reassigned just because the clock passed.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["63 sample inquiries", "Now", "After staff reached the caller"],
+              rows: [
+                ["Booked", "24", "24"],
+                ["Reached", "12", "13"],
+                ["Awaiting information", "8", "8"],
+                ["Closed", "7", "7"],
+                ["Overdue", "9", "8"],
+                ["Unassigned", "3", "3"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A form, a missed call and an automatic reply can all belong to the same person. Counting each event as a new inquiry hides the one callback the firm still owes, and it hides the three inquiries that have no owner at all.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "ajax" %> organizes emailed instructions and keeps office review separate from the field note. A callback queue at the front of intake is proposed. Serva did not buy it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a fictional inquiry from two channels and your callback policy. We’ll trace who owns the next response." %>
+</div>

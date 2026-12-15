@@ -1,0 +1,67 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The warehouse completed 1,200 extra tasks. Where are they on the invoice?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · 3PL and fulfillment · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The warehouse finished a busy month. Relabel, repack, returns and special handling are in the activity export. The draft invoice shows storage and outbound orders, and the extra tasks are not on it. This sample is a billing reconciliation, not a pick path and not a claim that the money has already been collected.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="rate-card">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Match each task to the rate card<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d match each completed task to the customer’s rate card and the work request that authorized it. Relabel is 600 tasks at $0.75, which is $450. Repack is 300 at $2, which is $600. Returns are 200 at $3.50, which is $700. Special handling is 100 at $5, which is $500. That is 1,200 tasks and $2,250.
+        </p>
+        <p class="large-para mb-0">
+          Before work request WH-28 is signed, $1,750 is ready to draft and the $500 of special handling waits on evidence. A bundled repack would remove the $600. Importing the same export again would add $0. A task with no rate would stay unpriced. The $2,250 is eligible for a draft invoice. It is not recovered cash.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Sample month", "Tasks", "Rate", "Amount"],
+              rows: [
+                ["Relabel", "600", "$0.75", "$450"],
+                ["Repack", "300", "$2.00", "$600"],
+                ["Returns", "200", "$3.50", "$700"],
+                ["Special handling", "100", "$5.00", "$500"],
+                ["Before WH-28 is signed", "1,200", "Ready $1,750 · evidence hold $500", "$2,250 draft, not cash"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A completed task and a billable task are not the same record. The activity export says the work happened. The rate card and the signed request say whether it can go on a draft. Billing still decides when to send it.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connects a completed stop with the invoice that bills it. A warehouse ledger and customer rate cards would be new. They are not part of that build.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a redacted rate card, an activity export and a draft bill for the same month. We’ll trace one charge." %>
+</div>

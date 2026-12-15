@@ -1,0 +1,66 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          One buyer, three inquiries and two homes. Who follows up?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Real estate brokerages · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          A buyer comments on a listing Reel, asks about the same house on Zillow and requests a tour of another property on the brokerage website. Two agents see fresh leads. The buyer has already explained what they need to someone on the team. This sample uses fictional listings and a fictional lead. A question is not a showing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="both-homes">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Keep both homes in the conversation<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d keep the comment attached to the listing. A public handle alone would stay unverified. When the buyer supplies a contact through a permitted private channel, the coordinator can check the suggested match against the existing relationship. At 9:05 an Instagram comment on listing L-14 asks for the address. At 9:16 a Zillow inquiry arrives for L-14. At 9:28 the website requests a tour of L-22. Lead C-81 is already assigned to Jo.
+        </p>
+        <p class="large-para mb-0">
+          Once the buyer confirms the thread and the contact belong together, the record would show 1 contact, 3 inquiry records, 2 property interests, 1 accountable agent and 2 open actions: send the requested information, and arrange the requested tour. Replaying the same portal event would add nothing. A shared family phone would leave the records separate for review. The address question still appears even without a special keyword. Neither request is counted as a showing.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Sample morning", "Source", "What stays open"],
+              rows: [
+                ["9:05", "Instagram, listing L-14", "Address question, handle unverified until confirmed"],
+                ["9:16", "Zillow, listing L-14", "Same home, separate inquiry record"],
+                ["9:28", "Website, listing L-22", "Tour request, a second property"],
+                ["After confirmation", "Lead C-81, agent Jo", "1 contact, 3 records, 2 homes, 2 open actions"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A person can be interested in two houses at once. Folding every inquiry into the newest listing would hide the address question Jo still owes on the first one.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> connects an approved showing with its listing and offer history. This example starts earlier, when several inquiries may belong to the same buyer. InstaShowing did not ship it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring three redacted inquiries from different channels. We’ll trace one buyer’s questions without losing a property." %>
+</div>

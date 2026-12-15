@@ -251,3 +251,163 @@
   label: Recreation
   filter_group: more
   featured: false
+- position: 30
+  slug: subcontractor-bid-leveling
+  type: workflow_example
+  title: "Why the $84,000 electrical bid was the most expensive"
+  description: "How we’d bring three quotes onto the same scope and keep the original prices visible."
+  label: Commercial construction
+  filter_group: construction
+  featured: false
+- position: 31
+  slug: drawing-revision-estimate-impact
+  type: workflow_example
+  title: "The drawings changed two hours before bid close. Which prices need another look?"
+  description: "How we’d trace a revised sheet to the quantities, quotes and estimate lines it could change."
+  label: Commercial construction
+  filter_group: construction
+  featured: false
+- position: 32
+  slug: jobsite-drawing-revision-check
+  type: workflow_example
+  title: "The electrician has the right room and last week’s lighting plan"
+  description: "How a room label could show the approved fixture, the revision a trade saw and what still needs checking."
+  label: Residential construction
+  filter_group: construction
+  featured: false
+- position: 33
+  slug: construction-estimate-follow-up
+  type: workflow_example
+  title: "We sent 37 estimates. Which homeowners are still expecting a reply?"
+  description: "How we’d compare the quote register with the inbox before the owner sends a follow-up."
+  label: Residential construction
+  filter_group: construction
+  featured: false
+- position: 34
+  slug: warehouse-unbilled-services
+  type: workflow_example
+  title: "The warehouse completed 1,200 extra tasks. Where are they on the invoice?"
+  description: "How we’d reconcile handling work against the customer’s rate card and the draft bill."
+  label: 3PL and fulfillment
+  filter_group: logistics_field_service
+  featured: false
+- position: 35
+  slug: warehouse-customer-contribution
+  type: workflow_example
+  title: "Your biggest customer ships twice as much. Which account earns more per order?"
+  description: "How we’d tie handling time and direct costs to each customer’s revenue before a pricing review."
+  label: 3PL and fulfillment
+  filter_group: logistics_field_service
+  featured: false
+- position: 36
+  slug: rolloff-container-availability
+  type: workflow_example
+  title: "The calendar says a 20-yard dumpster is free. The driver says it’s still on site."
+  description: "How we’d check the container, return trip and next delivery before dispatch makes a promise."
+  label: Roll-off and waste hauling
+  filter_group: logistics_field_service
+  featured: false
+- position: 37
+  slug: carrier-invoice-rate-check
+  type: workflow_example
+  title: "The carrier invoiced $2,850. Dispatch agreed to $2,400."
+  description: "How we’d check each extra charge before accounts payable releases a carrier bill."
+  label: Freight brokerage
+  filter_group: logistics_field_service
+  featured: false
+- position: 38
+  slug: orthopedic-referral-to-booking
+  type: workflow_example
+  title: "The clinic received 86 referrals. Who owns the 35 still waiting?"
+  description: "How we’d connect each unbooked referral to the person who can move it forward."
+  label: Orthopedics and specialty clinics
+  filter_group: healthcare
+  featured: false
+- position: 39
+  slug: treatment-plan-follow-up
+  type: workflow_example
+  title: "The consultation is over. Did anyone book the next visit?"
+  description: "How we’d distinguish a scheduled next step, a patient’s request to wait and a follow-up the office still owes."
+  label: Private clinics
+  filter_group: healthcare
+  featured: false
+- position: 40
+  slug: waitlist-cancellation-rebooking
+  type: workflow_example
+  title: "A 40-minute slot just opened for tomorrow. Who can take it?"
+  description: "How we’d offer an earlier appointment while protecting the booking the patient already has."
+  label: Private clinics
+  filter_group: healthcare
+  featured: false
+- position: 41
+  slug: prior-authorization-status-check
+  type: workflow_example
+  title: "Tomorrow’s appointment still says “authorization pending”"
+  description: "How we’d show the latest payer response, the missing item and the staff member responsible."
+  label: Specialty clinics
+  filter_group: healthcare
+  featured: false
+- position: 42
+  slug: law-firm-inquiry-callbacks
+  type: workflow_example
+  title: "The firm received 63 inquiries. Who is still waiting for a callback?"
+  description: "How we’d connect missed calls, messages and web forms to one intake owner and an outstanding promise."
+  label: Law firm intake
+  filter_group: legal
+  featured: false
+- position: 43
+  slug: process-service-stop-instructions
+  type: workflow_example
+  title: "The law firm requested a stop at 10:07. Has the server seen the instruction?"
+  description: "How we’d follow a stop request from the office to a server already on the road."
+  label: Process serving
+  filter_group: legal
+  featured: false
+- position: 44
+  slug: client-document-checklist
+  type: workflow_example
+  title: "The client uploaded 42 files. Why are three checklist items still open?"
+  description: "How we’d turn a folder of scans into one precise request for the client."
+  label: Legal document collection
+  filter_group: legal
+  featured: false
+- position: 45
+  slug: client-matter-status-update
+  type: workflow_example
+  title: "The client asked for an update. Which of the four records can they see?"
+  description: "How we’d turn a matter timeline into a staff-reviewed client update while keeping internal notes private."
+  label: Legal client service
+  filter_group: legal
+  featured: false
+- position: 46
+  slug: brokerage-inquiry-matching
+  type: workflow_example
+  title: "One buyer, three inquiries and two homes. Who follows up?"
+  description: "How we’d keep the Instagram, Zillow and website history while giving one agent responsibility for the next conversation."
+  label: Real estate brokerages
+  filter_group: real_estate
+  featured: false
+- position: 47
+  slug: brokerage-next-call-list
+  type: workflow_example
+  title: "The CRM has 8,400 contacts. Who is expecting a call tomorrow?"
+  description: "How we’d turn callback promises and unanswered requests into a short list each agent can explain."
+  label: Real estate brokerage operations
+  filter_group: real_estate
+  featured: false
+- position: 48
+  slug: maintenance-invoice-over-approval
+  type: workflow_example
+  title: "The owner approved $450. Why is the repair invoice $1,200?"
+  description: "How we’d compare each vendor charge with the work the owner authorized."
+  label: Property management
+  filter_group: real_estate
+  featured: false
+- position: 49
+  slug: lease-renewal-follow-through
+  type: workflow_example
+  title: "The lease expires in 90 days. Has anyone sent the renewal offer?"
+  description: "How we’d find a draft stranded between owner approval, delivery and signature."
+  label: Property management
+  filter_group: real_estate
+  featured: false

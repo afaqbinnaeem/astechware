@@ -1,0 +1,65 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The calendar says a 20-yard dumpster is free. The driver says it’s still on site.
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Roll-off and waste hauling · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          Dispatch promised a 20-yard container for a morning delivery. The calendar shows one free. The driver who was supposed to pick it up yesterday says it is still on the customer’s site. This sample follows one container through the return trip. It is not a weight charge.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="which-container">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Check the box, the trip and the next promise<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d look at the container, the return that is supposed to free it, and the delivery that depends on it. At 9:20 the pickup is still outstanding. Loading takes 15 minutes and the trip back takes 40, so the earliest this unit could be empty at the yard is 10:15. A promise that needs it sooner would stay open.
+        </p>
+        <p class="large-para mb-0">
+          In this sample, R-12 is blocked on site, R-18 is reserved until noon and R-27 is empty at the north yard. A second dispatcher cannot reserve R-27 for an overlapping window. An older pickup record cannot erase a later blocked status. The morning delivery stays unpromised until a free container and a return that actually lands in time are both on the record.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["20-yard sample", "Status", "What dispatch can promise"],
+              rows: [
+                ["R-12", "Blocked on site · pickup still open at 9:20", "Not free. Earliest empty at yard 10:15"],
+                ["R-18", "Reserved until noon", "Not available this morning"],
+                ["R-27", "Empty at the north yard", "One reservation. No overlapping hold"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A calendar slot describes a size. A container is a specific box that can be blocked, reserved or empty. Dispatch needs the box and the trip that returns it before the office tells a customer the delivery is set.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> keeps booking calendars, dispatch and driver updates on the same stop. A serialized roll-off fleet would extend that. It is not what that project shipped.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring tomorrow’s drop list and one delayed pickup. We’ll trace which commitments depend on that container." %>
+</div>

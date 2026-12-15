@@ -1,0 +1,69 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The clinic received 86 referrals. Who owns the 35 still waiting?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Orthopedics and specialty clinics · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The referral desk opened the week with 86 incoming referrals. Fifty-one already have an appointment. Thirty-five do not, and they are not all waiting on the same person. This sample uses invented IDs. It does not rank patients, and it does not give clinical advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="unbooked">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Name the person who can move it<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d keep each unbooked referral attached to the handoff that is actually blocking it. Of the 86, 51 are booked, 12 are missing documents, 8 are awaiting verification, 9 are awaiting a response and 6 are unassigned. The 35 still waiting are those last four groups. Referral R-204 is missing an outside report. Referral desk B owns it, with a follow-up on Thursday.
+        </p>
+        <p class="large-para mb-0">
+          When the missing report arrives and the packet is confirmed, the missing-document count would move from 12 to 11 and one referral would be ready to offer. The unbooked count would stay 35, because a complete packet is not an appointment. Only a confirmed booking would move booked from 51 to 52 and unbooked from 35 to 34.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["86 sample referrals", "Now", "After the report is confirmed"],
+              rows: [
+                ["Booked", "51", "51 until an appointment is confirmed"],
+                ["Missing documents", "12", "11"],
+                ["Ready to offer", "0", "1"],
+                ["Awaiting verification", "8", "8"],
+                ["Awaiting response", "9", "9"],
+                ["Unassigned", "6", "6"],
+                ["Still unbooked", "35", "35"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          A referral without an appointment can be missing a report, waiting on another office, or sitting with nobody’s name on it. The desk needs the owner of the next step, not a single waiting-room total.
+        </p>
+        <p class="large-para mb-0">
+          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> keeps phone and online appointments in sync with the EHR as bookings change. This example follows the work before a booking exists.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a blank referral checklist and your queue names. We’ll map who handles each handoff." %>
+</div>

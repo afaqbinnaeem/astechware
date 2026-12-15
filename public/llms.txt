@@ -85,6 +85,26 @@ Founded in 2022 as AsTechware LLC (Wyoming, USA) with an engineering team in Lah
 - Workflow example, HVAC inquiry ownership: https://astechware.com/case-studies/hvac-inquiry-ownership
 - Workflow example, acquired brands counting jobs: https://astechware.com/case-studies/acquired-brands-job-counts
 - Workflow example, one member across clubs: https://astechware.com/case-studies/multi-club-member-activity
+- Workflow example, subcontractor bid comparison: https://astechware.com/case-studies/subcontractor-bid-leveling
+- Workflow example, drawing revisions and estimate changes: https://astechware.com/case-studies/drawing-revision-estimate-impact
+- Workflow example, jobsite drawing revisions: https://astechware.com/case-studies/jobsite-drawing-revision-check
+- Workflow example, contractor quote follow-up: https://astechware.com/case-studies/construction-estimate-follow-up
+- Workflow example, unbilled warehouse services: https://astechware.com/case-studies/warehouse-unbilled-services
+- Workflow example, 3PL contribution by customer: https://astechware.com/case-studies/warehouse-customer-contribution
+- Workflow example, roll-off container availability: https://astechware.com/case-studies/rolloff-container-availability
+- Workflow example, carrier invoice audit: https://astechware.com/case-studies/carrier-invoice-rate-check
+- Workflow example, orthopedic referral tracking: https://astechware.com/case-studies/orthopedic-referral-to-booking
+- Workflow example, clinic treatment plan follow-up: https://astechware.com/case-studies/treatment-plan-follow-up
+- Workflow example, clinic waitlist offers: https://astechware.com/case-studies/waitlist-cancellation-rebooking
+- Workflow example, prior authorization status: https://astechware.com/case-studies/prior-authorization-status-check
+- Workflow example, law firm intake callbacks: https://astechware.com/case-studies/law-firm-inquiry-callbacks
+- Workflow example, process server stop instructions: https://astechware.com/case-studies/process-service-stop-instructions
+- Workflow example, client document checklists: https://astechware.com/case-studies/client-document-checklist
+- Workflow example, reviewed client updates: https://astechware.com/case-studies/client-matter-status-update
+- Workflow example, brokerage inquiry matching: https://astechware.com/case-studies/brokerage-inquiry-matching
+- Workflow example, brokerage callback list: https://astechware.com/case-studies/brokerage-next-call-list
+- Workflow example, repair invoice over approval: https://astechware.com/case-studies/maintenance-invoice-over-approval
+- Workflow example, lease renewal follow-through: https://astechware.com/case-studies/lease-renewal-follow-through
 - Case studies index: https://astechware.com/case-studies
 
 ## Technology Stack & Roles

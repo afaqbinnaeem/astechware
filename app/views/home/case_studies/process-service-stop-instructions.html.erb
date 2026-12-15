@@ -1,0 +1,69 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The law firm requested a stop at 10:07. Has the server seen the instruction?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Process serving · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The law firm asked the agency to stop at 10:07. The assigned server last synced at 9:42 and may already be at the address. The office needs to know whether the stop was seen, not just whether it was typed. This sample is a cancellation on the road. It is separate from recording an offline attempt time, and it is not a claim of valid service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="stop-request">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Follow the stop to the person on the road<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d keep the request, the hold, the queued notice and the server’s acknowledgment as separate events. The device last synced at 9:42. The cancel request arrives at 10:07. The office holds the job at 10:08 and queues a notification at 10:09. At 10:12 there is still no acknowledgment. At 10:14 the server confirms. A queued notification is not a confirmed cancellation.
+        </p>
+        <p class="large-para mb-0">
+          A field note recorded at 10:05 and received at 10:16 stays on the file and is flagged for a supervisor. It is not deleted because the stop came later. A stale copy of version 2 cannot clear version 3. The supervisor still decides what happens to the attempt that was already written down.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Sample stop", "Time", "What it means"],
+              rows: [
+                ["Last sync", "9:42", "The device may not have the new instruction"],
+                ["Cancel request", "10:07", "The firm asked the agency to stop"],
+                ["Job held", "10:08", "The office stopped new work on the assignment"],
+                ["Notification queued", "10:09", "Not yet a confirmed cancellation"],
+                ["No acknowledgment", "10:12", "The server has not confirmed"],
+                ["Server confirms", "10:14", "The stop has been seen"],
+                ["Field note", "Recorded 10:05, received 10:16", "Kept, flagged for the supervisor"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          Typing a stop in the office does not mean the person at the door has seen it. The agency needs the request, the queue and the acknowledgment as different facts, and it needs the note that was already written to survive.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "ajax" %> assigns work, keeps the server’s note and reviews it in the office before an affidavit. This example follows a cancellation across a device that may be offline. It is not part of that build.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a fictional stop request and your dispatch escalation policy. We’ll follow it to the assigned server." %>
+</div>

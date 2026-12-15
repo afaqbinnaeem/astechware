@@ -1,0 +1,66 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The carrier invoiced $2,850. Dispatch agreed to $2,400.
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Freight brokerage · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          Accounts payable has a carrier invoice for $2,850. The rate confirmation says $2,400. Two extra lines explain the difference, and only one of them has support. This sample checks a payable. It does not bill the shipper, and it does not split the payment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="extra-charges">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Separate the supported charge from the open one<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d put the rate confirmation beside each extra line and the document that is supposed to support it. The base is $2,400. Unloading of $150 is backed by receipt U-19. Layover of $300 has no written approval. The claim is $2,850. The amount with support is $2,550. The $300 stays open.
+        </p>
+        <p class="large-para mb-0">
+          This sample uses whole-invoice approval, so the export stays on hold until the $300 is supported. A request alone would not approve the layover. A receipt from another load would not qualify. Uploading the same PDF again would not create a second payable. The carrier bill stays separate from anything the brokerage invoices its customer.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Carrier bill", "Amount", "Support", "Status"],
+              rows: [
+                ["Base, rate confirmation", "$2,400", "Agreed rate", "Supported"],
+                ["Unloading", "$150", "Receipt U-19", "Supported"],
+                ["Layover", "$300", "No written approval", "Open"],
+                ["Invoice total", "$2,850 claimed", "$2,550 supported", "Hold the whole bill"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          Approving the invoice because most of it matches would hide the line that does not. Holding the whole bill, under this sample policy, keeps accounts payable from paying an extra $300 that nobody approved in writing.
+        </p>
+        <p class="large-para mb-0">
+          Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> checks vendor bills against the subcontract before approval. This example applies a related check to freight agreements. It is not a feature that project shipped for carriers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring one redacted carrier invoice and its rate confirmation. We’ll separate supported charges from those that need a second look." %>
+</div>

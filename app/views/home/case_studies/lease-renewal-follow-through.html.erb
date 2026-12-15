@@ -1,0 +1,66 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The lease expires in 90 days. Has anyone sent the renewal offer?
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Property management · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The occupancy report treats Unit 304 as likely to renew. The resident has not received a proposal. The property manager finds a draft in one system, an owner approval in email and no delivery record. The dashboard has been showing progress for the wrong version. Ninety days is only this sample’s internal checkpoint. It is not a legal notice period, and silence is not acceptance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="which-draft">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Trace the terms through to delivery<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d put the current lease, the proposed term and the owner’s decision beside the outgoing offer. At the July 2, 2026 checkpoint the team is reviewing 12 leases: 3 need owner review, 2 are approved but unsent, 1 failed delivery, 3 are delivered and awaiting reply, 2 are accepted and awaiting signatures, and 1 is fully executed for a future term. Unit 304 is in the first group. Its current term runs through September 30. Draft v1 was approved with a start of September 30. Draft v2 corrects the start to October 1. V1’s approval does not cover v2. Nothing has been delivered, and the current lease is unchanged.
+        </p>
+        <p class="large-para mb-0">
+          If the owner approves the revised terms, the first three groups move from 3, 2 and 1 to 2, 3 and 1. A failed delivery then moves them to 2, 2 and 2. The cohort stays 12. A task goes to the coordinator to verify the authorized delivery method. A later successful path would still need acknowledgment, every required signature and activation on the approved start date. One signer cannot finish a multi-signer lease. A future term cannot change current rent early. Replaying a confirmation would not create another lease. Only the fully executed agreement belongs in the confirmed future-term count.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["12 leases at July 2", "Start", "After revised approval", "After a failed send"],
+              rows: [
+                ["Need owner review", "3", "2", "2"],
+                ["Approved but unsent", "2", "3", "2"],
+                ["Failed delivery", "1", "1", "2"],
+                ["Unit 304", "V2 start October 1, not sent", "Needs a fresh approval", "Still not delivered"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          The owner needs an occupancy forecast that matches what was actually sent and signed. A prepared offer is useful work. Under this sample policy, only an executed agreement belongs in the confirmed future-term count.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps offer versions and signatures connected on a listing. This lease example adds owner review, delivery and future-term activation. It is not that offer ledger.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Bring a blank renewal checklist and sample lease dates. We’ll trace which step can leave a resident waiting." %>
+</div>

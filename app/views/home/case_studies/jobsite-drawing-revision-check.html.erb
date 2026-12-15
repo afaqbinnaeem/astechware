@@ -1,0 +1,67 @@
+<div class="hero-section py-5 service-page-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-5 fw-bold mb-3" data-page-h1>
+          The electrician has the right room and last week’s lighting plan
+        </h1>
+        <p class="mb-0 hero-lead" style="max-width: 40rem">
+          Workflow example · Residential construction · Illustrative scenario using sample data
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-0">
+          The hallway lights are in the van. Inside Lot 18, the electrician opens a screenshot saved on Monday. It shows fixture L2. The project team released L4 on Wednesday, but the box on the floor still says L2. This sample is about the last few minutes before installation, not a purchase-order revision and not site access.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey flow-lines-section" id="doorway">
+    <%= render "shared/flow_lines_background", tone: "gradient" %>
+    <div class="container flow-lines-content">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What a scan at the doorway would show<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-4">
+          We’d give Hall H2 a stable room code. After sign-in, scanning it would open the released lighting schedule for this lot and room. The scan would identify the room only. It would not carry a credential or a live access code. The foreman could check the box label against the approved model, flag the mismatch and ask the superintendent for the correct material before anyone installs it.
+        </p>
+        <p class="large-para mb-0">
+          The record would show two fixtures. Monday’s cached revision 4 is L2. Wednesday’s released revision 5 is L4. Draft revision 6 stays withheld and never appears as approved. The box on the floor says L2, so the check reads “L2 on site · L4 required · hold for superintendent.” A later photo of a replacement box marked L4 would show “Photo received · awaiting verification.” A supervisor signs off separately. A photo alone would not close the issue. If the device last synced on revision 4, the screen would say “Current release unverified.” Acknowledging revision 4 would not clear revision 5.
+        </p>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Lot 18 · Hall H2", "What the crew has", "What the office released"],
+              rows: [
+                ["Cached Monday, rev 4", "Fixture L2", "Superseded"],
+                ["Released Wednesday, rev 5", "Not on the device yet", "Fixture L4"],
+                ["Draft rev 6", "Withheld", "Not approved"],
+                ["Box on the floor", "Label L2", "Hold for the superintendent"],
+                ["Replacement photo", "Box marked L4", "Awaiting verification"]
+              ],
+              emphasize_last: true %>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="why">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <p class="large-para mb-4">
+          The same label stays on the wall when the design changes. Knowing which plan a crew opened helps the superintendent work out whether the issue came from the drawing, the delivery or the installation.
+        </p>
+        <p class="large-para mb-0">
+          The <%= link_to "Las Vegas project", case_study_path("construction-management-platform"), class: "ajax" %> uses a site QR so a sub can see the lockbox code, site details and contacts. Room-level revisions and installation checks would extend that idea. They are not part of that build.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "home/case_studies/cta", blurb: "Show us a room schedule and a change that arrived after materials were delivered. We’ll map what the crew should see." %>
+</div>
