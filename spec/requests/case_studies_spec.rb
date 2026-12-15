@@ -56,6 +56,42 @@ RSpec.describe "Case studies", type: :request do
     end
   end
 
+  it "lists other work in the same industry on a case study and a workflow example" do
+    get "/case-studies/construction-management-platform"
+    document = Nokogiri::HTML(response.body)
+    peers = document.at_css("#more-in-industry")
+    hrefs = peers.css("a").map { |link| link["href"] }
+
+    expect(peers.at_css("h2").text).to eq("More in Construction")
+    expect(hrefs).to include("/case-studies/subcontractor-bid-leveling")
+    expect(hrefs).to include("/case-studies/drawing-revision-estimate-impact")
+    expect(hrefs).to include("/case-studies/jobsite-drawing-revision-check")
+    expect(hrefs).to include("/case-studies/construction-estimate-follow-up")
+    expect(hrefs).to include("/case-studies/option-change-after-orders")
+    expect(hrefs).not_to include("/case-studies/construction-management-platform")
+    expect(hrefs).to include("/case-studies?industry=construction")
+
+    get "/case-studies/subcontractor-bid-leveling"
+    workflow = Nokogiri::HTML(response.body).at_css("#more-in-industry")
+    workflow_hrefs = workflow.css("a").map { |link| link["href"] }
+
+    expect(workflow_hrefs).to include("/case-studies/construction-management-platform")
+    expect(workflow_hrefs).to include("/case-studies/drawing-revision-estimate-impact")
+    expect(workflow_hrefs).not_to include("/case-studies/subcontractor-bid-leveling")
+
+    get "/case-studies/shoreline-waste-logistics"
+    expect(response.body).to include("/case-studies/warehouse-unbilled-services")
+
+    get "/case-studies/private-clinic-booking-scribe"
+    expect(response.body).to include("/case-studies/orthopedic-referral-to-booking")
+
+    get "/case-studies/serva-legal-process-serving"
+    expect(response.body).to include("/case-studies/law-firm-inquiry-callbacks")
+
+    get "/case-studies/instashowing-real-estate"
+    expect(response.body).to include("/case-studies/brokerage-inquiry-matching")
+  end
+
   it "links the index only to the new paths" do
     get "/case-studies"
     OLD_SLUGS.each_key do |old_path|

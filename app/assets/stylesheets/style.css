@@ -14366,6 +14366,32 @@ section#problems .row.g-4 {
   max-width: 680px;
 }
 
+.case-study-page .inner-sections > section.industry-peers .container > .row {
+  max-width: none;
+  margin-left: calc(var(--bs-gutter-x) * -0.5);
+  margin-right: calc(var(--bs-gutter-x) * -0.5);
+}
+
+.case-study-page .inner-sections > section.industry-peers .container > .row > [class*="col-"] {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.case-kind {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.case-kind-client {
+  font-weight: 700;
+  color: #242a3b;
+}
+
+.case-kind-example {
+  font-weight: 600;
+  color: #6b5420;
+}
+
 .case-study-page .at-a-glance-card {
   max-width: 680px;
   margin-left: auto;

@@ -2,6 +2,15 @@
 
 class CaseStudyCards
   GROUP_ORDER = %w[construction logistics_field_service legal real_estate healthcare distribution more].freeze
+  INDUSTRY_LABELS = {
+    "construction" => "Construction",
+    "logistics_field_service" => "Logistics & field service",
+    "legal" => "Legal",
+    "real_estate" => "Real estate",
+    "healthcare" => "Healthcare",
+    "distribution" => "Distribution",
+    "more" => "More industries"
+  }.freeze
 
   def self.all
     @all ||= YAML.safe_load_file(Rails.root.join("config/case_study_cards.yml"), aliases: false).map do |card|
@@ -45,5 +54,18 @@ class CaseStudyCards
     return if match.blank?
 
     match[:type] == "client_project" ? "client_project" : "workflow_example"
+  end
+
+  def self.industry_label(group)
+    INDUSTRY_LABELS[group.to_s]
+  end
+
+  # Other client projects and workflow examples in the same industry.
+  # Cards that live on the current page, including its anchored examples, stay off the list.
+  def self.industry_peers(slug)
+    current = all.find { |card| card[:slug] == slug.to_s }
+    return [] if current.blank?
+
+    ordered(all.select { |card| card[:filter_group] == current[:filter_group] && card[:slug] != current[:slug] })
   end
 end

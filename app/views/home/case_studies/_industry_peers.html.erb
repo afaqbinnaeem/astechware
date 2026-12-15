@@ -1,0 +1,28 @@
+<% peers = CaseStudyCards.industry_peers(local_assigns[:slug]) %>
+<% if peers.any? %>
+  <% industry = CaseStudyCards.industry_label(peers.first[:filter_group]) %>
+  <section class="py-5 bg-white industry-peers" id="more-in-industry" aria-labelledby="more-in-industry-heading">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block" id="more-in-industry-heading">More in <%= industry %></h2>
+        <p class="text-muted mb-0">Other client projects and workflow examples in this industry.</p>
+      </div>
+      <div class="row g-4">
+        <% peers.each do |card| %>
+          <div class="col-12 col-md-6 col-lg-4">
+            <%= link_to (card[:anchor].present? ? case_study_path(card[:slug], anchor: card[:anchor]) : case_study_path(card[:slug])), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
+              <div class="case-study-tile-card p-4 h-100">
+                <p class="case-kind <%= card[:type] == "client_project" ? "case-kind-client" : "case-kind-example" %> mb-2"><%= CaseStudyCards.label_line(card) %></p>
+                <h3 class="h5 mb-2"><%= card[:title] %></h3>
+                <p class="mb-0 small"><%= card[:description] %></p>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <p class="text-center mt-4 mb-0">
+        <%= link_to "See all #{industry} case studies", case_studies_path(industry: peers.first[:filter_group]), class: "service-card-link ajax" %>
+      </p>
+    </div>
+  </section>
+<% end %>
