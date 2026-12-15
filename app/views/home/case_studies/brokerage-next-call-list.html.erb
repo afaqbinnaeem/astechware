@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The agent finishes a showing at six and opens a CRM full of people who clicked on listings. One person asked for a call at ten tomorrow. Another left a question about a tour. The morning list has to start with those promises. This sample does not score leads, guess who can afford a home, or place a call on its own.
+          Jo’s list of 10 includes a 9:15 promised callback for C-21, a 9:40 reply for C-88 and a 10:00 promised callback for C-42. C-42 then opts out. That call leaves the list, and the existing commitment stays with Jo for staff review. Nobody else is assigned it. Jo’s list becomes 9. The whole book stays 8,400 people. This sample does not score leads or guess who can afford a home.
         </p>
       </div>
     </div>
@@ -28,23 +28,21 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Build the morning list from promises<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d start with contact restrictions and assignment, then look for requests that have a due time. Of 8,400 contacts, 6,900 are outside this team’s active queue, 900 are closed or already served, 380 are excluded from phone outreach under office policy, 180 have no phone action due and 40 are eligible and due. Those 40 are 12 promised callbacks, 18 unanswered phone requests and 10 previously agreed follow-ups. Four agents each have room for 10.
-        </p>
-        <p class="large-para mb-0">
-          Jo’s list of 10 includes three the agent can explain: a 9:15 promised callback for C-21, a 9:40 reply to a requested call for C-88, and a 10:00 promised callback for C-42. A new opt-out on C-42 removes that call and flags the existing commitment for staff review. Eligible contacts become 39, and Jo’s list becomes 9. The contact is not silently reassigned. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. More commitments than the team can cover goes to a supervisor. The list does not invent urgency.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">The same 8,400 people, after one opt-out<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["8,400 contacts", "Count", "Jo’s morning"],
+              headers: ["Contact status", "At list creation", "After C-42 opts out"],
               rows: [
-                ["Outside this team’s queue", "6,900", "Not on the list"],
-                ["Closed or already served", "900", "Not on the list"],
-                ["Excluded from phone outreach", "380", "Suppression wins over a promise"],
-                ["No phone action due", "180", "Not on the list"],
-                ["Eligible and due", "40, then 39 after C-42 opts out", "Jo has 10, then 9"]
+                ["Outside this team’s queue", "6,900", "6,900"],
+                ["Closed or served", "900", "900"],
+                ["Excluded from phone outreach", "380", "381"],
+                ["No phone action due", "180", "180"],
+                ["Eligible and due", "40", "39"],
+                ["Total", "8,400", "8,400"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          Jo’s 10, then 9, is a subset of the eligible row. It is not added on top of 8,400. Of the 40 eligible calls, promised callbacks go from 12 to 11, unanswered requests stay 18 and agreed follow-ups stay 10. Four agents each have room for 10. If the team runs out of time slots, the supervisor reviews the remaining requests. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. The list does not invent urgency, and it does not place a call on its own.
+        </p>
       </div>
     </div>
   </section>
@@ -52,16 +50,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check before the first call</h2>
         <p class="large-para mb-4">
-          The manager can see what the team has promised and where the morning runs out of room. A list of the most active browsers would hide both.
+          We’d change a contact’s call preference after the morning list is built and check every agent’s list before the first call. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps showing requests and feedback attached to a listing. A team-wide callback plan would be a separate layer.
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps showing requests and feedback on a listing. A team-wide callback list would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring one agent’s anonymized task list and callback rules. We’ll map what should appear tomorrow morning." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one agent’s anonymized task list and callback rules. We’ll map what should appear tomorrow morning.", invitation_first: true %>
 </div>

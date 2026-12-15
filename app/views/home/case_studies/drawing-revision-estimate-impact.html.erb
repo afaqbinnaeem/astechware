@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          At 2 p.m. an addendum lands in the estimator’s inbox. The bid is due at four. There are 120 sheets in the new set. The door supplier quoted last Tuesday’s schedule, and the estimator needs to know whether that quote still covers the job. This is a tender addendum before award, using sample sheet numbers.
+          Addendum 03 arrives at 2 p.m. The bid is due at four. Line 08-14 moves from 18 D4 openings to 22, a provisional +$3,400. The estimator’s draft to the supplier, beside quote Q-18, would read: “Can you confirm 22 D4 openings against A-601 rev C?” The unpaired sheet and the other changes still need review before the bid closes. Price and export stay provisional until the estimator approves them.
         </p>
       </div>
     </div>
@@ -28,13 +28,7 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Follow one changed door mark<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d pair sheets by drawing number and revision, then line the two versions up for review. Of the 120 sheets in the revised set, 116 match the prior content, 3 show differences and 1 has no confident pair. Sheet A-601 has moved from page 42 to page 45. A page move alone would change no quantities. Its schedule shows 22 D4 openings where the priced set showed 18. The same openings appear on the plan, so counting every mark on both sheets would double the change. The four extra openings are counted once.
-        </p>
-        <p class="large-para mb-0">
-          The issued bid set prices 18 complete openings at $850, so estimate line 08-14 is $15,300. Addendum 03 shows 22, which would be $18,700, a provisional +$3,400 on this line only. Supplier quote Q-18 is flagged “Covers revision B.” The callout would be a draft: “Please confirm 22 D4 openings against A-601 rev C.” The whole bid stays open until the unpaired sheet and the other two differences are reviewed. Price and export stay provisional until the estimator approves them.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One line, still open<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
               headers: ["Addendum 03 review", "Issued bid set", "Revised set"],
               rows: [
@@ -42,9 +36,12 @@
                 ["A-601", "Rev B, page 42", "Rev C, page 45"],
                 ["D4 openings", "18", "22 · counted once"],
                 ["Line 08-14 at $850", "$15,300", "$18,700 provisional · +$3,400"],
-                ["Supplier quote Q-18", "Covers revision B", "Confirmation still open"]
+                ["Supplier quote Q-18", "Covers revision B", "Draft: Can you confirm 22 D4 openings against A-601 rev C?"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          Moving A-601 from page 42 to page 45 changes no quantity. The four extra openings are the difference between 18 and 22, counted once. 18 × $850 is $15,300. 22 × $850 is $18,700.
+        </p>
       </div>
     </div>
   </section>
@@ -52,16 +49,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on a past addendum</h2>
         <p class="large-para mb-4">
-          A mark on a changed section tells an estimator where to look. The quantity belongs to the schedule, and the supplier still needs to confirm the price for the revised scope. Pixel differences would not be treated as a price for the whole plan set.
+          We’d compare a past addendum with the estimator’s revision log and check that a moved sheet or a repeated schedule never doubles a quantity. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          We built plan-based estimating for a <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %>. The estimator confirms each price from the company’s price book. Comparing an addendum with those quantities would be a proposed extension.
+          The <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %> confirms each price from the company’s price book. Tracing an addendum through those quantities would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a redacted addendum and the estimate it affected. We’ll trace one revised quantity to the supplier quote." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a redacted addendum and the estimate it affected. We’ll trace one revised quantity to the supplier quote.", invitation_first: true %>
 </div>

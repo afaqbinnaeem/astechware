@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The bid review starts in 20 minutes. One electrician is $5,000 below the next. On page four, the estimator finds two exclusions. If she forwards the totals as they stand, the project manager will carry a price that leaves part of the work unpriced. This example stays before award, on sample package E-07.
+          Once the estimator allows for fixtures and temporary power, A comes to $95,000. B is $4,000 below C and $6,000 below A. A’s $84,000 offer stays on the record. B is labeled “Lowest comparable price · estimator review.” Nothing is awarded. This is sample package E-07, before award.
         </p>
       </div>
     </div>
@@ -28,13 +28,7 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What the other two electricians included<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d start with the general contractor’s scope sheet for package E-07. Beside each item, the estimator could open the exact line in each proposal. Bidder A excludes fixture supply and temporary power. B and C include both. The estimator has separate quotes for the two gaps and checks that another trade hasn’t already carried them.
-        </p>
-        <p class="large-para mb-0">
-          Quoted totals are $84,000, $89,000 and $93,000. Adding A’s two exclusions, $7,500 for fixture supply and $3,500 for temporary power, both sourced to page 4, brings A to $95,000. B stays $89,000 and C stays $93,000. On a comparable scope, B leads by $4,000 over C and $6,000 over A. A’s original offer stays visible. B would be labeled “Lowest comparable price · estimator review.” Nothing is awarded automatically.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Same scope, three offers<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
               headers: ["Package E-07", "A", "B", "C"],
               rows: [
@@ -45,7 +39,7 @@
               ],
               emphasize_last: true %>
         <p class="large-para mt-4 mb-0">
-          An allowance changes the comparison. Only a revised offer from the electrician would change the quoted price. If a proposal said nothing about temporary power, A would show “Clarification needed” and would not be ranked. Replaying the same quote would not add the allowance twice. The estimator still decides what to recommend. The project manager has not committed to a number.
+          The allowances come from separate quotes, and the estimator checks that another trade has not already carried them. Only a revised offer from the electrician changes A’s quoted $84,000. If a proposal said nothing about temporary power, A would show “Clarification needed” and would not be ranked.
         </p>
       </div>
     </div>
@@ -54,16 +48,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on a closed bid</h2>
         <p class="large-para mb-4">
-          The lowest total can be the most expensive once the missing scope is priced. Keeping the original offer next to the comparable total lets the estimator explain the difference without rewriting anyone’s bid.
+          We’d give the estimator one closed bid package and compare the flagged exclusions with the allowances they actually approved. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          Our <%= link_to "Las Vegas construction project", case_study_path("construction-management-platform"), class: "ajax" %> connects estimates to subcontracts. Comparing competing offers before award would be an additional step, not something that project already does.
+          Our <%= link_to "Las Vegas construction project", case_study_path("construction-management-platform"), class: "ajax" %> connects estimates to subcontracts. Comparing offers before award would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring three redacted bids for one trade. We’ll compare what each bidder actually included." %>
+  <%= render "home/case_studies/cta", blurb: "Bring three redacted bids for one trade. We’ll compare what each bidder actually included.", invitation_first: true %>
 </div>

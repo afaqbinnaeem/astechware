@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Accounts payable has a carrier invoice for $2,850. The rate confirmation says $2,400. Two extra lines explain the difference, and only one of them has support. This sample checks a payable. It does not bill the shipper, and it does not split the payment.
+          The carrier billed $2,850. The rate confirmation is $2,400, unloading of $150 is backed by receipt U-19, and layover of $300 has no written approval. If the reviewer verifies written dispatch approval for this load and this amount, the full $2,850 can go to accounts payable for review. Otherwise the office requests a corrected bill and the invoice stays held. A driver’s request alone cannot release the hold. This sample does not bill the shipper and does not split the payment.
         </p>
       </div>
     </div>
@@ -28,22 +28,19 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Separate the supported charge from the open one<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d put the rate confirmation beside each extra line and the document that is supposed to support it. The base is $2,400. Unloading of $150 is backed by receipt U-19. Layover of $300 has no written approval. The claim is $2,850. The amount with support is $2,550. The $300 stays open.
-        </p>
-        <p class="large-para mb-0">
-          This sample uses whole-invoice approval, so the export stays on hold until the $300 is supported. A request alone would not approve the layover. A receipt from another load would not qualify. Uploading the same PDF again would not create a second payable. The carrier bill stays separate from anything the brokerage invoices its customer.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Held, unless the layover is approved in writing<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Carrier bill", "Amount", "Support", "Status"],
+              headers: ["Carrier bill", "Amount", "Support", "If the layover is approved", "If it is not"],
               rows: [
-                ["Base, rate confirmation", "$2,400", "Agreed rate", "Supported"],
-                ["Unloading", "$150", "Receipt U-19", "Supported"],
-                ["Layover", "$300", "No written approval", "Open"],
-                ["Invoice total", "$2,850 claimed", "$2,550 supported", "Hold the whole bill"]
+                ["Base, rate confirmation", "$2,400", "Agreed rate", "Included", "Included"],
+                ["Unloading", "$150", "Receipt U-19", "Included", "Included"],
+                ["Layover", "$300", "Written dispatch approval, or none", "Verified for this load and amount", "Unresolved"],
+                ["Invoice", "$2,850 claimed", "$2,550 supported today", "Full $2,850 to accounts payable for review", "Request a corrected bill. Invoice held."]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          A receipt from another load does not qualify. Uploading the same PDF again does not create a second payable. The carrier bill stays separate from anything the brokerage invoices its customer.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +48,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d trace with accounts payable</h2>
         <p class="large-para mb-4">
-          Approving the invoice because most of it matches would hide the line that does not. Holding the whole bill, under this sample policy, keeps accounts payable from paying an extra $300 that nobody approved in writing.
+          We’d review a closed carrier batch alongside the controller and trace each extra charge to the rate agreement, receipt or dispatcher’s approval. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> checks vendor bills against the subcontract before approval. This example applies a related check to freight agreements. It is not a feature that project shipped for carriers.
+          Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> checks vendor bills against the subcontract before approval. This example applies that kind of check to a freight agreement.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring one redacted carrier invoice and its rate confirmation. We’ll separate supported charges from those that need a second look." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one redacted carrier invoice and its rate confirmation. We’ll separate supported charges from those that need a second look.", invitation_first: true %>
 </div>

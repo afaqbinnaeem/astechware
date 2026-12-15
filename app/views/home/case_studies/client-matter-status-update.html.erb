@@ -17,34 +17,34 @@
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
+        <p class="large-para mb-3">
+          Matter M-208 can send one approved sentence. The calendar stays tentative for Thursday at 10 a.m. The case manager still has a task due by 3 p.m. Tuesday. The tracker says “Awaiting form · last updated Friday.” The document log says “Signed copy received Monday 14:06.”
+        </p>
+        <p class="mb-2 fw-semibold">What the recipient would see</p>
         <p class="large-para mb-0">
-          A client calls to ask whether the office received a signed form and confirmed the next meeting. The case manager has the matter record, a signature receipt, a calendar hold and a private note from counsel. A summary of all four would share too much. This sample uses matter M-208. It does not give legal advice, and it does not quote the private note.
+          We received your signed form on Monday. We’re checking the meeting time and will update you by 3 p.m. Tuesday.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="approved-update">
+  <section class="py-5 bg-light-grey flow-lines-section" id="approved-reply">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What the client would see on Tuesday<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d start from the items this recipient is allowed to see on this matter. The signature receipt confirms Monday’s form arrived at 14:06. The calendar still shows Thursday at 10 a.m. as tentative. The matter tracker still says the form was awaited as of Friday. The internal note is marked restricted. The case manager can answer the first question now and own the second.
-        </p>
-        <p class="large-para mb-0">
-          The approved update would read: “We received your signed form on Monday. We’re checking the meeting time and will update you by 3 p.m. Tuesday.” A named owner and a due task sit on that commitment. The message does not say the meeting is confirmed. If access were revoked, the meeting moved after approval, or the draft pulled in another matter for the same client, the release would stay blocked. A stale approval would not go out.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Staff view beside the recipient preview<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Matter M-208", "Staff view", "Approved update"],
+              headers: ["Matter M-208", "Staff", "Recipient preview"],
               rows: [
-                ["Matter tracker", "Awaiting form · last updated Friday", "Not copied forward"],
-                ["Document system", "Signed copy received Monday 14:06", "We received your signed form on Monday"],
-                ["Calendar", "Thursday 10 a.m. · tentative", "We’re checking the meeting time"],
-                ["Internal note", "Restricted · internal only", "Excluded. No contents shown"],
-                ["Next action", "Case manager confirms the time", "Update the client by 3 p.m. Tuesday"]
+                ["Form", "Signed copy received Monday 14:06", "We received your signed form on Monday."],
+                ["Meeting", "Thursday 10 a.m., tentative", "We’re checking the meeting time"],
+                ["Next update", "Case manager by 3 p.m. Tuesday", "and will update you by 3 p.m. Tuesday."],
+                ["Internal note", "Restricted", "Not included"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          Revoked access, a meeting moved after approval, or another matter for the same client blocks the release. An approval that no longer matches the matter does not go out. The private note stays off the preview.
+        </p>
       </div>
     </div>
   </section>
@@ -52,16 +52,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check when access changes</h2>
         <p class="large-para mb-4">
-          Each system answers a different question. A signature receipt confirms delivery. The calendar owner confirms the meeting. The client should see only the facts a responsible person has cleared, and never a note that was marked internal.
+          We’d use two fictional matters with a shared contact and inspect the exact message and attachments each recipient could see after an access change. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps the source note and the approved wording distinct. A recipient-specific status update would be an addition. Serva’s platform does not send one.
+          <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps the office review beside the source notes before an affidavit. An approved client update would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring four blank status fields from your current tools. We’ll map which ones a client can see and who approves them." %>
+  <%= render "home/case_studies/cta", blurb: "Bring four blank status fields from your current tools. We’ll map which ones a client can see and who approves them.", invitation_first: true %>
 </div>

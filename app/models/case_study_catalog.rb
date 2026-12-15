@@ -162,7 +162,7 @@ class CaseStudyCatalog
     },
     "warehouse-unbilled-services" => {
       title: "3PL billing for unbilled warehouse services",
-      description: "A'sTechware: How we'd reconcile handling work against the customer's rate card and the draft bill. Completed tasks are eligible for a draft, not treated as cash.",
+      description: "A'sTechware: How we'd reconcile handling work against the customer's rate card and the draft bill. $1,750 can be drafted today. The last $500 needs a signed request.",
       keywords: "3PL billing, unbilled warehouse services, rate card, case study",
       quote_name: nil
     },

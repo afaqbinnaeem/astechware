@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          It’s Friday afternoon and the owner has an hour for callbacks. The quote register shows 37 estimates sent this month. In the inbox, one homeowner wants a different railing and another has already accepted the revised price. Both still look like open sales opportunities. This sample is not a new lead and not an unpaid invoice.
+          Seven homeowners are due for a follow-up today. Five others are waiting for the estimator to answer a question. Q-104 asks for a price without the stairs. Q-108 is a call on Tuesday. Q-112 is due today. This sample is not a new lead and not an unpaid invoice.
         </p>
       </div>
     </div>
@@ -28,13 +28,7 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Start with the replies that changed the job<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d line each quote up with its latest revision, the contact and the relevant email thread. On deck estimate Q-104, the homeowner asked for a price without the stairs. That question goes to the estimator. A reminder asking for a decision would be premature. The seven groups below are classified once each and sum to 37.
-        </p>
-        <p class="large-para mb-0">
-          The owner’s hour is the seven due for follow-up, not all 37. Five questions stay in a separate queue for estimating. Q-112 would preview “Hi Jo, does the May 6 deck estimate still fit the work you had in mind?” If a reply arrived, the draft would leave the send queue and show who will answer. A reply on a stale version would be reviewed against the current one. Suppressed contacts and a late acceptance would not receive a reminder. There is one draft per quote version and due event. Q-108 is a call on Tuesday, not a chase email today.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">37 quotes, two different queues<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
               headers: ["37 sent quotes", "Count", "What happens next"],
               rows: [
@@ -42,11 +36,14 @@
                 ["Declined", "4", "No sales follow-up"],
                 ["Superseded", "3", "Use the current revision"],
                 ["Expired", "2", "No reminder"],
-                ["Question for estimating", "5", "Estimator, not a chase email"],
+                ["Question for estimating", "5", "Q-104, price without the stairs"],
                 ["Future callback", "4", "Q-108, call Tuesday"],
                 ["Due for follow-up", "7", "Q-112 is due today"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The seven groups are classified once and sum to 37. Q-112 would preview “Hi Jo, does the May 6 deck estimate still fit the work you had in mind?” If a reply arrives, that reminder leaves the send queue and the record shows who will answer. A reply on a stale version is reviewed against the current one. Q-104 stays a price without the stairs, not a different job. Suppressed contacts and a late acceptance do not get a reminder. There is one draft per quote version and due event.
+        </p>
       </div>
     </div>
   </section>
@@ -54,16 +51,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on a Friday list</h2>
         <p class="large-para mb-4">
-          A quiet thread and an unanswered customer question can look identical in a quote register. They need different people to act. The owner calls the seven who are still waiting. The estimator answers the five who already wrote back.
+          We’d compare one Friday’s list with the owner’s choices and check what happens if a homeowner replies just before a reminder is due. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          The <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %> uses a bid inbox and estimate records. Checking outgoing quotes against customer replies would add a separate follow-up step.
+          The <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %> uses a bid inbox and estimate records. Checking outgoing quotes against replies would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring last week’s quote register and two redacted replies. We’ll show which estimates still need a call." %>
+  <%= render "home/case_studies/cta", blurb: "Bring last week’s quote register and two redacted replies. We’ll show which estimates still need a call.", invitation_first: true %>
 </div>

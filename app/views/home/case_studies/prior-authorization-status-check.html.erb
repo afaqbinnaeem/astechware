@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Tomorrow’s visit is on the schedule, and the tracker still says authorization pending. One service line has a matching response. Another is waiting on a document. The scheduler needs the latest status, the missing item and the person who owns it. This sample does not advise on care or coverage, and it does not cancel the visit or promise payment.
+          PA-217 · Tomorrow, 9 a.m. · Review required. S1 is cleared. S2 is waiting on a supporting note, and the authorization desk checks at 4 p.m. local. The visit stays on the schedule for staff review. This sample does not advise on care or coverage, and it does not promise payment. The checkpoint is fictional.
         </p>
       </div>
     </div>
@@ -28,22 +28,17 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Read the response against this visit<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d keep each service line on its own row, tied to the site and date of the appointment. Authorization PA-217 has two lines. S1 is approved, and the response matches this site and date. S2 is waiting for documentation. The overall status stays “Review required” because one line is still open. A named staff member owns the missing item.
-        </p>
-        <p class="large-para mb-0">
-          A response for a different site would be marked “Needs clarification” and would not clear the line. Nothing here cancels tomorrow’s appointment, and nothing here says the payer will pay. The scheduler sees what is approved, what is missing and who follows up.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">PA-217 · Tomorrow, 9 a.m. · Review required<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["PA-217", "Latest response", "What the scheduler sees"],
+              headers: ["Service", "Evidence", "Who acts next"],
               rows: [
-                ["S1", "Approved, matching site and date", "Cleared for this visit"],
-                ["S2", "Waiting for documentation", "Open, with a named owner"],
-                ["Different-site response", "Does not match this visit", "Needs clarification. Does not clear the line"],
-                ["Overall", "Review required", "Visit stays on the schedule"]
+                ["S1", "Approval matches service, site and date", "Scheduler can see S1 is cleared"],
+                ["S2", "Supporting note requested", "Authorization desk checks at 4 p.m. local"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          When the note is received, S2 shows “Submitted · Decision pending” only after that submission is recorded. A response for another site is an alternate outcome for S2, not a third service. It needs clarification and does not clear the line. Staff review a decision that matches the service, site and date before updating S2. Nothing here cancels tomorrow’s visit.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +46,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on a partial approval</h2>
         <p class="large-para mb-4">
-          One pending flag hides which line is done and which document is missing. The scheduler can act on the open line without treating a mismatched response as approval.
+          We’d give the coordinator a sample partial approval followed by a response for another location and check that S2 stays open. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> links an approved note to the chart. Reviewing payer responses against upcoming visits is a separate proposed workflow.
+          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> links an approved note to the chart. Reviewing payer responses against an upcoming visit would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a blank authorization tracker and a fictional status change. We’ll trace what the scheduler needs to see." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a blank authorization tracker and a fictional status change. We’ll trace what the scheduler needs to see.", invitation_first: true %>
 </div>

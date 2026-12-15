@@ -18,32 +18,30 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          A buyer comments on a listing Reel, asks about the same house on Zillow and requests a tour of another property on the brokerage website. Two agents see fresh leads. The buyer has already explained what they need to someone on the team. This sample uses fictional listings and a fictional lead. A question is not a showing.
+          Lead C-81 is already assigned to Jo. A public handle stays unresolved until the buyer confirms it is the same person. Once that is verified, Jo has one contact, three inquiry records, two property interests and two open actions: send the address for L-14 and arrange the requested tour of L-22. A request is not a showing.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="both-homes">
+  <section class="py-5 bg-light-grey flow-lines-section" id="same-buyer">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Keep both homes in the conversation<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d keep the comment attached to the listing. A public handle alone would stay unverified. When the buyer supplies a contact through a permitted private channel, the coordinator can check the suggested match against the existing relationship. At 9:05 an Instagram comment on listing L-14 asks for the address. At 9:16 a Zillow inquiry arrives for L-14. At 9:28 the website requests a tour of L-22. Lead C-81 is already assigned to Jo.
-        </p>
-        <p class="large-para mb-0">
-          Once the buyer confirms the thread and the contact belong together, the record would show 1 contact, 3 inquiry records, 2 property interests, 1 accountable agent and 2 open actions: send the requested information, and arrange the requested tour. Replaying the same portal event would add nothing. A shared family phone would leave the records separate for review. The address question still appears even without a special keyword. Neither request is counted as a showing.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One contact, two open actions<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Sample morning", "Source", "What stays open"],
+              headers: ["Sample morning", "What arrived", "After the buyer confirms"],
               rows: [
-                ["9:05", "Instagram, listing L-14", "Address question, handle unverified until confirmed"],
-                ["9:16", "Zillow, listing L-14", "Same home, separate inquiry record"],
-                ["9:28", "Website, listing L-22", "Tour request, a second property"],
-                ["After confirmation", "Lead C-81, agent Jo", "1 contact, 3 records, 2 homes, 2 open actions"]
+                ["9:05", "Instagram, L-14: Can I get the address?", "Inquiry record, still open"],
+                ["9:16", "Zillow, L-14", "Same interest, not a second contact"],
+                ["9:28", "Website tour request, L-22", "Second property interest, still open"],
+                ["Owner", "C-81 already assigned to Jo", "1 contact, 3 records, 2 interests, 1 agent"],
+                ["Jo’s next step", "Public handle unresolved", "Send the address for L-14 and arrange the requested tour of L-22"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          A shared phone number keeps the records separate for review. Replaying a portal event adds nothing. Jo is not reassigned.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +49,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on a shared phone</h2>
         <p class="large-para mb-4">
-          A person can be interested in two houses at once. Folding every inquiry into the newest listing would hide the address question Jo still owes on the first one.
+          We’d ask a coordinator to review a sample with a shared family phone and two properties, checking for mistaken merges or unanswered questions. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> connects an approved showing with its listing and offer history. This example starts earlier, when several inquiries may belong to the same buyer. InstaShowing did not ship it.
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps an approved showing on the listing. Matching inquiries from several channels would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring three redacted inquiries from different channels. We’ll trace one buyer’s questions without losing a property." %>
+  <%= render "home/case_studies/cta", blurb: "Bring three redacted inquiries from different channels. We’ll trace one buyer’s questions without losing a property.", invitation_first: true %>
 </div>

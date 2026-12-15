@@ -18,34 +18,31 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The intake queue shows 63 inquiries from calls, messages and web forms. Some already have a meeting. Some were answered. A few are past the time the firm said it would call back, and three have no owner. This sample is about the promise to respond. It is not legal advice.
+          At 10:15 the firm has 63 open inquiries. Nine are overdue and three have no owner: 12 callbacks to resolve. IN-31 was due at 10 a.m. An autoresponder went out at 9:08 and a call at 9:45 went unanswered. After a conversation and an agreed next step, 11 remain. A missed call only updates the last attempt. The automatic reply does not close the task.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="one-callback">
+  <section class="py-5 bg-light-grey flow-lines-section" id="one-inquiry">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One inquiry, one outstanding promise<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d attach every channel to one intake owner and one callback task. Of the 63, 24 are booked, 12 were reached, 8 are awaiting information, 7 are closed, 9 are overdue and 3 are unassigned. Inquiry IN-31 was due at 10 a.m. An autoresponder went out at 9:08. An unanswered call landed at 9:45. It is now 10:15, so the task is overdue. The autoresponder does not close it. Three events on IN-31 stay one task.
-        </p>
-        <p class="large-para mb-0">
-          When staff mark “reached the caller,” overdue would move from 9 to 8 and reached from 12 to 13. Unassigned stays 3. The set stays 63. Nobody is reassigned just because the clock passed.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">63 inquiries, then one agreed next step<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["63 sample inquiries", "Now", "After staff reached the caller"],
+              headers: ["63 inquiries at 10:15", "Before IN-31", "After an agreed next step"],
               rows: [
                 ["Booked", "24", "24"],
-                ["Reached", "12", "13"],
+                ["Reached, next step agreed", "12", "13"],
                 ["Awaiting information", "8", "8"],
                 ["Closed", "7", "7"],
                 ["Overdue", "9", "8"],
                 ["Unassigned", "3", "3"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The form, the autoresponder and the unanswered call are three events on one inquiry, so the count stays 63. Nine overdue plus three unassigned is 12. After IN-31, eight overdue plus three unassigned is 11. Reaching someone without a next step does not clear the task. A duplicate form adds an event, not a second task.
+        </p>
       </div>
     </div>
   </section>
@@ -53,16 +50,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d compare with the callback log</h2>
         <p class="large-para mb-4">
-          A form, a missed call and an automatic reply can all belong to the same person. Counting each event as a new inquiry hides the one callback the firm still owes, and it hides the three inquiries that have no owner at all.
+          We’d compare a week of anonymized events with the supervisor’s callback log and look for promises closed by an automatic reply. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "ajax" %> organizes emailed instructions and keeps office review separate from the field note. A callback queue at the front of intake is proposed. Serva did not buy it.
+          <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> takes an emailed job and puts it on a dispatch board. A callback queue for new inquiries would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a fictional inquiry from two channels and your callback policy. We’ll trace who owns the next response." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a fictional inquiry from two channels and your callback policy. We’ll trace who owns the next response.", invitation_first: true %>
 </div>

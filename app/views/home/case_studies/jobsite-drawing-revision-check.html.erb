@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The hallway lights are in the van. Inside Lot 18, the electrician opens a screenshot saved on Monday. It shows fixture L2. The project team released L4 on Wednesday, but the box on the floor still says L2. This sample is about the last few minutes before installation, not a purchase-order revision and not site access.
+          In Lot 18, Hall H2, the box on the floor says L2. The released plan says L4. Hold the installation until the superintendent confirms the replacement. An offline copy shows its last sync and “Current release unverified.”
         </p>
       </div>
     </div>
@@ -28,23 +28,20 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What a scan at the doorway would show<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d give Hall H2 a stable room code. After sign-in, scanning it would open the released lighting schedule for this lot and room. The scan would identify the room only. It would not carry a credential or a live access code. The foreman could check the box label against the approved model, flag the mismatch and ask the superintendent for the correct material before anyone installs it.
-        </p>
-        <p class="large-para mb-0">
-          The record would show two fixtures. Monday’s cached revision 4 is L2. Wednesday’s released revision 5 is L4. Draft revision 6 stays withheld and never appears as approved. The box on the floor says L2, so the check reads “L2 on site · L4 required · hold for superintendent.” A later photo of a replacement box marked L4 would show “Photo received · awaiting verification.” A supervisor signs off separately. A photo alone would not close the issue. If the device last synced on revision 4, the screen would say “Current release unverified.” Acknowledging revision 4 would not clear revision 5.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">L2 on the floor, L4 on the release<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Lot 18 · Hall H2", "What the crew has", "What the office released"],
+              headers: ["Lot 18 · Hall H2", "Illustrative entry", "What the crew sees"],
               rows: [
-                ["Cached Monday, rev 4", "Fixture L2", "Superseded"],
-                ["Released Wednesday, rev 5", "Not on the device yet", "Fixture L4"],
-                ["Draft rev 6", "Withheld", "Not approved"],
-                ["Box on the floor", "Label L2", "Hold for the superintendent"],
-                ["Replacement photo", "Box marked L4", "Awaiting verification"]
+                ["Release", "Wednesday, rev 5", "Fixture L4. Draft rev 6 stays withheld."],
+                ["Trade acknowledgment", "Cached Monday, rev 4", "Last sync is rev 4. Current release unverified."],
+                ["Box on the floor", "Label L2", "L2 on site · L4 required · hold"],
+                ["Replacement photo", "Box marked L4", "Pending until the supervisor confirms it"],
+                ["Supervisor verification", "Not recorded", "The photo does not close the issue"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          Acknowledging revision 4 does not clear revision 5. A photo of the replacement box does not close the issue.
+        </p>
       </div>
     </div>
   </section>
@@ -52,16 +49,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check on site</h2>
         <p class="large-para mb-4">
-          The same label stays on the wall when the design changes. Knowing which plan a crew opened helps the superintendent work out whether the issue came from the drawing, the delivery or the installation.
+          We’d walk one room with the foreman, disconnect the test device and check whether the crew can spot an out-of-date plan before installation. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          The <%= link_to "Las Vegas project", case_study_path("construction-management-platform"), class: "ajax" %> uses a site QR so a sub can see the lockbox code, site details and contacts. Room-level revisions and installation checks would extend that idea. They are not part of that build.
+          The <%= link_to "Las Vegas project", case_study_path("construction-management-platform"), class: "ajax" %> uses a site QR for the lockbox, site details and contacts. A room-level revision check would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Show us a room schedule and a change that arrived after materials were delivered. We’ll map what the crew should see." %>
+  <%= render "home/case_studies/cta", blurb: "Show us a room schedule and a change that arrived after materials were delivered. We’ll map what the crew should see.", invitation_first: true %>
 </div>

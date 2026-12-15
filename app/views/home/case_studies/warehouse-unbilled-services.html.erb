@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The warehouse finished a busy month. Relabel, repack, returns and special handling are in the activity export. The draft invoice shows storage and outbound orders, and the extra tasks are not on it. This sample is a billing reconciliation, not a pick path and not a claim that the money has already been collected.
+          The warehouse recorded $2,250 in extra work. Billing can put $1,750 on the draft today. The last $500 needs a signed request. Payment is still unknown. A signed request releases that same $500 once.
         </p>
       </div>
     </div>
@@ -28,23 +28,28 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Match each task to the rate card<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d match each completed task to the customer’s rate card and the work request that authorized it. Relabel is 600 tasks at $0.75, which is $450. Repack is 300 at $2, which is $600. Returns are 200 at $3.50, which is $700. Special handling is 100 at $5, which is $500. That is 1,200 tasks and $2,250.
-        </p>
-        <p class="large-para mb-0">
-          Before work request WH-28 is signed, $1,750 is ready to draft and the $500 of special handling waits on evidence. A bundled repack would remove the $600. Importing the same export again would add $0. A task with no rate would stay unpriced. The $2,250 is eligible for a draft invoice. It is not recovered cash.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">1,200 tasks at listed rates<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Sample month", "Tasks", "Rate", "Amount"],
+              headers: ["Task", "Count", "Rate", "Amount"],
               rows: [
                 ["Relabel", "600", "$0.75", "$450"],
                 ["Repack", "300", "$2.00", "$600"],
                 ["Returns", "200", "$3.50", "$700"],
                 ["Special handling", "100", "$5.00", "$500"],
-                ["Before WH-28 is signed", "1,200", "Ready $1,750 · evidence hold $500", "$2,250 draft, not cash"]
+                ["Total", "1,200 tasks", "Listed rates", "$2,250"]
               ],
               emphasize_last: true %>
+        <h3 class="h5 mt-5 mb-3">When the $500 can join the draft</h3>
+        <%= render "home/case_studies/sample_record",
+              headers: ["Evidence for special handling", "Ready for a draft", "Held", "Total at listed rates"],
+              rows: [
+                ["WH-28 still unsigned", "$1,750", "$500", "$2,250"],
+                ["Signed WH-28 verified by billing", "$2,250", "$0", "$2,250"]
+              ],
+              emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The listed total stays $2,250 either way. Before billing verifies the signature, $1,750 can go on a draft and $500 stays held. After that verification, the same $2,250 is ready for a draft and nothing in this sample is held. The draft is not cash collected. Importing the same export again would add $0. A task with no rate would stay unpriced.
+        </p>
       </div>
     </div>
   </section>
@@ -52,16 +57,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check with the controller</h2>
         <p class="large-para mb-4">
-          A completed task and a billable task are not the same record. The activity export says the work happened. The rate card and the signed request say whether it can go on a draft. Billing still decides when to send it.
+          We’d compare one closed month with the controller’s invoices and credits to see which missing charges the contract actually supports. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connects a completed stop with the invoice that bills it. A warehouse ledger and customer rate cards would be new. They are not part of that build.
+          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connects a completed stop with the invoice that bills it. A warehouse rate card would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a redacted rate card, an activity export and a draft bill for the same month. We’ll trace one charge." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a redacted rate card, an activity export and a draft bill for the same month. We’ll trace one charge.", invitation_first: true %>
 </div>

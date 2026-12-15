@@ -18,32 +18,28 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The tenant says the leak is fixed. The vendor sends a completion photo and a $1,200 invoice. The property manager remembers approval for $450. The owner wants to know who agreed to the other $750 before it appears on the statement. This sample uses whole-bill approval. A photo does not approve the extra work.
+          Work order WO-782 at fictional Cedar 4B started as a valve repair, approved at $450. Revision 2 is a pipe replacement. Invoice INV-62 is $1,200. The extra $750 is under review, and the whole $1,200 stays held. If the owner later approves revision 2, the record keeps the actual later approval time and the prior gap, and the reconciled bill goes to accounts payable for review. Without that approval, the office requests a corrected invoice. Nothing is backdated.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="revision">
+  <section class="py-5 bg-light-grey flow-lines-section" id="held">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Follow the work order past the repair<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d put the original estimate, the approved scope, the extra work request and the final bill together. Work order WO-782 is at fictional property Cedar 4B. The valve repair was approved at $450. Revision 2 proposed $750 more for pipe behind the wall. Invoice INV-62 is $1,200. The difference is $750. The vendor found the damaged pipe and sent a new estimate. The manager forwarded it. The record shows no owner decision on that revision.
-        </p>
-        <p class="large-para mb-0">
-          The labels would read “Repair complete,” “$450 supported by approval,” “$750 needs review” and “Invoice held.” Sent and viewed timestamps are not approval. A forwarded email, an opened estimate, a completion photo and a payment reserve would not release the bill. A duplicate of INV-62 could not post twice. If the authorized owner later ratifies the extra scope, the record would keep that later time and the gap before it. The manager could then release the reconciled bill for accounts payable review, or request a corrected invoice. The approval is not backdated.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">$450 approved, $1,200 held<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["WO-782 · Cedar 4B", "Amount", "Decision"],
+              headers: ["WO-782 · Cedar 4B", "Approved now", "If revision 2 is approved later", "If it is not"],
               rows: [
-                ["Valve repair, original approval", "$450", "Supported"],
-                ["Pipe replacement, revision 2", "$750", "Sent and viewed. No owner decision"],
-                ["Invoice INV-62", "$1,200", "Held. $1,200 − $450 = $750 open"],
-                ["Completion photo", "Attached", "Shows the repair. Does not approve the extra"]
+                ["Original valve repair", "$450", "$450, kept with its own time", "$450"],
+                ["Revision 2, pipe replacement", "$0", "Later approval, gap preserved", "Still unapproved"],
+                ["INV-62", "$1,200 held", "Reconciled bill to accounts payable for review", "Request a corrected invoice"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          $1,200 minus $450 is $750, and that gap is what still needs an owner decision. Viewing, forwarding, opening, a photo or a payment reserve is not approval. A duplicate of INV-62 cannot post twice.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +47,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d reconstruct with accounts payable</h2>
         <p class="large-para mb-4">
-          The tenant can confirm the repair. The owner can confirm the spending. Closing the work order because the leak is fixed would hide the $750 nobody approved.
+          We’d reconstruct one completed repair in timestamp order with accounts payable and confirm how much was authorized each time the scope changed. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> checks vendor bills against subcontract balances. A property manager would need a separate record of owner authority and changes to the repair scope. That record is not part of the construction build.
+          Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> warns when a vendor bill would pass the subcontract balance. This example applies that kind of check to a maintenance approval.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring one redacted work order, the approved estimate and its final invoice. We’ll trace the difference." %>
+  <%= render "home/case_studies/cta", blurb: "Bring one redacted work order, the approved estimate and its final invoice. We’ll trace the difference.", invitation_first: true %>
 </div>

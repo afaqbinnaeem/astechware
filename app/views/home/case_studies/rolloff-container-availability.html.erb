@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          Dispatch promised a 20-yard container for a morning delivery. The calendar shows one free. The driver who was supposed to pick it up yesterday says it is still on the customer’s site. This sample follows one container through the return trip. It is not a weight charge.
+          A contractor wants a 20-yard dumpster by 10 a.m. At 8:10 the driver reports a locked gate at yesterday’s job. The container dispatch expected back at eight is still there. Nothing has been promised yet.
         </p>
       </div>
     </div>
@@ -28,21 +28,18 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Check the box, the trip and the next promise<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d look at the container, the return that is supposed to free it, and the delivery that depends on it. At 9:20 the pickup is still outstanding. Loading takes 15 minutes and the trip back takes 40, so the earliest this unit could be empty at the yard is 10:15. A promise that needs it sooner would stay open.
-        </p>
-        <p class="large-para mb-0">
-          In this sample, R-12 is blocked on site, R-18 is reserved until noon and R-27 is empty at the north yard. A second dispatcher cannot reserve R-27 for an overlapping window. An older pickup record cannot erase a later blocked status. The morning delivery stays unpromised until a free container and a return that actually lands in time are both on the record.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">What dispatch can offer at 8:15<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["20-yard sample", "Status", "What dispatch can promise"],
+              headers: ["Container at 8:15", "Latest evidence", "Dispatcher’s decision"],
               rows: [
-                ["R-12", "Blocked on site · pickup still open at 9:20", "Not free. Earliest empty at yard 10:15"],
-                ["R-18", "Reserved until noon", "Not available this morning"],
-                ["R-27", "Empty at the north yard", "One reservation. No overlapping hold"]
+                ["R-12", "Blocked at the previous site", "Return time unknown. Leave it out of the plan."],
+                ["R-18", "Reserved until noon", "Keep the other customer’s reservation."],
+                ["R-27", "Empty at the north yard", "A compatible truck is free at 9:20. Offer a 10:15 arrival."]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          Truck free at 9:20 + 15 minutes loading + 40 minutes to the new job = 10:15, 15 minutes later than requested. Only R-27’s outbound trip supports that time. Dispatch can offer 10:15. If the contractor accepts, the dispatcher checks availability again and reserves R-27 and the truck together. If that slot is gone, the request stays open. A second dispatcher cannot reserve R-27 for an overlapping window. An older pickup record cannot erase a later blocked status. There is no pickup time for R-12.
+        </p>
       </div>
     </div>
   </section>
@@ -50,16 +47,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d replay with dispatch</h2>
         <p class="large-para mb-4">
-          A calendar slot describes a size. A container is a specific box that can be blocked, reserved or empty. Dispatch needs the box and the trip that returns it before the office tells a customer the delivery is set.
+          We’d replay yesterday’s route changes in the order dispatch received them and ask which drops the team could safely promise at each point. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> keeps booking calendars, dispatch and driver updates on the same stop. A serialized roll-off fleet would extend that. It is not what that project shipped.
+          <%= link_to "Shoreline Waste", case_study_path("shoreline-waste-logistics"), class: "ajax" %> connects bookings, dispatch and driver updates. Here we’d also track each container by its own ID.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring tomorrow’s drop list and one delayed pickup. We’ll trace which commitments depend on that container." %>
+  <%= render "home/case_studies/cta", blurb: "Bring tomorrow’s drop list and one delayed pickup. We’ll trace which commitments depend on that container.", invitation_first: true %>
 </div>

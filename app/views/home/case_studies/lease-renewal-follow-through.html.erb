@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The occupancy report treats Unit 304 as likely to renew. The resident has not received a proposal. The property manager finds a draft in one system, an owner approval in email and no delivery record. The dashboard has been showing progress for the wrong version. Ninety days is only this sample’s internal checkpoint. It is not a legal notice period, and silence is not acceptance.
+          On July 2, 2026 the team is reviewing 12 leases. Unit 304’s current term ends September 30. Draft v1 was approved with a start of September 30, one day too early. Draft v2 starts October 1 and still needs the owner. Nothing has been sent. Ninety days is only this sample’s internal checkpoint.
         </p>
       </div>
     </div>
@@ -28,22 +28,23 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Trace the terms through to delivery<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d put the current lease, the proposed term and the owner’s decision beside the outgoing offer. At the July 2, 2026 checkpoint the team is reviewing 12 leases: 3 need owner review, 2 are approved but unsent, 1 failed delivery, 3 are delivered and awaiting reply, 2 are accepted and awaiting signatures, and 1 is fully executed for a future term. Unit 304 is in the first group. Its current term runs through September 30. Draft v1 was approved with a start of September 30. Draft v2 corrects the start to October 1. V1’s approval does not cover v2. Nothing has been delivered, and the current lease is unchanged.
-        </p>
-        <p class="large-para mb-0">
-          If the owner approves the revised terms, the first three groups move from 3, 2 and 1 to 2, 3 and 1. A failed delivery then moves them to 2, 2 and 2. The cohort stays 12. A task goes to the coordinator to verify the authorized delivery method. A later successful path would still need acknowledgment, every required signature and activation on the approved start date. One signer cannot finish a multi-signer lease. A future term cannot change current rent early. Replaying a confirmation would not create another lease. Only the fully executed agreement belongs in the confirmed future-term count.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Twelve leases, including the failed send<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["12 leases at July 2", "Start", "After revised approval", "After a failed send"],
+              headers: ["July 2, 2026 review", "Start", "Owner approves v2", "Delivery fails"],
               rows: [
-                ["Need owner review", "3", "2", "2"],
-                ["Approved but unsent", "2", "3", "2"],
+                ["Unit 304", "V2 starts Oct 1. Owner review due.", "V2 approved, awaiting send", "Approved, delivery failed. Coordinator checks delivery method."],
+                ["Needs owner review", "3", "2", "2"],
+                ["Approved and unsent", "2", "3", "2"],
                 ["Failed delivery", "1", "1", "2"],
-                ["Unit 304", "V2 start October 1, not sent", "Needs a fresh approval", "Still not delivered"]
+                ["Delivered, awaiting response", "3", "3", "3"],
+                ["Accepted, awaiting signatures", "2", "2", "2"],
+                ["Fully executed for a future term", "1", "1", "1"],
+                ["Total leases", "12", "12", "12"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The prior approval covered v1 only. Approving v2 moves Unit 304 into “approved and unsent.” The failed delivery is a later event, not a second approval. A separate successful path, not this failed send, would still need receipt, acceptance, every required signature and activation on October 1. Those are different events. Silence is not acceptance. One signer cannot finish a lease that needs more than one. Current rent does not change before the new term starts. Replaying a confirmation does not create another lease. Only the fully executed agreement is in the future-term count.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +52,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d compare with signed leases</h2>
         <p class="large-para mb-4">
-          The owner needs an occupancy forecast that matches what was actually sent and signed. A prepared offer is useful work. Under this sample policy, only an executed agreement belongs in the confirmed future-term count.
+          We’d compare the manager’s renewal count with signed agreements and look for offers counted as complete while delivery or signatures were still outstanding. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps offer versions and signatures connected on a listing. This lease example adds owner review, delivery and future-term activation. It is not that offer ledger.
+          <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps offer versions and signatures on a listing. Owner review, delivery and a future lease term would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a blank renewal checklist and sample lease dates. We’ll trace which step can leave a resident waiting." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a blank renewal checklist and sample lease dates. We’ll trace which step can leave a resident waiting.", invitation_first: true %>
 </div>

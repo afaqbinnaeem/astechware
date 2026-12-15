@@ -18,7 +18,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          A 40-minute visit cancels for tomorrow morning. Three people on the waitlist want something sooner, and each already holds a later appointment. Offering the open time should not leave anyone with no visit if the offer expires. This sample does not send messages or run a live timer.
+          W-13 has opted in and fits the opening. An acceptance at 4:19 moves the visit and releases June 24 only after that success. Opening the same offer at 4:26 leaves June 24 in place. If the office changes the opening while W-13 is deciding, the slot is rechecked and June 24 stays until the new booking is confirmed. This sample does not send messages or run a live timer.
         </p>
       </div>
     </div>
@@ -28,19 +28,13 @@
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Hold the new time without dropping the old one<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d offer the open slot only to someone it actually fits, and we would keep their existing booking until the move succeeds. The opening is June 10, 10:00–10:40 a.m., North, provider K, room 2. The offer opens June 9 at 4:15 p.m. and is held for 10 minutes, so it expires at 4:25. W-11 needs 60 minutes. W-12 can only be seen at South. W-13 fits.
-        </p>
-        <p class="large-para mb-0">
-          If W-13 accepts at 4:19, the new visit is booked and the June 24, 2 p.m. appointment is released only after that success. If the same offer is opened at 4:26, it has expired and the June 24 visit stays. The patient is not left between two calendars.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Three ways the 4:15 offer can end<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["June 9 offer for June 10", "Accept at 4:19", "Opened at 4:26"],
+              headers: ["June 9 offer", "Accept at 4:19", "Opened at 4:26", "Opening changes while deciding"],
               rows: [
-                ["Slot", "North, provider K, room 2, 10:00–10:40", "Same slot, offer expired at 4:25"],
-                ["Who fits", "W-13. W-11 needs 60 min. W-12 is South only.", "No new hold"],
-                ["Existing visit", "June 24, 2 p.m. released after the move", "June 24, 2 p.m. stays"]
+                ["Slot", "June 10, 10:00–10:40, North, provider K, room 2. Held until 4:25.", "Expired at 4:25", "Recheck the new opening"],
+                ["Who fits", "W-13 opted in. W-11 needs 60 minutes. W-12 is South only.", "No new hold", "W-13’s opt-in stays visible"],
+                ["June 24, 2 p.m.", "Released only after the move succeeds", "Stays", "Stays until the new booking is confirmed"]
               ],
               emphasize_last: true %>
       </div>
@@ -50,16 +44,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check when two people accept</h2>
         <p class="large-para mb-4">
-          An earlier opening is useful only if the person can use that length of time, at that site, with that provider. Releasing the later visit first would punish someone whose offer simply expired.
+          We’d simulate two people accepting the same opening while the calendar is slow and make sure neither loses their original visit by mistake. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> settles concurrent attempts to book one time so only one can succeed. Protecting an existing booking during a waitlist move would extend that.
+          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> settles concurrent attempts to book one time so only one can succeed. Protecting an existing booking during a waitlist move would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring your waitlist rules and one fictional cancellation. We’ll work through an offer that expires mid-booking." %>
+  <%= render "home/case_studies/cta", blurb: "Bring your waitlist rules and one fictional cancellation. We’ll work through an offer that expires mid-booking.", invitation_first: true %>
 </div>

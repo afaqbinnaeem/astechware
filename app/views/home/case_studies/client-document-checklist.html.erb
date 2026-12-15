@@ -18,32 +18,30 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-0">
-          The client folder has 42 files. The checklist still has three open items, and a reminder drafted yesterday would ask for something the reviewer has since accepted. This sample uses an invented matter. It does not say a file is legally ready, and it does not set a deadline.
+          Three checklist items are still open. R14 is missing the reverse side for Member B. R15 needs a clearer copy of Member A’s blurred page. R16 might belong to Member B or Member C. Forty-two files arrived: 30 usable, eight duplicates and four unreadable. After the reviewer confirms R16 belongs to Member B and accepts it, 14 items are accepted and only R14 and R15 stay open. The file count stays 42. Nothing here is called ready for filing, and there is no deadline.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section" id="two-counts">
+  <section class="py-5 bg-light-grey flow-lines-section" id="checklist">
     <%= render "shared/flow_lines_background", tone: "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Count the files and the requests separately<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
-        <p class="large-para mb-4">
-          We’d keep two counts. The 42 uploads are 30 usable source files, 8 duplicate copies and 4 unreadable files. A matching copy is flagged. The original stays. File names are suggestions. The reviewer decides whether a file is enough. One PDF can support more than one checklist item.
-        </p>
-        <p class="large-para mb-0">
-          The checklist has 16 items: 13 accepted, 1 absent, 1 that needs a clearer copy and 1 whose owner is uncertain. Those last three are the open requests. When the reviewer assigns item R16 to member B, accepted moves from 13 to 14. R14 and R15 remain open. The file count stays 42. Replacing a page keeps both versions and reopens only the items that page affected. A reminder cannot ask again for an item accepted after the draft was created.
-        </p>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">42 files, 16 checklist items<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <%= render "home/case_studies/sample_record",
-              headers: ["Sample matter", "Before", "After R16 is assigned"],
+              headers: ["Sample packet", "Before R16 is accepted", "After R16 is accepted"],
               rows: [
-                ["Uploaded files", "42 = 30 usable + 8 copies + 4 unreadable", "42. Originals kept"],
-                ["Checklist items", "16", "16"],
-                ["Accepted by staff", "13", "14"],
-                ["Still open", "R14, R15, R16", "R14 and R15"]
+                ["Files", "42 · 30 usable, 8 duplicates, 4 unreadable", "42"],
+                ["Accepted items", "13", "14"],
+                ["Absent", "1 · R14, reverse of Member B", "1 · R14"],
+                ["Clearer copy", "1 · R15, Member A, page 3", "1 · R15"],
+                ["Uncertain owner", "1 · R16, Member B or Member C", "0 · reviewer assigned it to Member B"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The draft request would read: “Please upload the reverse side for Member B and a clearer copy of Member A’s blurred page.” One PDF can support more than one item. Replacing a page keeps both versions and reopens only the items that page affects. A reminder cannot ask again for an item accepted after the draft was created. The two counts stay separate: 42 files and 16 checklist items.
+        </p>
       </div>
     </div>
   </section>
@@ -51,16 +49,16 @@
   <section class="py-5 bg-white" id="why">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
-        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Why we’d design it this way</h2>
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check in a sample folder</h2>
         <p class="large-para mb-4">
-          A full folder can still miss the one item the checklist asked for. Asking by file count produces a vague chase. Asking for the two items still open produces a short request the client can answer.
+          We’d compare the draft request with a paralegal’s review of a fictional folder that includes similar names and duplicate scans. That check is a proposal. It is not a result from a past rollout.
         </p>
         <p class="large-para mb-0">
-          <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps the server’s raw note beside the wording the office may accept. Here a reviewer would map a client’s uploads to a matter checklist. That mapping is proposed, not part of Serva’s platform.
+          <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps source notes beside the office review. A client document checklist would be a further step.
         </p>
       </div>
     </div>
   </section>
 
-  <%= render "home/case_studies/cta", blurb: "Bring a blank checklist and fictional file names. We’ll turn a confusing folder into a short request." %>
+  <%= render "home/case_studies/cta", blurb: "Bring a blank checklist and fictional file names. We’ll turn a confusing folder into a short request.", invitation_first: true %>
 </div>
