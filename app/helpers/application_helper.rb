@@ -197,7 +197,7 @@ module ApplicationHelper
         keywords: "affidavit of service automation, proof of service template, affidavit of service software, e-sign affidavit of service, process server affidavit generator",
         category: "Legal & process serving",
         category_slug: "legal",
-        excerpt_short: "How affidavit of service automation works: job data, attempts, GPS and photos fill a court-ready template, and a person still checks every line.",
+        excerpt_short: "How affidavit of service automation works: job data, attempts, GPS and photos fill a draft, and a person still checks every line.",
         excerpt_long: "An affidavit of service is often the slowest part of a serve. Someone copies job details, attempt dates and notes into a court form, formats it and chases a signature. All of that information already exists in your system. Affidavit of service automation puts it in the right template so the server only has to review and sign.",
         read_time: "5 min",
         date: "12 Jan 2026", date_iso: "2026-01-12",

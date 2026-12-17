@@ -48,7 +48,7 @@
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
           Split payouts, earned wage access and processor migrations, built around a ledger that reconciles itself.
         </p>
-        <%= link_to "Book a 30-min call", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+        <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-lg rounded-pill px-5" %>
       </div>
     </div>
   </div>
@@ -194,7 +194,7 @@
             <% if route_helper_defined?(:hire_dedicated_developers_path) %>
               <%= link_to "Hire an engineer", hire_dedicated_developers_path, class: "service-card-link ajax" %>
             <% else %>
-              <%= link_to "Book a 30-min call", contact_path, class: "service-card-link ajax" %>
+              <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "service-card-link" %>
             <% end %>
           </div>
         </div>
@@ -232,7 +232,7 @@
   <%= render "shared/hire_cta" %>
   <section class="py-5 bg-white">
     <div class="container text-center">
-      <%= link_to "Book a 30-min call →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+      <%= link_to "Discuss a project →", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
     </div>
   </section>
 
