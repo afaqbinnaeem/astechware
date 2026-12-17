@@ -7,7 +7,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Custom Healthcare Software & EHR Integration",
-    description: "Explore custom healthcare software for booking and clinical notes, with athenahealth integration over FHIR and provider review before chart updates.",
+    description: "Plan an EHR connection for a healthcare product, from appointment status to provider-approved notes. Explore a working athenahealth integration.",
     keywords: "healthcare software development, FHIR EHR integration, HIPAA-ready healthcare software, SMART on FHIR, clinic booking software, AI visit notes"
   ) %>
   <script type="application/ld+json">
@@ -18,7 +18,7 @@
     "url" => industry_healthcare_url,
     "description" => "Explore custom healthcare software for booking and clinical notes, with athenahealth integration over FHIR and provider review before chart updates.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
-    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "areaServed" => ["United States", "Canada", "United Kingdom", "Australia", "Germany"],
     "serviceType" => "Healthcare Software & EHR Integration",
     "category" => "Healthcare Technology"
   }.to_json) %>
@@ -46,9 +46,12 @@
           Healthcare software and EHR integration
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
-          We connect booking and visit notes to the EHR your team uses. In the athenahealth project, a provider reviewed each draft before it entered the chart.
+          Which system is allowed to update the appointment? Who can approve a note? We start by mapping the records your product needs to read and write, then checking which operations the EHR permits.
         </p>
-        <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-lg rounded-pill px-5" %>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <%= link_to "I run a clinic", industry_private_clinics_path, class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "I need an EHR connection", integration_path("fhir-ehr"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
       </div>
     </div>
   </div>
@@ -66,14 +69,16 @@
       <div class="row g-4 mb-4">
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Clinic owners who need booking</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Keep the patient system you already use. Online and phone booking follow the same rules, reminders go out, and the schedule the front desk sees matches the chart.</p>
+            <h3 class="h6 mb-2">I run a clinic</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Keep the patient system you already use. Online and phone booking follow the same rules, reminders go out, and the schedule the front desk sees matches the chart.</p>
+            <p class="mb-0 small"><%= link_to "Clinic booking and visit notes", industry_private_clinics_path, class: "service-card-link ajax" %></p>
           </div>
         </div>
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Healthtech teams who need an EHR connection</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Connect your product over FHIR (or HL7 where required), confirm write access with the vendor first, and keep clinical drafts out of the chart until a provider approves them.</p>
+            <h3 class="h6 mb-2">I need an EHR connection</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Map which records your product may read and write. Confirm permissions with the EHR before development. We do not make broad regulatory or vendor guarantees.</p>
+            <p class="mb-0 small"><%= link_to "FHIR and athenahealth integration", integration_path("fhir-ehr"), class: "service-card-link ajax" %></p>
           </div>
         </div>
       </div>

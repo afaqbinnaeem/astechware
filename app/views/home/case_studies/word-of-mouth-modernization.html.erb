@@ -20,6 +20,20 @@
             built: "An incremental modernization with safe routing between the old and new systems.",
             result: "Incremental cutovers with safe routing and rollback paths." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "When a team can return a route to the earlier application",
+            caption: "Staged cutover with a named rollback owner.",
+            client_note: "Client project · Word of Mouth",
+            sample_note: "Cutover pattern",
+            rows: [
+              ["First move", "The public browse route serves from the new stack."],
+              ["Still on earlier app", "Account and checkout remain on the earlier PHP application."],
+              ["Trigger", "Error rate or latency for that route crosses the agreed threshold."],
+              ["Decision", "The person on call switches traffic back to the earlier application."]
+            ],
+            decision: "Rollback is a named decision, not an automatic claim about uptime." %>
+
+
   <section class="py-5 bg-white" id="routing-stages">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">

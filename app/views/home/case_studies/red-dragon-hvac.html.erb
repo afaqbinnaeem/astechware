@@ -20,6 +20,20 @@
             built: "The technician texts a photo. The office receives a draft.",
             result: "A manager approves the draft before it is published." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "Why a manager rejects a photo before publication",
+            caption: "Job-photo draft with manager review.",
+            client_note: "Client project · Red Dragon HVAC",
+            sample_note: "Sample draft",
+            rows: [
+              ["Field photo", "The technician texts a job photo."],
+              ["Draft", "The office receives a draft caption for review."],
+              ["Reject path", "A photo that still shows a plate or house number is held."],
+              ["Decision", "The manager asks for a clean photo before anything publishes."]
+            ],
+            decision: "Publishing stays with a manager because the post goes out under the company’s name." %>
+
+
   <section class="py-5 bg-white" id="before-after">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">

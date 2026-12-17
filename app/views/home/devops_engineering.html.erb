@@ -1,5 +1,5 @@
 <% devops_faqs = [
-     { q: "Whose cloud account is it?", a: "Yours, from day one." },
+     { q: "Whose cloud account is it?", a: "Yours. We use cloud infrastructure your company controls." },
      { q: "Do you do penetration testing?", a: "We do a security review and hardening pass before launch. For a formal penetration test, we recommend a specialist firm." }
    ] %>
 <% content_for :head do %>
@@ -16,7 +16,7 @@
     "url" => devops_engineering_url,
     "description" => "Cloud setup, deployments, monitoring and security reviews, so releases are routine and problems show up before customers notice.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
-    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "areaServed" => ["United States", "Canada", "United Kingdom", "Australia", "Germany"],
     "serviceType" => "DevOps and Cloud"
   }.to_json) %>
   </script>

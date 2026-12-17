@@ -8,7 +8,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Custom Process Server Software Development",
-    description: "See how Serva Legal turns emailed instructions into dispatch, GPS evidence, reviewed affidavits and invoices for a Canadian process serving team.",
+    description: "Explore custom software for process serving firms. Follow an emailed instruction through dispatch, field evidence, affidavit review and invoicing at Serva Legal.",
     keywords: "process serving software, legal service companies software, legal operations software, GPS proof of service, affidavit software, process server invoicing"
   ) %>
   <script type="application/ld+json">
@@ -19,7 +19,7 @@
     "url" => industry_legal_url,
     "description" => "A'sTechware builds software for process servers: requests from email and PDFs, GPS proof, affidavits and invoices, checked by your team.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
-    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "areaServed" => ["United States", "Canada", "United Kingdom", "Australia", "Germany"],
     "serviceType" => "Legal Services Software",
     "category" => "Legal Technology"
   }.to_json) %>
@@ -44,16 +44,14 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software for process servers and legal service companies
+          Custom software for process serving firms
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
-          Start with the instruction your office already receives. Intake stays beside the original document. Dispatch sends the server out, and the affidavit and invoice come from the notes your team has reviewed.
+          When an instruction arrives by email, your office needs the right address, the next deadline and a person responsible for dispatch. A’sTechware built a system for Serva Legal in Canada that keeps the original request alongside the work that follows.
         </p>
         <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-            Book a 30-min call
-          </a>
-          <%= link_to "Follow one instruction through Serva Legal", case_study_path("serva-legal-process-serving"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+          <%= link_to "Follow an instruction through Serva Legal", case_study_path("serva-legal-process-serving"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
         </div>
       </div>
     </div>
@@ -66,33 +64,27 @@
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Problems we solve</h2>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Buying questions</h2>
         </div>
       </div>
       <div class="row g-4">
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">The first to confirm gets the serve</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">When an instruction arrives by email, the office needs to confirm receipt before the server heads out.</p>
+            <h3 class="h6 mb-2">Can we move open files without losing the next deadline?</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Start with a small set of open files. Compare each owner, attachment and next action. Leave an unmatched file on the review list until someone resolves it.</p>
           </div>
         </div>
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Requests buried in emails and PDFs</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Names, addresses, deadlines and documents get retyped from every request, by hand.</p>
+            <h3 class="h6 mb-2">Who checks what goes into the affidavit?</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">The server records the attempt. The office checks the notes against the instruction before the affidavit is prepared. Your team decides who may approve each step. Signing method and jurisdiction limits stay with your office.</p>
+            <p class="mb-0 small"><%= link_to "Read the affidavit automation guide", blog_show_path("automate-affidavit-of-service"), class: "service-card-link ajax" %></p>
           </div>
         </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Proof scattered across texts and calls</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Server notes come back by message and phone, so the record of each attempt is hard to rebuild when it matters.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Affidavits and invoices at the end of the day</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Each affidavit is drafted one by one, and invoices go out days after the serve.</p>
-          </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 col-lg-10 mx-auto">
+          <p class="mb-0"><%= link_to "Review one intake handoff", industry_legal_path(anchor: "intake-review"), class: "service-card-link ajax" %>. For migration work, use a general <%= link_to "project contact", contact_path, class: "ajax" %>.</p>
         </div>
       </div>
     </div>

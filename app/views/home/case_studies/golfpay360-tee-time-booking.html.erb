@@ -20,6 +20,20 @@
             built: "Tee-time booking and payments. The write for that last spot accepts one booking.",
             result: "One booking is confirmed for the last player spot. The other request does not become a second booking." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "What happens when two golfers request the last time",
+            caption: "Two simultaneous requests for the last 7 a.m. player spot.",
+            client_note: "Client project · GolfPay360",
+            sample_note: "Concurrency example",
+            rows: [
+              ["Requests", "Both players submit for the last spot."],
+              ["Write result", "One write succeeds; that player sees a confirmed booking."],
+              ["Other request", "The other player sees the spot taken."],
+              ["Decision", "Holding a slot is separate from charging a card."]
+            ],
+            decision: "The other request does not become a second booking." %>
+
+
   <%= render "home/case_studies/client_quote", slug: "golfpay360-tee-time-booking" %>
 
   <section class="py-5 bg-white" id="two-attempts">

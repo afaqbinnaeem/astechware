@@ -8,7 +8,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Custom Construction Software Development",
-    description: "Build estimates from plan PDFs, check subcontractor bills and keep each company’s QuickBooks account separate. See how one contractor runs three companies.",
+    description: "Turn plan PDFs into draft estimates, check subcontractor invoices and keep each company’s QuickBooks records separate. See a three-company build.",
     keywords: "construction software development, AI construction estimating, contractor management software, QuickBooks construction integration, subcontract management, construction estimating software"
   ) %>
   <script type="application/ld+json">
@@ -19,7 +19,7 @@
     "url" => industry_construction_url,
     "description" => "A'sTechware builds construction software: estimates from plan PDFs, subcontracts, change orders and payments, synced with QuickBooks. You set the prices.",
     "provider" => { "@id" => "https://astechware.com/#organization" },
-    "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+    "areaServed" => ["United States", "Canada", "United Kingdom", "Australia", "Germany"],
     "serviceType" => "Construction Software Development",
     "category" => "Construction Technology"
   }.to_json) %>
@@ -44,16 +44,14 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Construction software for contractors
+          Custom construction software for general contractors
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
-          Spend less time rebuilding the same estimate. Plan PDFs become a draft your estimator prices. Subcontracts and bills stay with that company, and each company keeps its own QuickBooks account.
+          Your estimator prices the work. The project manager approves changes. Accounting needs the bill in the right company’s books. We connect those decisions from the first plan sheet to payment.
         </p>
         <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-            Book a 30-min call
-          </a>
-          <%= link_to "See three companies share one platform and keep separate books", case_study_path("construction-management-platform"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+          <%= link_to "See the three-company platform", case_study_path("construction-management-platform"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
         </div>
       </div>
     </div>
@@ -66,28 +64,28 @@
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-4">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Bidding and subcontractor bills</h2>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Two buyer paths</h2>
         </div>
       </div>
       <div class="row g-4 mb-4">
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Bidding path</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Plan PDFs become a draft estimate. Your estimator controls pricing before anything becomes a subcontract.</p>
+            <h3 class="h6 mb-2">Can we prepare estimates from plan PDFs?</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">A draft can bring the description, quantity and drawing reference together. If two sheets disagree, the estimator needs both references before accepting a number. Unit prices stay with the estimator.</p>
+            <p class="mb-0 small"><%= link_to "See what plan extraction can miss", blog_show_path("construction-estimating-automation"), class: "service-card-link ajax" %></p>
           </div>
         </div>
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
-            <h3 class="h6 mb-2">Subcontractor bill path</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Incoming bills are matched to the approved scope. Held items stay out of QuickBooks until someone clears them.</p>
+            <h3 class="h6 mb-2">Does the bill match the approved work?</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">A bill can fit the remaining balance and still include work nobody approved. Compare each disputed item with the original scope and signed changes before clearing it.</p>
+            <p class="mb-0 small"><a href="/solutions/construction/subcontractor-invoice-automation" class="service-card-link ajax">See the subcontractor invoice checks</a></p>
           </div>
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
-          <p class="large-para mb-3">Sample estimate line: 08-14 hollow metal doors — qty 12 — draft unit price blank until the estimator enters $1,850. Approved scope carries that line into the door subcontract. A later bill for 14 doors is held for review because the quantity exceeds the approved scope.</p>
-          <p class="large-para mb-3">See how one contractor keeps three companies on one platform, each with its own QuickBooks account. <%= link_to "Read the contractor project", case_study_path("construction-management-platform"), class: "ajax" %>.</p>
-          <p class="mb-0"><%= link_to "Read the estimating guide from plan PDFs", blog_show_path("construction-estimating-automation"), class: "service-card-link ajax" %></p>
+          <p class="large-para mb-0">See how one contractor keeps three companies on one platform, each with its own QuickBooks account. <%= link_to "See the three-company platform", case_study_path("construction-management-platform"), class: "ajax" %>. For estimating enquiries use <%= link_to "contact", contact_path, class: "ajax" %> so an estimator is not forced into an invoice review.</p>
         </div>
       </div>
     </div>
@@ -96,76 +94,15 @@
   <section class="py-5 bg-light-grey" id="subcontractor-invoice-checks">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-lg-10 mx-auto mb-4">
+        <div class="col-12 col-lg-10 mx-auto">
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Subcontractor invoice checks</h2>
           <p class="large-para mb-3">
-            Synthetic subcontract SC-441 · electrical · approved amount $95,000. Approved change orders add $8,600. Prior bills posted: $40,000. Remaining balance before this review: $63,600.
+            Compare each bill with the approved scope, signed changes and prior bills before anything reaches QuickBooks. Held exceptions stay out of the company books until a reviewer clears them.
           </p>
-          <div class="decision-stack decision-stack-mobile mb-4" aria-label="Sample bill review outcomes">
-            <div class="decision-stack-item">
-              <dt>Progress billing · period 3</dt>
-              <dd><strong>Amount:</strong> $12,000</dd>
-              <dd><strong>Reason:</strong> Within remaining balance</dd>
-              <dd><strong>Outcome:</strong> Clears to QuickBooks (company books for this job)</dd>
-            </div>
-            <div class="decision-stack-item">
-              <dt>Extra fixtures not on approved change</dt>
-              <dd><strong>Amount:</strong> $2,400</dd>
-              <dd><strong>Reason:</strong> No matching approved change</dd>
-              <dd><strong>Outcome:</strong> Held — AP lead M. Ortiz clears or rejects</dd>
-            </div>
-          </div>
-          <div class="table-scroll-region decision-stack-desktop mb-4" tabindex="0" role="region" aria-label="Sample bill review table">
-            <p class="table-scroll-hint">Swipe sideways to see amount, reason and outcome.</p>
-            <div class="table-responsive">
-              <table class="table table-bordered bg-white mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col">Bill line</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Check</th>
-                    <th scope="col">Outcome</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Progress billing · period 3</td>
-                    <td>$12,000</td>
-                    <td>Within remaining balance</td>
-                    <td>Clears to QuickBooks (company books for this job)</td>
-                  </tr>
-                  <tr>
-                    <td>Extra fixtures not on approved change</td>
-                    <td>$2,400</td>
-                    <td>No matching approved change</td>
-                    <td>Held — AP lead M. Ortiz clears or rejects</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p class="large-para mb-3">
-            What reaches QuickBooks: only cleared lines for the correct company file. The extra $2,400 stays on hold until the reviewer can match it to an approved change. Verified scope for this pattern is the <%= link_to "Las Vegas three-company project", case_study_path("construction-management-platform"), class: "ajax" %>.
+          <p class="mb-0">
+            <a href="/solutions/construction/subcontractor-invoice-automation" class="service-card-link ajax">See the subcontractor invoice checks</a>
+            · <%= link_to "Review one invoice approval process", industry_construction_path(anchor: "invoice-review"), class: "service-card-link ajax" %>
           </p>
-          <p class="large-para mb-3">Blank bill-review worksheet:</p>
-          <div class="table-responsive mb-0">
-            <table class="table table-bordered bg-white mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">Subcontract</th>
-                  <th scope="col">Prior bills</th>
-                  <th scope="col">This bill</th>
-                  <th scope="col">Remaining</th>
-                  <th scope="col">Held?</th>
-                  <th scope="col">Who clears</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </div>

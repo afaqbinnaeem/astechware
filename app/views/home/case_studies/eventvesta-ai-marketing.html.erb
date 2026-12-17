@@ -20,6 +20,20 @@
             built: "AI drafts for posts and ads, with approvals and a calendar based workflow.",
             result: "A drafted post calendar and ad copy from one event brief, edited and approved before anything runs." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "Which scheduled content needs review after a date change",
+            caption: "One event brief produces a draft post and a pending ad.",
+            client_note: "Client project · EventVesta",
+            sample_note: "Illustrative venue data",
+            rows: [
+              ["Brief", "One event brief produces a draft post and a pending ad."],
+              ["Change", "The venue or date changes after approval."],
+              ["Return to draft", "Scheduled items return for review."],
+              ["Decision", "The promoter checks which posts and ads are already on that calendar before anything goes out again."]
+            ],
+            decision: "Nothing publishes again until the named approver reviews the changed calendar." %>
+
+
   <section class="py-5 bg-white" id="venue-change">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">

@@ -20,6 +20,20 @@
             built: "An analyzer that pulls comps, runs the numbers and explains the offer price.",
             result: "The reviewer can see which comps were used and which sale was left out." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "How excluding a comparable changes the offer",
+            caption: "Sample comparable set. The calculation recalculates after a reviewer’s exclusion.",
+            client_note: "Client project",
+            sample_note: "Sample comps",
+            rows: [
+              ["Original set", "412 Oak, 418 Oak and 220 Pine."],
+              ["Reviewer action", "220 Pine is dropped (different condition)."],
+              ["Recalculation", "Python recalculates ARV and offer from the remaining comps."],
+              ["Decision", "The explanation describes those figures; it does not replace the calculation."]
+            ],
+            decision: "The reviewer can see which comps were used and which sale was left out." %>
+
+
   <section class="py-5 bg-white" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">

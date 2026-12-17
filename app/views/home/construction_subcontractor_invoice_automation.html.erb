@@ -1,0 +1,149 @@
+<% content_for :head do %>
+  <% set_meta_tags(
+    title: "Subcontractor Invoice Automation for Contractors",
+    description: "Compare subcontractor bills with approved work, change orders and prior bills. Plan a review process before posting to QuickBooks Online.",
+    canonical: construction_subcontractor_invoice_automation_url,
+    keywords: "subcontractor invoice automation, contractor bill review, QuickBooks construction, change order invoice check"
+  ) %>
+<% end %>
+
+<div class="hero-section py-5 service-page-hero industry-landing-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-3 small">
+      <%= link_to "Solutions", services_path, class: "ajax" %>
+      <span class="mx-1">/</span>
+      <%= link_to "Construction", industry_construction_path, class: "ajax" %>
+      <span class="mx-1">/</span>
+      <span>Subcontractor invoice automation</span>
+    </nav>
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-4 fw-bold mb-3" data-page-h1>
+          Does this subcontractor bill match the work you approved?
+        </h1>
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
+          Your controller can see a remaining balance. The project manager knows which changes were signed. Before accounting posts an invoice, both need to agree on what the subcontractor is charging for.
+        </p>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <%= link_to "Review one invoice approval process", industry_construction_path(anchor: "invoice-review"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white" id="what-reviewer-sees">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What would the reviewer see?</h2>
+        <p class="large-para mb-4">
+          Start with the company, job and subcontract. Bring the approved scope, changes, earlier bills and current request together. Show the disputed amount separately so the reviewer can identify the missing approval.
+        </p>
+
+        <div class="workflow-card p-4 mb-4" id="invoice-decision-worksheet">
+          <p class="small text-uppercase fw-semibold mb-2">Sample decision worksheet · fictional amounts</p>
+          <div class="decision-stack decision-stack-mobile mb-4" aria-label="Sample invoice decisions">
+            <div class="decision-stack-item">
+              <dt>$12,000 progress billing</dt>
+              <dd><strong>Evidence:</strong> Within scope and balance</dd>
+              <dd><strong>Decision:</strong> Accounting checks the company and cost code before posting.</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>$2,400 extra fixtures</dt>
+              <dd><strong>Evidence:</strong> No matching approved change</dd>
+              <dd><strong>Decision:</strong> The project manager must provide the approval or request a revised bill.</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>Resent copy of the same invoice</dt>
+              <dd><strong>Evidence:</strong> Same reference as the first submission</dd>
+              <dd><strong>Decision:</strong> Proposed check for the accounting team to compare the posting history before sending again.</dd>
+            </div>
+          </div>
+          <div class="table-scroll-region decision-stack-desktop mb-3" tabindex="0" role="region" aria-label="Sample invoice decision table">
+            <p class="table-scroll-hint">Swipe sideways to see the full decision table.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered bg-white mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Sample item</th>
+                    <th scope="col">Evidence</th>
+                    <th scope="col">Decision and owner</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>$12,000 progress billing</td>
+                    <td>Within scope and balance</td>
+                    <td>Accounting checks the company and cost code before posting.</td>
+                  </tr>
+                  <tr>
+                    <td>$2,400 extra fixtures</td>
+                    <td>No matching approved change</td>
+                    <td>The project manager must provide the approval or request a revised bill.</td>
+                  </tr>
+                  <tr>
+                    <td>Resent copy of the same invoice</td>
+                    <td>Same reference as the first submission</td>
+                    <td>Proposed check for the accounting team to compare the posting history before sending again.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="small text-muted mb-3">The duplicate check is a proposed option unless verified on your books. Amounts above are fictional and consistent across this page.</p>
+          <button type="button" class="btn btn-outline-secondary rounded-pill" data-print-worksheet>Print this worksheet</button>
+        </div>
+
+        <h3 class="h5 mb-3">Blank bill-review worksheet</h3>
+        <div class="table-responsive mb-0">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Subcontract</th>
+                <th scope="col">Prior bills</th>
+                <th scope="col">This bill</th>
+                <th scope="col">Remaining</th>
+                <th scope="col">Held?</th>
+                <th scope="col">Who clears</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="test-before-switching">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How could we test it before switching?</h2>
+        <p class="large-para mb-0">
+          Choose a small set of past bills. Include one approved change, one disputed item and one bill received twice. Compare the decisions with the office’s original records before enabling any accounting writes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="what-we-built">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What has A’sTechware already built?</h2>
+        <p class="large-para mb-3">
+          For a Las Vegas contractor, one platform keeps estimates, subcontracts, invoices and payments tied to the right company. Each of the three businesses connects to its own QuickBooks account.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the three-company platform", case_study_path("construction-management-platform"), class: "service-card-link ajax" %>
+          · <%= link_to "QuickBooks Online integration", integration_path("quickbooks-online"), class: "service-card-link ajax" %>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "shared/workflow_offer", offer: WorkflowOffer.find("construction") %>
+</div>

@@ -1217,15 +1217,15 @@ module ApplicationHelper
         "addressCountry" => "US"
       },
       "sameAs" => ORGANIZATION_SAME_AS,
-      "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. AsTechware LLC is based in Wyoming, with engineering in Lahore.",
+      "description" => "Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. AsTechware LLC is registered in Wyoming, USA; engineering works from Lahore, Pakistan.",
       "email" => "ahmad@astechware.com",
       "foundingDate" => "2022",
       "numberOfEmployees" => {
         "@type" => "QuantitativeValue",
-        "minValue" => 20,
-        "maxValue" => 25
+        "minValue" => 25,
+        "maxValue" => 30
       },
-      "areaServed" => ["United States", "United Kingdom", "Canada", "Australia"],
+      "areaServed" => ["United States", "Canada", "United Kingdom", "Australia", "Germany"],
       "contactPoint" => {
         "@type" => "ContactPoint",
         "email" => "ahmad@astechware.com",

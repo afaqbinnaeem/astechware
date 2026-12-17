@@ -1,0 +1,75 @@
+<%# locals: heading:, caption:, rows: (array of [label, text] for steps OR table rows),
+    headers: optional for table mode, decision:, next_link_label:, next_link_path:,
+    client_note: optional, sample_note: optional %>
+<% heading = local_assigns[:heading] %>
+<% caption = local_assigns[:caption] %>
+<% headers = Array(local_assigns[:headers]) %>
+<% rows = Array(local_assigns[:rows]) %>
+<% decision = local_assigns[:decision] %>
+<% next_link_label = local_assigns[:next_link_label] %>
+<% next_link_path = local_assigns[:next_link_path] %>
+<% client_note = local_assigns[:client_note].presence || "Client project" %>
+<% sample_note = local_assigns[:sample_note].presence || "Sample / fictional records" %>
+<section class="py-5 bg-white decision-walkthrough" id="<%= local_assigns[:section_id].presence || 'decision-walkthrough' %>">
+  <div class="container">
+    <div class="col-12 col-lg-10 mx-auto">
+      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block"><%= heading %></h2>
+      <p class="small mb-2">
+        <span class="case-pill me-2"><%= client_note %></span>
+        <span class="case-pill"><%= sample_note %></span>
+      </p>
+      <% if caption.present? %>
+        <p class="large-para mb-4"><%= caption %></p>
+      <% end %>
+
+      <% if headers.any? %>
+        <div class="decision-stack decision-stack-mobile mb-4" aria-label="<%= heading %>">
+          <% rows.each do |row| %>
+            <div class="decision-stack-item">
+              <dt><%= row[0] %></dt>
+              <dd class="mb-0"><%= row[1] %></dd>
+            </div>
+          <% end %>
+        </div>
+        <div class="table-scroll-region decision-stack-desktop mb-4" tabindex="0" role="region" aria-label="<%= heading %>">
+          <p class="table-scroll-hint">Swipe sideways to see the full decision table.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered bg-white mb-0">
+              <thead>
+                <tr>
+                  <% headers.each do |header| %>
+                    <th scope="col"><%= header %></th>
+                  <% end %>
+                </tr>
+              </thead>
+              <tbody>
+                <% rows.each do |row| %>
+                  <tr>
+                    <td><%= row[0] %></td>
+                    <td><%= row[1] %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% else %>
+        <ol class="service-page-list mb-4">
+          <% rows.each do |row| %>
+            <li><strong><%= row[0] %>:</strong> <%= row[1] %></li>
+          <% end %>
+        </ol>
+      <% end %>
+
+      <% if decision.present? %>
+        <p class="large-para mb-3"><strong>Decision:</strong> <%= decision %></p>
+      <% end %>
+      <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+        <% if next_link_label.present? && next_link_path.present? %>
+          <%= link_to next_link_label, next_link_path, class: "btn btn-outline-primary rounded-pill ajax" %>
+        <% end %>
+        <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary rounded-pill ajax" %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,6 +4,12 @@
 # only when it matches one of these records.
 class WorkflowOffer
   KEY = /\A[a-z]{1,20}\z/
+
+  # One shared customer promise across home, sector pages, contact and confirmation.
+  CUSTOMER_PROMISE = "Bring one task that slows your team down. In a free 30-minute call, we’ll walk through it with you. Afterward, you’ll receive a short written assessment of the problem and one practical change to try.".freeze
+
+  CONFIRMATION = "We received your request. We’ll follow up to arrange your free consultation. After the call, we’ll send you a short written assessment.".freeze
+
   Offer = Struct.new(
     :key, :section_id, :name, :heading, :body, :takeaway,
     :proof_label, :proof_path, :request_label, :message_prompt,
@@ -30,7 +36,7 @@ class WorkflowOffer
         ["subcontractor-invoice-checks-before-quickbooks", "Check a bill against the remaining subcontract balance"],
         ["scanned-construction-plans-estimate-review", "See how to check a scanned takeoff"]
       ],
-      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. Looking at estimating instead? Use Discuss a project."
+      aside: "#{CUSTOMER_PROMISE} Looking at estimating instead? Use Discuss a project."
     ),
     "healthcare" => Offer.new(
       key: "healthcare",
@@ -50,7 +56,7 @@ class WorkflowOffer
         ["ai-receptionist-for-clinics", "Try five questions for a booking demo"],
         ["athenahealth-booking-sync-conflicts", "Check what happens when two patients want one slot"]
       ],
-      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. For a larger clinic system, use Discuss a project."
+      aside: "#{CUSTOMER_PROMISE} For a larger clinic system, use Discuss a project."
     ),
     "logistics" => Offer.new(
       key: "logistics",
@@ -70,7 +76,7 @@ class WorkflowOffer
         ["vacation-rental-trash-service-calendar", "Work through a changed rental checkout"],
         ["offline-driver-app-route-change-test", "Check how a driver app handles lost signal"]
       ],
-      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. For a larger dispatch system, use Discuss a project."
+      aside: "#{CUSTOMER_PROMISE} For a larger dispatch system, use Discuss a project."
     ),
     "legal" => Offer.new(
       key: "legal",
@@ -90,7 +96,7 @@ class WorkflowOffer
         ["process-serving-software-migration-checklist", "Check open files before switching systems"],
         ["client-intake-automation-professional-services", "Follow an email and PDF through client intake"]
       ],
-      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. The law-firm callback example on this page is a separate sample. For other work, use Discuss a project."
+      aside: "#{CUSTOMER_PROMISE} The law-firm callback example on this page is a separate sample. For other work, use Discuss a project."
     )
   }.freeze
 

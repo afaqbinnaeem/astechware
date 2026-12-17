@@ -79,6 +79,8 @@ Rails.application.routes.draw do
   get '/solutions/b2b-saas', to: 'home#industry_b2b_saas', as: 'industry_b2b_saas'
   get '/solutions/professional-services', to: 'home#industry_professional_services', as: 'industry_professional_services'
   get '/solutions/education-technology', to: 'home#industry_edtech', as: 'industry_edtech'
+  get '/solutions/construction/subcontractor-invoice-automation', to: 'home#construction_subcontractor_invoice_automation', as: 'construction_subcontractor_invoice_automation'
+  get '/solutions/logistics/can-valet-software', to: 'home#logistics_can_valet_software', as: 'logistics_can_valet_software'
   get '/solutions/construction', to: 'home#industry_construction', as: 'industry_construction'
   get '/solutions/logistics', to: 'home#industry_logistics', as: 'industry_logistics'
   get '/solutions/home-services', to: 'home#industry_home_services', as: 'industry_home_services'

@@ -102,11 +102,28 @@ class SitemapController < ApplicationController
       industry_marketing_path
     ]
 
-    named.filter_map do |helper|
+    urls = named.filter_map do |helper|
       next unless route_defined?(helper)
 
       url_entry(base, public_send(helper), view_for(helper))
     end
+
+    if route_defined?(:construction_subcontractor_invoice_automation_path)
+      urls << url_entry(
+        base,
+        construction_subcontractor_invoice_automation_path,
+        "app/views/home/construction_subcontractor_invoice_automation.html.erb"
+      )
+    end
+    if route_defined?(:logistics_can_valet_software_path)
+      urls << url_entry(
+        base,
+        logistics_can_valet_software_path,
+        "app/views/home/logistics_can_valet_software.html.erb"
+      )
+    end
+
+    urls
   end
 
   def hire_urls(base)

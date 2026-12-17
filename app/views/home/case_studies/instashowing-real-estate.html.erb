@@ -20,6 +20,20 @@
             built: "Showing scheduling with the seller’s approval kept on the listing.",
             result: "A showing request and the seller’s decision stay together on the listing." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "How an alternate appointment replaces a declined request",
+            caption: "Showing request before and after the seller’s decision.",
+            client_note: "Client project · InstaShowing",
+            sample_note: "Sample showing request",
+            rows: [
+              ["Before", "Saturday 2pm sits pending on the listing."],
+              ["Seller decision", "The seller approves a revised Sunday 3pm."],
+              ["Record", "The original Saturday request remains visible as declined or superseded."],
+              ["Decision", "The alternate appointment replaces the declined request on the listing."]
+            ],
+            decision: "Delivered scope covers showing requests and seller approvals with verified RESO listing data." %>
+
+
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
   <%= render "home/case_studies/rollout_notes", body: "We launched showing scheduling and seller approvals first. InstaShowing’s team tested the workflow on real listings. Scheduling conflicts are handled by the team inside the platform, and our team handles fixes and changes." %>

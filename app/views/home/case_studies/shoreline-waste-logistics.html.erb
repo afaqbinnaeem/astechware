@@ -20,6 +20,22 @@
             built: "Route planning, an iOS driver app with a GPS-checked photo of each curb visit, booking sync with Airbnb, Vrbo and Hostaway, a customer portal, messaging and monthly invoicing.",
             result: "The office can show the photo of a curb visit. Monthly invoices follow the service agreement. The photo does not create the invoice, and it does not show that the town emptied the can." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            section_id: "checkout-friday",
+            heading: "Checkout moved to Friday. Which stop changes?",
+            caption: "Sample rental booking and visit record.",
+            client_note: "Client project · Shoreline",
+            sample_note: "Sample rental booking",
+            rows: [
+              ["Original visit", "The driver was due Saturday."],
+              ["Booking change", "Checkout moves to Friday. Dispatch reviews the revised route and removes the old stop."],
+              ["Visit", "The driver records a photo at the property. The office can check the time and location."],
+              ["Decision", "The photo documents the curb visit. The service agreement determines the monthly charge."]
+            ],
+            decision: "Shoreline moves cans to the curb and back. The hauler collects the waste. The photo does not create the invoice.",
+            next_link_label: "Review a dispatch change",
+            next_link_path: "/solutions/logistics#dispatch-review" %>
+
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
   <%= render "home/case_studies/client_quote", slug: "shoreline-waste-logistics" %>
@@ -30,9 +46,12 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Two-week route comparison and one changed booking</h2>
         <p class="large-para mb-3">For two weeks, generated routes ran beside the old route sheets while stop order and curb-visit photos were compared.</p>
-        <p class="large-para mb-3">Test-address example: checkout at “100 Test Shore Dr” moves from Saturday to Friday. The revised stop appears on Friday’s route. The driver captures a GPS-checked visit photo at that address. Municipal trash collection stays separate—the photo proves the curb visit, not that the town emptied the can.</p>
-        <p class="large-para mb-3">Monthly service billing sits beside the proof screen so a photo cannot be mistaken for the charge trigger. Zach’s growth figure is his account on Clutch; the review stays linked there.</p>
-        <p class="mb-0"><%= link_to "Decide when a route sheet needs replacing", blog_show_path("route-planning-software-service-businesses"), class: "service-card-link ajax" %></p>
+        <p class="large-para mb-3">The Friday checkout example above shows how dispatch revises the route and keeps the curb photo separate from the monthly charge.</p>
+        <p class="large-para mb-3">Zach’s growth figure is his account on Clutch; the review stays linked there.</p>
+        <p class="mb-0">
+          <%= link_to "Decide when a route sheet needs replacing", blog_show_path("route-planning-software-service-businesses"), class: "service-card-link ajax" %>
+          · <%= link_to "Explore can valet software", logistics_can_valet_software_path, class: "service-card-link ajax" %>
+        </p>
       </div>
     </div>
   </section>

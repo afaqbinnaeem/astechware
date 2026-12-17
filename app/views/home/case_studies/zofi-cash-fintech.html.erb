@@ -20,6 +20,20 @@
             built: "An advance record the employer can carry into the next payroll file.",
             result: "Routine deductions run together. A failed payout or a corrected timesheet stays for the employer to investigate." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "Which advance a payroll deduction settles",
+            caption: "How a salary advance maps into the next payroll file.",
+            client_note: "Client project · Zofi",
+            sample_note: "Operational decision",
+            rows: [
+              ["Advance", "An employee takes an advance against upcoming pay."],
+              ["Payroll file", "The employer carries that advance into the next payroll run."],
+              ["Routine path", "Routine deductions run together with other payroll items."],
+              ["Decision", "A failed payout or corrected timesheet stays for the employer to investigate."]
+            ],
+            decision: "The deduction settles a specific advance record, not an open balance without context." %>
+
+
   <section class="py-5 bg-white" id="synthetic-payroll">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
