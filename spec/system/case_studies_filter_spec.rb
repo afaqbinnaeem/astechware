@@ -20,7 +20,8 @@ RSpec.describe "Case study filters", type: :system do
 
     click_button "Legal"
     expect(page).to have_css("#client-projects .case-study-tile", count: 1, visible: :visible)
-    expect(page).to have_css("#workflow-examples .case-study-tile", count: 2, visible: :visible)
+    expect(page).to have_content("How Serva turns a law firm")
+    expect(page).to have_css("#workflow-examples .case-study-tile", count: 6, visible: :visible)
     expect(page).not_to have_css("#featured-client-projects", visible: :visible)
 
     click_link "How Serva turns a law firm"
@@ -38,7 +39,7 @@ RSpec.describe "Case study filters", type: :system do
 
   it "opens a filtered address already filtered" do
     visit "/case-studies?type=workflow&industry=legal"
-    expect(page).to have_css("#workflow-examples .case-study-tile", count: 2, visible: :visible)
+    expect(page).to have_css("#workflow-examples .case-study-tile", count: 6, visible: :visible)
     expect(page).not_to have_css("#client-projects .case-study-tile", visible: :visible)
     expect(page).to have_content("Three months of records came back. Why can’t the demand go out?")
     expect(page).not_to have_content("How one contractor keeps three companies")

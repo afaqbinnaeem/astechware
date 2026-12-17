@@ -192,4 +192,21 @@ RSpec.describe "Release 0 website fixes", type: :request do
     expect(response.body).not_to include("prospect-77")
     expect(response.body).not_to include("click-secret")
   end
+
+  it "removes old accepted submission records and keeps a reserved one" do
+    directory = Rails.root.join("tmp/contact_submissions")
+    FileUtils.mkdir_p(directory)
+    old_accepted = directory.join(SecureRandom.uuid)
+    old_reserved = directory.join(SecureRandom.uuid)
+    File.write(old_accepted, "accepted")
+    File.write(old_reserved, "reserved")
+    old = Time.now - 15.days
+    File.utime(old, old, old_accepted)
+    File.utime(old, old, old_reserved)
+
+    ContactSubmission.prune(directory)
+
+    expect(old_accepted).not_to exist
+    expect(File.read(old_reserved)).to eq("reserved")
+  end
 end
