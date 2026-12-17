@@ -9,7 +9,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Custom Route Planning & Driver App Development",
-    description: "Connect bookings to driver routes, record a stop offline and review photo proof in the office. See how Shoreline manages rental trash can visits.",
+    description: "Build a driver app around dispatch changes, offline visits and photo evidence. See how Shoreline schedules can-to-curb visits around rental bookings.",
     keywords: "logistics software development, dispatch software, route optimization, proof of service, fleet management software, waste hauling software, delivery dispatch app"
   ) %>
   <script type="application/ld+json">
@@ -45,16 +45,14 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Software for delivery and route-based companies
+          Route planning software and driver apps for service teams
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
-          When a customer questions a stop, can your office show what happened? Route planning, a photo of the visit, and an office check sit together. Some charges follow a completed job; others follow a monthly service agreement. Shoreline is only the booking-driven can service: the company takes the can to the curb and brings it back. The municipality or hauler collects.
+          A booking changes after the driver leaves. Dispatch needs to know which stop to cancel, what the driver has seen and whether the replacement visit happened. We build software around those decisions.
         </p>
         <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-            Book a 30-min call
-          </a>
-          <%= link_to "See how rental bookings become curb visits", case_study_path("shoreline-waste-logistics"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+          <%= link_to "See Shoreline’s booking and route system", case_study_path("shoreline-waste-logistics"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
         </div>
       </div>
     </div>
@@ -83,30 +81,41 @@
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Can-valet booking to visit (demonstration)</h2>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What changes when checkout moves?</h2>
           <p class="large-para mb-3">
-            A guest moves checkout from Saturday to Friday. Here’s how dispatch updates the stops for a sample rental property.
+            The office checks the original visit and the new booking together. A revised route should remove the old stop and keep the new one visible to the driver. Sample summary: checkout moves from Saturday to Friday; Friday appears; Saturday is removed after dispatcher approval; a blocked can returns a photo and reason for the office.
           </p>
-          <ol class="service-page-list mb-3">
-            <li>Changed booking: checkout moves from Saturday to Friday at 100 Test Shore Dr.</li>
-            <li>Revised stops: Friday curb pull is added; Saturday stop is removed after dispatcher approval.</li>
-            <li>Offline task: the driver records the Friday visit with no signal; it syncs later.</li>
-            <li>Blocked can: access is blocked; the photo and reason reach the office.</li>
-            <li>Office resolution: rebook or note on the customer record — separate from the monthly service agreement.</li>
-          </ol>
           <p class="large-para mb-3">
-            Monthly agreements stay separate from visit evidence. A photo supports that the stop was logged; it is not itself the subscription charge. Shoreline rolls cans to the curb and back — the municipality or hauler collects the trash. Shoreline does not collect municipal waste.
+            Shoreline’s delivered work is can-to-curb only: take the can to the curb and bring it back. The municipality or hauler collects. Hauling, roll-off and municipal collection stay distinct.
+          </p>
+          <p class="mb-3">
+            <a href="/solutions/logistics/can-valet-software" class="service-card-link ajax">Explore can valet software</a>
+            · <%= link_to "Walk through a dispatch change", industry_logistics_path(anchor: "dispatch-review"), class: "service-card-link ajax" %>
           </p>
           <p class="mb-0">
-            <%= link_to "See Shoreline’s can-to-curb project", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
-            and <%= link_to "Zach Marion’s review on Clutch", "https://clutch.co/profile/astechware", target: "_blank", rel: "noopener noreferrer", class: "service-card-link" %>.
+            <%= link_to "See Shoreline’s booking and route system", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
+            · <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer" class="service-card-link">View A’sTechware on Clutch</a>
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="roll-off-illustration">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What if a container is still on another site?</h2>
+          <p class="large-para mb-3">
+            A dispatch board can show a container as due back while a driver is still waiting at a locked gate. Before promising the next drop, the dispatcher needs to see which unit is actually available. This roll-off example is illustrative, not Shoreline’s delivered can-to-curb scope.
+          </p>
+          <p class="mb-0"><%= link_to "Explore a sample roll-off dispatch decision", case_study_path("rolloff-container-availability"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">

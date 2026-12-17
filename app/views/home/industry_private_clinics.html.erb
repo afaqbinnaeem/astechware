@@ -8,7 +8,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Custom Clinic Booking & AI Visit Note Software",
-    description: "A'sTechware builds online booking, reminders and visit notes for private clinics. The provider reviews every draft, and it syncs with the EHR you use.",
+    description: "Connect phone and online bookings with the clinic schedule. See how a provider checks an AI-drafted visit note before it reaches athenahealth.",
     keywords: "private clinic booking software, clinic visit notes, AI scribe private clinic, EHR scheduling sync, clinic appointment reminders, HIPAA-ready clinic software"
   ) %>
   <script type="application/ld+json">
@@ -44,14 +44,15 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Booking, reminders and visit notes for private clinics
+          Clinic booking, reminders and provider-reviewed visit notes
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
-          Patients book online, reminders go out, and a draft visit note is ready for the provider to review before it reaches the chart. Booking and notes sync with the EHR you use once that connection is tested for your practice.
+          When a patient calls after booking online, the front desk needs to know whether the appointment is confirmed. After the visit, the provider needs to check the draft note before it enters the chart.
         </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <%= link_to "See booking and visit notes at a private clinic", case_study_path("private-clinic-booking-scribe"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
       </div>
     </div>
   </div>
@@ -64,14 +65,19 @@
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">From receptionist to clinician</h2>
+          <h3 class="h6 mb-3">What if two people ask for the same slot?</h3>
+          <p class="large-para mb-3">Until the scheduling system confirms a booking, staff need to see that the request is still waiting. If the slot has gone, the next step is to offer another time.</p>
+          <h3 class="h6 mb-3">What does the provider approve?</h3>
+          <p class="large-para mb-3">The draft and the flagged wording appear together. The provider can correct a detail, then approve the version intended for the chart.</p>
           <ol class="service-page-list mb-4">
             <li>Receptionist: confirms the slot, collects intake, and checks the patient in.</li>
             <li>Visit: the encounter is recorded; a draft note is prepared for review.</li>
             <li>Provider review: the clinician edits the draft beside the source notes, then signs. The chart receives the approved wording only.</li>
           </ol>
-          <h3 class="h6 mb-3">Short booking walkthrough (fictional records)</h3>
-          <p class="large-para mb-3">Patient “Jordan Lee” requests Tuesday 10:00. The slot is held while the system checks the provider calendar. A second request for the same slot is refused. Jordan receives a confirmation text. Scheduling behavior depends on the tested EHR connection for your clinic.</p>
-          <p class="mb-0"><%= link_to "See a sample waitlist offer and reschedule", case_study_path("waitlist-cancellation-rebooking"), class: "service-card-link ajax" %></p>
+          <p class="mb-0">
+            <%= link_to "Review one clinic workflow", industry_private_clinics_path(anchor: "clinic-review"), class: "service-card-link ajax" %>
+            · <%= link_to "See booking and visit notes at a private clinic", case_study_path("private-clinic-booking-scribe", anchor: "synthetic-views"), class: "service-card-link ajax" %>
+          </p>
         </div>
       </div>
     </div>

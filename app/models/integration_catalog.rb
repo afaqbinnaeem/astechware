@@ -5,16 +5,16 @@ class IntegrationCatalog
   INTEGRATIONS = {
     "quickbooks-online" => {
       name: "QuickBooks Online",
-      title: "QuickBooks Online Integration",
+      title: "QuickBooks Online integration for job costs and approvals",
       seo_title: "QuickBooks Online Integration Services",
-      meta_description: "Connect approved bills and job costs to the right QuickBooks Online company. See how the team reviews an uncertain match before posting.",
-      proof_label: "See what three companies share and what stays separate",
+      meta_description: "Connect approved bills and job costs to the correct QuickBooks Online company. See how a contractor handles three separate sets of books.",
+      proof_label: "Check the company before posting",
       proof_blog: "multi-company-construction-software-quickbooks",
       proof_fallback: "/case-studies/construction-management-platform",
       intro: [
-        "Keep each bill in the right company's books. Before anything posts, the office picks the company, matches the cost code, and clears a duplicate check. Uncertain matches wait for a person.",
-        "Sample mapping exception: a bill for “Desert Framing LLC” arrives while the active company is “Valley GC Inc.” The draft stays held until someone switches company or remaps the vendor—sample names only.",
-        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts. The first month was checked line by line against the existing books before the office trusted automated posts."
+        "The total can be right while the company is wrong. Before posting a bill, the connection needs to match the company, vendor, job and cost code. An uncertain match should go back to a reviewer.",
+        "Sample decision: Company B is active, but Company A signed the subcontract. Show the mismatch before anything is sent. After the correction, confirm the company and posting reference. Sample names only.",
+        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts. Review a contractor invoice workflow on the construction page, or send a general integration enquiry."
       ],
       operations: {
         heading: "Jobs, bills, and payments",
@@ -444,14 +444,14 @@ class IntegrationCatalog
     },
     "fhir-ehr" => {
       name: "FHIR & EHR",
-      title: "FHIR & EHR Integration",
+      title: "EHR integration with FHIR and athenahealth",
       seo_title: "FHIR & EHR Integration Services",
-      meta_description: "Connect booking and provider-approved notes to athenahealth over FHIR. See what shipped and which permissions to check for another EHR.",
-      proof_label: "Follow a visit from booking to sign-off",
-      proof_path: "/case-studies/private-clinic-booking-scribe",
+      meta_description: "See how an athenahealth integration handles appointments and signed visit notes. Check the permissions needed for your EHR before development.",
+      proof_label: "See the provider review",
+      proof_path: "/case-studies/private-clinic-booking-scribe#synthetic-views",
       intro: [
-        "Can your front desk trust the schedule it sees? For one clinic group, booking and visit notes are checked against athenahealth, and a draft note stays out of the chart until the provider signs it.",
-        "Delivered with athenahealth: bi-directional appointments and availability, provider-approved notes, SMART on FHIR. Other EHRs are adapters you can scope after access approval—not automatic."
+        "Reading an appointment and writing a signed note need different permissions. We check each operation against the EHR and the account your team will use.",
+        "In the private clinic project, scheduling changes and provider-approved notes reached athenahealth through separate steps. For another EHR, which record can the application read, which changes can it send and how will the office see a rejected update? Additional vendors stay conditional on access. Use a normal contact enquiry for an integration project."
       ],
       operations: {
         heading: "Plain-language record map for administrators",
