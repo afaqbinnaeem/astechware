@@ -1,7 +1,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Our Team and Founder Ahmad Kamran",
-    description: "Ahmad Kamran leads A'sTechware (AsTechware LLC) from Wyoming, with engineering in Lahore. He joins design reviews, demos and escalations on client projects.",
+    description: "Ahmad Kamran founded A'sTechware in 2022. Engineering works from Lahore; AsTechware LLC is registered in Wyoming. Meet the people behind client projects.",
     keywords: "A'sTechware, about A'sTechware, software development company, automation engineering, Ahmad Kamran, legal tech software, healthcare software, construction software, logistics automation"
   ) %>
   <% about_base = Rails.env.production? ? "https://astechware.com" : root_url.chomp("/") %>
@@ -25,13 +25,13 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-4" data-page-h1>
-          About A&apos;sTechware
+          Who builds your software?
         </h1>
         <p class="lead mb-0 hero-lead" style="max-width: 40rem">
-          Ahmad Kamran leads A&apos;sTechware (AsTechware LLC) from Wyoming, with engineering in Lahore. He joins design reviews, demos and escalations so the client always has a clear owner. We build software for legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.
+          Ahmad Kamran founded A&apos;sTechware in 2022. Our engineering team works from Lahore, Pakistan. AsTechware LLC is registered in Wyoming, USA.
         </p>
         <p class="mt-4 mb-0">
-          <%= link_to "Read feedback from project owners", reviews_path, class: "service-card-link ajax" %>
+          <%= link_to "Read client feedback", reviews_path, class: "service-card-link ajax" %>
         </p>
       </div>
     </div>
@@ -48,13 +48,13 @@
         <div class="col-12 col-lg-10 mx-auto">
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Company story<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
           <p class="large-para mb-4 flow-lines-subtitle">
-            Most of our clients aren&apos;t software people. They&apos;re process servers, contractors, clinic owners and route operators who know their business better than anyone, and who were running it on email, spreadsheets and tools that don&apos;t talk to each other.
+            Our team of 25–30 people has delivered more than 35 projects for over 30 clients across the United States, Canada, the United Kingdom, Australia and Germany.
           </p>
           <p class="large-para mb-4">
-            We build the system that does the groundwork around the tools they already use, so their team checks the work instead of typing it. And we make the calls an expert would: a blank instead of a guess on a sworn field, the estimator setting the prices, the provider signing every note.
+            Most of our clients aren&apos;t software people. They&apos;re process servers, contractors, clinic owners and route operators who know their business better than anyone, and who were running it on email, spreadsheets and tools that don&apos;t talk to each other. We build the system that does the groundwork around the tools they already use, so their team checks the work instead of typing it.
           </p>
           <p class="large-para mb-4">
-            A&apos;sTechware (AsTechware LLC) is a Wyoming, USA company, founded in 2022, with a team of 20–25 people and our engineering team in Lahore, Pakistan. We work with clients in the US, UK, Canada and Australia, and we stay with them after launch.
+            <%= link_to "Follow a contractor’s bill from estimate to payment", case_study_path("construction-management-platform", anchor: "follow-the-line"), class: "service-card-link ajax" %>
           </p>
 
           <div class="about-mission-box p-4 mb-4">
@@ -84,14 +84,14 @@
               <div class="about-value-card p-3 h-100">
                 <div class="about-value-icon mb-2"><i class="fa fa-line-chart" aria-hidden="true"></i></div>
                 <strong class="d-block mb-1">Measurable outcomes</strong>
-                <p class="mb-0 small">We track hours saved, revenue recovered, and capacity increased. Success is defined by your business results.</p>
+                <p class="mb-0 small">We define success with you for each engagement. We do not invent company-wide percentage claims.</p>
               </div>
             </div>
             <div class="col-12 col-sm-6 col-lg-3">
               <div class="about-value-card p-3 h-100">
                 <div class="about-value-icon mb-2"><i class="fa fa-key" aria-hidden="true"></i></div>
                 <strong class="d-block mb-1">Client ownership</strong>
-                <p class="mb-0 small">You own all code, infrastructure, and documentation from day one. No lock in, no proprietary hold.</p>
+                <p class="mb-0 small">You get source access during development. After payment, you receive full intellectual property ownership of the custom work under your agreement.</p>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@
       <div class="text-center mb-5">
         <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Leadership</h2>
         <p class="large-para mb-0" style="max-width: 900px; margin: 0 auto;">
-          The leadership driving A&apos;sTechware&apos;s delivery, quality, and long term partnerships.
+          The people behind client discussions, design reviews and delivery.
         </p>
       </div>
       <div class="row justify-content-center g-4">
@@ -117,7 +117,7 @@
             </div>
             <h4 class="about-leadership-name">Ahmad Kamran</h4>
             <p class="about-leadership-title">Founder &amp; CEO</p>
-            <p class="about-leadership-bio">Ahmad leads client work and delivery at A&apos;sTechware. You see the work each week, and you own the code.</p>
+            <p class="about-leadership-bio">Based in Lahore, Ahmad leads client discussions and joins design reviews, demonstrations and escalations.</p>
             <div class="d-flex gap-3 justify-content-center flex-wrap">
               <a href="https://www.linkedin.com/in/engr-ahmad-kamran" target="_blank" rel="noopener noreferrer" class="about-leadership-linkedin" aria-label="Ahmad Kamran on LinkedIn">
                 <i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn
@@ -135,13 +135,17 @@
             </div>
             <h4 class="about-leadership-name">Saba Mehmood</h4>
             <p class="about-leadership-title">Director</p>
-            <p class="about-leadership-bio">Leads design and delivery of the software we build with clients.</p>
+            <p class="about-leadership-bio">Saba helps lead the design and delivery of client projects.</p>
             <a href="https://www.upwork.com/freelancers/~01eb09bb74c3e6d04b" target="_blank" rel="noopener noreferrer" class="about-leadership-linkedin" aria-label="Saba Mehmood on Upwork">
               <i class="fa fa-external-link" aria-hidden="true"></i> Upwork
             </a>
           </div>
         </div>
       </div>
+      <p class="text-center large-para mt-5 mb-0">
+        If you&apos;d like to speak with a past client, we can arrange an introduction with their permission.
+        <%= link_to "Contact us", contact_path, class: "service-card-link ajax" %>.
+      </p>
     </div>
   </div>
 
@@ -152,22 +156,26 @@
       <div class="text-center mb-5">
         <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">By the numbers</h2>
         <p class="large-para mb-0" style="max-width: 650px; margin: 0 auto;">
-          Our track record in delivering production systems across industries.
+          Company totals for delivered work. Portfolio and sample counts on this site are derived separately.
         </p>
       </div>
       <div class="row text-center g-4">
-        <div class="col-6 col-md-4">
-          <div class="about-metric-number">20–25</div>
+        <div class="col-6 col-md-3">
+          <div class="about-metric-number">25–30</div>
           <div class="about-metric-label">people on the team</div>
         </div>
-        <div class="col-6 col-md-4">
+        <div class="col-6 col-md-3">
           <div class="about-metric-number">35+</div>
           <div class="about-metric-label">projects delivered</div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="about-metric-number">4</div>
-          <div class="about-metric-label">markets</div>
-          <div class="small text-white-50">US, UK, Canada, Australia</div>
+        <div class="col-6 col-md-3">
+          <div class="about-metric-number">30+</div>
+          <div class="about-metric-label">clients served</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="about-metric-number">5</div>
+          <div class="about-metric-label">countries served</div>
+          <div class="small text-white-50">US, Canada, UK, Australia, Germany</div>
         </div>
       </div>
     </div>
@@ -177,9 +185,10 @@
   <div class="py-5 bg-white" id="awards">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Proven delivery &amp; technical excellence</h2>
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Public profiles</h2>
         <p class="large-para mb-0" style="max-width: 650px; margin: 0 auto;">
-          Trusted by clients and platforms for consistent delivery quality and strong engineering standards.        </p>
+          Read feedback on the platforms where it was published. We do not display company certification badges.
+        </p>
       </div>
       <div class="row align-items-center justify-content-center g-4">
         <div class="col-12 col-md-4">
@@ -190,14 +199,7 @@
               </span>
               <span class="about-award-logo about-award-logo-text d-block mt-2">Upwork</span>
             </a>
-            <div class="about-award-stars mt-2 mb-2" aria-hidden="true">
-              <i class="fa fa-star" aria-hidden="true"></i>
-              <i class="fa fa-star" aria-hidden="true"></i>
-              <i class="fa fa-star" aria-hidden="true"></i>
-              <i class="fa fa-star" aria-hidden="true"></i>
-              <i class="fa fa-star" aria-hidden="true"></i>
-            </div>
-            <p class="small text-muted mb-0">Top Rated Plus, 100% Job Success on Upwork.</p>
+            <p class="small text-muted mb-0 mt-2">Ahmad Kamran&apos;s public Upwork profile.</p>
           </div>
         </div>
         <div class="col-12 col-md-4">
@@ -206,16 +208,16 @@
               <i class="fa fa-linkedin about-award-icon" aria-hidden="true"></i>
               <span class="about-award-logo about-award-logo-text d-block mt-2">LinkedIn</span>
             </a>
-            <p class="small text-muted mb-0 mt-2">Recommendations from clients on LinkedIn. No star rating.</p>
+            <p class="small text-muted mb-0 mt-2">Company page and individual recommendations. No star rating.</p>
           </div>
         </div>
-      </div>
-      <div class="row mt-4">
-        <div class="col-12 col-lg-8 mx-auto">
-          <div class="about-satisfaction-box text-center p-4">
-            <h3 class="h6 text-uppercase text-muted mb-2">Client satisfaction</h3>
-            <p class="large-para mb-0">
-              We measure success by long-term work and repeat clients. Most of our clients come back for follow-on work and refer others to us.
+        <div class="col-12 col-md-4">
+          <div class="about-award-card text-center p-4">
+            <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer" class="d-inline-block about-award-link" aria-label="View A'sTechware on Clutch">
+              <span class="about-award-logo about-award-logo-text d-block">Clutch</span>
+            </a>
+            <p class="small text-muted mb-0 mt-2">
+              <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer" class="service-card-link">View A&apos;sTechware on Clutch</a>
             </p>
           </div>
         </div>
@@ -232,9 +234,7 @@
           <p class="large-para mb-4">
             Tell us what&apos;s slowing your team down.
           </p>
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5 mb-2">
-            Book a 30-min call
-          </a>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-primary btn-lg rounded-pill px-5 mb-2 ajax" %>
         </div>
       </div>
     </div>
