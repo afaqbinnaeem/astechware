@@ -77,6 +77,17 @@ class HomeController < ApplicationController
       return redirect_form("We could not confirm whether that message was sent. Please submit the form again.")
     end
 
+    offer = WorkflowOffer.find(attributes["review"])
+    if attributes["review"].present? && offer.nil?
+      reservation.release
+      return redirect_form("That review is not available. You can send this as a project enquiry instead.")
+    end
+    if offer
+      attributes["need_type"] = offer.name
+      attributes["review_label"] = offer.name
+      attributes["industry"] = offer.key
+    end
+
     if recaptcha_enabled? && !recaptcha_ok?
       reservation.release
       return redirect_form("reCAPTCHA verification failed. Please try again.")
@@ -98,8 +109,18 @@ class HomeController < ApplicationController
     reservation.complete
     clear_form_draft
     remember_lead(@form) unless @form.newsletter?
-    message = @form.newsletter? ? "Thanks. You are on the list." : "We received your message and will reply soon."
+    message = if @form.newsletter?
+                "Thanks. You are on the list."
+              elsif @form.review_label.present?
+                "We received your #{@form.review_label} request and will reply soon."
+              else
+                "We received your message and will reply soon."
+              end
     redirect_form(message, notice: true)
+  end
+
+  def contact
+    @review_offer = WorkflowOffer.find(params[:review])
   end
 
   private
@@ -107,7 +128,7 @@ class HomeController < ApplicationController
   def form_params
     permitted = params.require(:form).permit(
       :reason, :name, :email, :company_name, :cover_letter, :phone, :need_type, :project_type,
-      :submission_id, :utm_source, :utm_medium, :utm_campaign, :landing_path, :placement
+      :submission_id, :utm_source, :utm_medium, :utm_campaign, :landing_path, :placement, :review
     )
     %w[utm_source utm_medium utm_campaign placement].each do |key|
       permitted[key] = nil unless permitted[key].to_s.match?(/\A[a-z0-9][a-z0-9_-]{0,40}\z/i)
@@ -141,7 +162,8 @@ class HomeController < ApplicationController
       "landing_path" => form.landing_path,
       "utm_source" => form.utm_source,
       "utm_medium" => form.utm_medium,
-      "utm_campaign" => form.utm_campaign
+      "utm_campaign" => form.utm_campaign,
+      "industry" => form.industry.to_s.match?(/\A[a-z]{1,20}\z/) ? form.industry : nil
     }.compact
   end
 
@@ -181,9 +203,6 @@ class HomeController < ApplicationController
   end
 
   def projects
-  end
-
-  def contact
   end
 
   def derisk_projects

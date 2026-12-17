@@ -2,8 +2,12 @@
 <% recaptcha_field_id = local_assigns.fetch(:recaptcha_field_id, "g-recaptcha-response-contact") %>
 <% id_prefix = local_assigns.fetch(:id_prefix, "project") %>
 <% placement = local_assigns.fetch(:placement, "project") %>
+<% review = local_assigns[:review] %>
 <% draft = session.delete(:form_draft).to_h %>
 <%= f.hidden_field :submission_id, value: SecureRandom.uuid, id: "#{id_prefix}_submission_id" %>
+<% if review %>
+  <%= f.hidden_field :review, value: review.key, id: "#{id_prefix}_review" %>
+<% end %>
 <%= f.hidden_field :placement, value: placement, id: "#{id_prefix}_placement" %>
 <%= f.hidden_field :utm_source, id: "#{id_prefix}_utm_source" %>
 <%= f.hidden_field :utm_medium, id: "#{id_prefix}_utm_medium" %>
@@ -25,6 +29,7 @@
     <%= f.text_field :company_name, class: "form-control", placeholder: "Company Name", id: "#{id_prefix}_company_name", value: draft["company_name"] %>
   </div>
 </div>
+<% unless review %>
 <div class="col-12 mb-4"<% if local_assigns[:nosnippet_need] %> data-nosnippet<% end %>>
   <%= f.select :need_type,
     [
@@ -42,9 +47,13 @@
     { include_blank: "What do you need?*", selected: draft["need_type"] },
     { class: "form-control form-select", required: true, "aria-label": "What do you need?", id: "#{id_prefix}_need_type" } %>
 </div>
+<% end %>
 <%# [[AHMAD: budget field yes/no]] — do not add budget select until confirmed %>
+<% if review %>
+  <p class="mb-3">A general description is enough. Please leave out names, invoices, patient details, case records and passwords.</p>
+<% end %>
 <div class="col-12 mb-4">
-  <%= f.text_area :cover_letter, class: "form-control", placeholder: "Message*", required: true, rows: 5, id: "#{id_prefix}_cover_letter", value: draft["cover_letter"] %>
+  <%= f.text_area :cover_letter, class: "form-control", placeholder: (review ? review.message_prompt : "Message*"), required: true, rows: 5, id: "#{id_prefix}_cover_letter", value: draft["cover_letter"] %>
 </div>
 <% if recaptcha_site_key.present? %>
   <%= hidden_field_tag 'g-recaptcha-response', '', id: recaptcha_field_id %>

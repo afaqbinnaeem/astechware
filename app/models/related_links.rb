@@ -166,6 +166,7 @@ class RelatedLinks
     ],
     "case-studies/construction-management-platform" => [
       { label: "Construction industry solutions", path: :industry_construction_path },
+      { label: "Invoice workflow review", path: "/solutions/construction#invoice-review" },
       { label: "QuickBooks Online integration", path: "/integrations/quickbooks-online" },
       { label: "Microsoft 365 / Outlook", path: "/integrations/microsoft-365-outlook" }
     ],
@@ -365,6 +366,7 @@ class RelatedLinks
     "integrations/quickbooks-online" => [
       { label: "Construction industry", path: :industry_construction_path },
       { label: "Construction platform case study", path: -> { case_study_path("construction-management-platform") } },
+      { label: "Multi-company construction guide", path: "/blogs/multi-company-construction-software-quickbooks" },
       { label: "API integration services", path: :api_integrations_path },
       { label: "Microsoft 365 / Outlook", path: "/integrations/microsoft-365-outlook" }
     ],

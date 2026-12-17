@@ -665,6 +665,13 @@ module ApplicationHelper
     blog_articles_catalog.select { |article| blog_article_published?(article) }
   end
 
+  def published_guide_link(slug, text, html_options = {})
+    article = blog_articles_list.find { |item| item[:slug] == slug }
+    return if article.blank?
+
+    link_to(text, article[:path].call, html_options)
+  end
+
 
   # Planned dates are pinned per slug so catalogue order cannot move them.
   # Guides already public on 17 December 2026 stay public. Later slugs stay

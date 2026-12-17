@@ -14,7 +14,11 @@
           Tell us what&apos;s slowing your team down
         </h1>
         <p class="lead mb-5 hero-lead" style="max-width: 36rem">
-          Book a 30-minute call or send us a message. We reply within one business day. We work with teams in the US, UK, Canada and Australia.
+          <% if @review_offer %>
+            One conversation about this process, and one change your team can try. We work with teams in the US, UK, Canada and Australia.
+          <% else %>
+            Book a 30-minute call or send us a message. We reply within one business day. We work with teams in the US, UK, Canada and Australia.
+          <% end %>
         </p>
       </div>
     </div>
@@ -26,13 +30,21 @@
     <%= render "shared/untangle_line_background", tone: "gradient" %>
     <div class="container untangle-line-content">
       <div class="text-center mb-4">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Tell us about your project</h2>
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block"><%= @review_offer ? @review_offer.name : "Tell us about your project" %></h2>
       </div>
-      <%= render "shared/contact_after_touch" %>
-      <%= form_for :form, url: submit_form_path, method: :post, class: 'contact-form home-contact-form', data: {turbo: false, remote: true} do |f| %>
+      <% if params[:review].present? && @review_offer.blank? %>
+        <p class="text-center">That review is not available. You can send this as a project enquiry instead.</p>
+      <% elsif @review_offer %>
+        <p class="text-center mx-auto mb-4" style="max-width: 40rem;"><%= @review_offer.message_prompt %></p>
+        <p class="text-center"><%= link_to "Discuss a project instead", contact_path, class: "fw-semibold ajax" %></p>
+      <% end %>
+      <% unless @review_offer %>
+        <%= render "shared/contact_after_touch" %>
+      <% end %>
+      <%= form_for :form, url: submit_form_path, method: :post, class: 'contact-form home-contact-form', data: { turbo: false, remote: true, review: @review_offer&.key } do |f| %>
       <div class="row g-4 align-items-start">
         <div class="col-12 col-lg-7">
-          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-contact", submit_class: "btn btn-primary rounded-pill", nosnippet_need: true, id_prefix: "contact", placement: "contact" %>
+          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-contact", submit_class: "btn btn-primary rounded-pill", nosnippet_need: true, id_prefix: "contact", placement: "contact", review: @review_offer %>
         </div>
         <div class="col-12 col-lg-5">
           <%= render "shared/founder_book_box" %>

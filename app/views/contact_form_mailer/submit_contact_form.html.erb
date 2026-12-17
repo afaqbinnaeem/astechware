@@ -4,7 +4,7 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h1><%= @form.newsletter? ? "Newsletter signup" : "Project enquiry" %></h1>
+    <h1><%= @form.newsletter? ? "Newsletter signup" : (@form.review_label.presence || "Project enquiry") %></h1>
     <p>From: <%= @form.name %></p>
     <h3>Email: <%= @form.email %></h3>
     <% if @form.phone.present? %>

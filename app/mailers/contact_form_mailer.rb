@@ -3,7 +3,13 @@ class ContactFormMailer < ApplicationMailer
     @form = form
     mail(
       to: "ahmad@astechwareaiagency.com",
-      subject: form.newsletter? ? "Newsletter signup from the website" : "Project enquiry from the website",
+      subject: if form.newsletter?
+               "Newsletter signup from the website"
+             elsif form.review_label.present?
+               "#{form.review_label} from the website"
+             else
+               "Project enquiry from the website"
+             end,
       reply_to: form.email
     )
   end

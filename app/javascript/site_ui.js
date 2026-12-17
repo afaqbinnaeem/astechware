@@ -1069,6 +1069,58 @@ function fillCampaignFields(form) {
   })
 }
 
+function trackOffer(industry) {
+  if (!industry || !/^[a-z]{1,20}$/.test(industry)) return
+  try {
+    if (sessionStorage.getItem("astech_offer") === industry) return
+    sessionStorage.setItem("astech_offer", industry)
+  } catch (error) {
+    return
+  }
+  if (typeof window.gtag !== "function") return
+  window.gtag("event", "offer_select", {
+    industry: industry,
+    page_slug: window.location.pathname.replace(/^\//, "") || "home"
+  })
+}
+
+function watchOffers() {
+  document.querySelectorAll("[data-offer]").forEach((link) => {
+    if (link.dataset.offerBound === "1") return
+    link.dataset.offerBound = "1"
+    link.addEventListener("click", () => trackOffer(link.dataset.offer))
+  })
+  const form = document.querySelector("form[data-review]")
+  if (form) trackOffer(form.dataset.review)
+}
+
+function watchFormStart() {
+  document.querySelectorAll("form.contact-form").forEach((form) => {
+    if (form.dataset.startBound === "1") return
+    form.dataset.startBound = "1"
+    form.addEventListener("focusin", (event) => {
+      const field = event.target
+      if (!field.matches || !field.matches("input, textarea, select") || field.type === "hidden") return
+      if (form.dataset.started === "1") return
+      form.dataset.started = "1"
+      if (typeof window.gtag !== "function") return
+      const payload = {}
+      if (form.dataset.review) payload.industry = form.dataset.review
+      const placement = form.querySelector('[name="form[placement]"]')
+      if (placement && placement.value) payload.placement = placement.value
+      window.gtag("event", "form_start", payload)
+    })
+  })
+}
+
+function printWorksheets() {
+  document.querySelectorAll("[data-print-worksheet]").forEach((button) => {
+    if (button.dataset.printBound === "1") return
+    button.dataset.printBound = "1"
+    button.addEventListener("click", () => window.print())
+  })
+}
+
 function emitLead() {
   const node = document.getElementById("lead-event")
   if (!node || node.dataset.emitted === "1") return
@@ -1105,6 +1157,12 @@ document.addEventListener("DOMContentLoaded", rememberCampaign)
 document.addEventListener("turbo:load", rememberCampaign)
 document.addEventListener("DOMContentLoaded", emitLead)
 document.addEventListener("turbo:load", emitLead)
+document.addEventListener("DOMContentLoaded", watchOffers)
+document.addEventListener("turbo:load", watchOffers)
+document.addEventListener("DOMContentLoaded", watchFormStart)
+document.addEventListener("turbo:load", watchFormStart)
+document.addEventListener("DOMContentLoaded", printWorksheets)
+document.addEventListener("turbo:load", printWorksheets)
 document.addEventListener("click", trackCalendarClick)
 document.addEventListener("submit", (event) => {
   const form = event.target
