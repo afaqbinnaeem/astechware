@@ -17,7 +17,7 @@ RSpec.describe "Workflow reviews", type: :request do
     offers = body.index('id="where-work-gets-stuck"')
     expect(featured).to be < offers
     expect(body).to include("Where does work get stuck?")
-    expect(body).to include("Pick one task your team handles every week.")
+    expect(body).to include("short written assessment")
     expect(body).to include("/solutions/construction#invoice-review")
     expect(body).to include("/solutions/private-clinics#clinic-review")
     expect(body).to include("/solutions/logistics#dispatch-review")

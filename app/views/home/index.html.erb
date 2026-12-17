@@ -30,7 +30,7 @@
     },
     {
       q: "How much does a project cost?",
-      a: "It depends on what you need, so we don't publish prices. After a free 30-minute call you get a written scope, split into milestones, with a fixed price for each milestone before any work starts."
+      a: "It depends on what you need, so we don't publish prices. A free workflow review ends with a short written assessment of one task. For a full build, after a discovery call you get a written scope split into milestones, with a fixed price for each milestone before any work starts."
     }
   ]
 %>
@@ -83,9 +83,9 @@
   { key: "field-service", label: "Field service", src: "home/hero-industries/field-service.webp" },
   { key: "marketing", label: "Marketing", src: "home/hero-industries/marketing.webp" }
 ] %>
-<div class="hero-section py-5">
+<div class="hero-section py-4 py-lg-5">
   <div class="container">
-    <div class="row align-items-center min-vh-50 hero-row">
+    <div class="row align-items-start hero-row">
       <div class="col-12 col-lg-6 text-start">
         <p class="text-uppercase small fw-semibold mb-3 hero-eyebrow">
           AI, AUTOMATION &amp; CUSTOM SOFTWARE
@@ -93,20 +93,32 @@
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
           Software that takes the busywork off <span class="hero-word" aria-live="off">legal teams</span>
         </h1>
-        <p class="lead mb-4 hero-lead" style="max-width: 42rem;">
+        <p class="lead mb-4 hero-lead" style="max-width: 40rem;">
           We build custom software and AI around the tools your team already uses. That might mean turning a plan into an estimate, a phone call into a booking, or an emailed request into a job your team can track.
         </p>
         <div class="d-flex flex-column flex-sm-row gap-3 justify-content-start align-items-stretch hero-cta-row">
-          <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-lg rounded-pill px-4 hero-btn-primary", style: "width: min(351px, 100%); max-width: 100%;" %>
-          <%= link_to "See the work we've delivered", case_studies_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 d-flex align-items-center justify-content-center hero-btn-outline ajax", style: "width: min(351px, 100%); max-width: 100%;" %>
+          <%= link_to "See client projects", "/#featured-work", class: "btn btn-primary btn-lg rounded-pill px-4 hero-btn-primary" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 d-flex align-items-center justify-content-center hero-btn-outline ajax" %>
         </div>
-        <p class="mt-4 mb-0 hero-verified-result" style="max-width: 36rem;">
-          One contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.
-          <%= link_to "See the contractor project", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %>.
-        </p>
+        <div class="mt-4 hero-verified-result d-lg-none" style="max-width: 36rem;">
+          <p class="mb-2">A general contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.</p>
+          <p class="mb-0"><%= link_to "See how the contractor keeps the books separate", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %></p>
+        </div>
       </div>
       <div class="col-12 col-lg-6 mt-4 mt-lg-0">
-        <div class="hero-industry-stage" aria-hidden="true">
+        <div class="hero-contractor-example d-none d-lg-block p-4">
+          <p class="mb-3 hero-verified-result">A general contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.</p>
+          <p class="mb-3"><%= link_to "See how the contractor keeps the books separate", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %></p>
+          <figure class="hero-books-illustration mb-0">
+            <figcaption class="small text-muted mb-2">Illustrative company labels</figcaption>
+            <ul class="list-unstyled mb-0 hero-books-list">
+              <li><strong>Company A</strong> — its own QuickBooks books</li>
+              <li><strong>Company B</strong> — its own QuickBooks books</li>
+              <li><strong>Company C</strong> — its own QuickBooks books</li>
+            </ul>
+          </figure>
+        </div>
+        <div class="hero-industry-stage d-lg-none mt-4" aria-hidden="true">
           <% hero_industries.each_with_index do |item, idx| %>
             <div class="hero-industry-slide<%= idx.zero? ? ' is-active' : '' %>" data-industry="<%= item[:key] %>">
               <%= render "shared/image_backdrop",
@@ -163,52 +175,79 @@
   <%= render "shared/track_lines_background", tone: "white" %>
   <div class="container track-lines-content">
     <div class="text-center mb-5">
-      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Systems we&apos;ve built and run in production</h2>
+      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">What we built for clients</h2>
     </div>
     <div class="row g-4 track-lines-grid">
-      <div class="col-12 col-md-6 col-lg-3">
-        <%= link_to case_study_path("construction-management-platform"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
-          <div class="build-system-card p-4 h-100">
-            <span class="case-pill">Construction</span>
-            <h3 class="h5 mb-2">From estimate line to paid subcontract</h3>
-            <p class="fw-bold mb-2 small">Three companies, one login, each with its own QuickBooks.</p>
-            <p class="mb-0 small">A Las Vegas general contractor running three companies on disconnected tools. We built one platform for estimating from plan PDFs, subcontracts, invoices and payments, with each company synced to its own QuickBooks.</p>
-          </div>
-        <% end %>
-      </div>
-      <div class="col-12 col-md-6 col-lg-3">
-        <%= link_to case_study_path("serva-legal-process-serving"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
-          <div class="build-system-card p-4 h-100">
-            <span class="case-pill">Legal</span>
-            <h3 class="h5 mb-2">Serva Legal</h3>
-            <p class="fw-bold mb-2 small">From an emailed instruction to a signed affidavit and invoice.</p>
-            <p class="mb-0 small">Serva Legal, a Canadian process serving company, was running on Gmail and spreadsheets. We built a platform that reads incoming jobs from email and dispatches servers with GPS and photo proof. The office reviews the server’s notes before preparing the affidavit and invoice.</p>
-          </div>
-        <% end %>
-      </div>
-      <div class="col-12 col-md-6 col-lg-3">
-        <%= link_to case_study_path("private-clinic-booking-scribe"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
-          <div class="build-system-card p-4 h-100">
-            <span class="case-pill">Healthcare</span>
-            <h3 class="h5 mb-2">Booking and a note the provider signs</h3>
-            <p class="fw-bold mb-2 small">Phone and online booking follow the same rules.</p>
-            <p class="mb-0 small">A draft note stays out of the chart until a provider approves it.</p>
-          </div>
-        <% end %>
-      </div>
-      <div class="col-12 col-md-6 col-lg-3">
-        <%= link_to case_study_path("shoreline-waste-logistics"), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
-          <div class="build-system-card p-4 h-100">
-            <span class="case-pill">Logistics</span>
-            <h3 class="h5 mb-2">Cans to the curb and back</h3>
-            <p class="fw-bold mb-2 small">A photo records the curb visit, not the town’s collection.</p>
-            <p class="mb-0 small">Shoreline Waste Solution rolls rental cans to the curb and brings them back. We built route planning and a driver app. The municipality or hauler collects the trash.</p>
-          </div>
-        <% end %>
-      </div>
+      <% [
+        ["Construction", "Keeping three companies’ bills separate", "A Las Vegas contractor tracks estimates, subcontracts and payments together. Each bill follows the company that owns the work into QuickBooks Online.", "construction-management-platform"],
+        ["Legal", "From an emailed instruction to an affidavit", "Serva Legal’s office checks the original request, dispatches the server and reviews the field notes before preparing an affidavit and invoice.", "serva-legal-process-serving"],
+        ["Logistics", "What happened at this curb visit?", "Shoreline Waste Solution plans visits around rental bookings. When a customer calls, the office can pull up the driver’s photo for that stop.", "shoreline-waste-logistics"],
+        ["Healthcare", "From booking to an approved visit note", "A private clinic group connects scheduling to athenahealth. The provider checks and corrects the draft before the signed note reaches the chart.", "private-clinic-booking-scribe"]
+      ].each do |sector, title, summary, slug| %>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="build-system-card p-4 h-100">
+            <p class="case-pill mb-2">Client project · <%= sector %></p>
+            <h3 class="h5 mb-2"><%= link_to title, case_study_path(slug), class: "text-decoration-none text-dark ajax" %></h3>
+            <p class="mb-0 small"><%= summary %></p>
+          </article>
+        </div>
+      <% end %>
     </div>
     <div class="text-center mt-5">
       <%= link_to "See all case studies", case_studies_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax track-lines-button" %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/homepage_offers" %>
+
+<%# Lead with a cleared Shoreline quotation tied to the logistics project %>
+<% home_reviews = [
+  { name: "Zach Marion", role: "Founder, Shoreline Waste Solution", quote: "Responsive, detail-oriented, and focused on delivering quality results.", image: "ahmad/clients/zach.jpg", link: "https://www.upwork.com/freelancers/~01eb09bb74c3e6d04b", link_label: "Read on Upwork", project_path: "/case-studies/shoreline-waste-logistics", project_label: "Shoreline curb-visit project" },
+  { name: "Dale Merritt", role: "CEO, GolfPay360", quote: "Been working with Ahmad for almost two years, and he's been great to work with. One of the most reliable developers I've had the pleasure to work with.", image: "ahmad/clients/golf.jpeg", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn", project_path: "/case-studies/golfpay360-tee-time-booking", project_label: "GolfPay360 booking project" },
+  { name: "Joseph Chiavatti", role: "Technology Founder & REALTOR®", quote: "They care about making sure the project is completed the correct way and are quick to communicate on the channels we use.", image: "ahmad/clients/joseph.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
+  { name: "Nathan", role: "Founder at Vestra Software", quote: "Working with Ahmad has been an incredible experience. They have demonstrated deep technical expertise, clear communication, and a commitment to delivering a high-quality product to our team.", image: "ahmad/clients/nathan.jpeg", link: "https://www.upwork.com/freelancers/ahmadkamrans", link_label: "Read on Upwork", project_path: "/case-studies/vestra-payments", project_label: "Vestra payments project" },
+  { name: "FKA Novara", role: "Startup Founder", quote: "We came to meet Ahmad in 2020 as a startup looking for a developer who could finalize a mockup based on Ruby on Rails. With Ahmad and A'sTechware's help, we brought our application into production, achieving excellent stability and fully meeting customer requirements.", image: "ahmad/clients/Screenshot_1.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
+  { name: "Sven-Volker Nowarra", role: "In-A-Gadda-Da-Vida", quote: "Working with Ahmad for more than a year, we are highly confident with the work and consider the results delivered production ready. We are happy to continue our work with Ahmad and A'sTechware and are highly confident with their work.", image: "ahmad/clients/sven.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
+  { name: "William Schoeffler", role: "Co-Founder and Product @ Hitch", quote: "Ahmad is one of the hardest working engineers I've met. They worked endlessly and around the clock to make incredibly quick progress and took responsibility before deployment by doing detailed testing.", image: "ahmad/clients/william.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
+  { name: "Anthony Barry", role: "MBA | Investor", quote: "Its been a pleasure to work with since they joined the team. They are cooperative, responsive, and will go the extra yard to meet time-sensitive priorities.", image: "ahmad/clients/IMG_9811.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
+  { name: "Ben Selland", role: "Principal at Selland Technologies", quote: "Ahmad is an excellent engineer with a strong eye for details. I enjoy working with Ahmad day to day and our team members do as well.", image: "ahmad/clients/ben-selland.jpeg", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
+  { name: "Ania Dergachev", role: "Head, Product Design Studio", quote: "Ahmad consistently demonstrate reliability and are great team players. They tackle complex problems with a positive attitude and strong determination to find the best solution.", image: "ahmad/clients/ania.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
+  { name: "Brianne Harvey", role: "Founder at Restaurant Resource", quote: "Ahmad has been an exceptional contractor, and we feel incredibly fortunate to have found him. He brings deep technical knowledge to the table, offers thoughtful feedback, and consistently recommends smarter, more efficient solutions.", image: "ahmad/clients/Brianne.jpeg", link: "https://www.upwork.com/freelancers/ahmadkamrans", link_label: "Read on Upwork", project_path: "/case-studies/restaurant-resource-rescue", project_label: "Restaurant Resource project" }
+] %>
+<section class="home-reviews-section quote-line-section section-tone-white" id="ahmad_clients">
+  <div class="quote-line quote-line--left" aria-hidden="true"></div>
+  <div class="quote-line quote-line--right" aria-hidden="true"></div>
+  <div class="container quote-line-content">
+    <div class="text-center mb-4 mb-lg-5">
+      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">What clients say</h2>
+      <p class="mb-0"><%= link_to "Read client reviews", reviews_path, class: "service-card-link ajax" %></p>
+    </div>
+    <div class="clients-testimonials-slider position-relative">
+      <% home_reviews.each do |review| %>
+        <div class="clients-slide">
+          <article class="review-feature-card">
+            <div class="review-feature-copy">
+              <p class="review-feature-quote"><%= review[:quote] %></p>
+              <div class="review-feature-person">
+                <p class="review-feature-name"><%= review[:name] %></p>
+                <p class="review-feature-role"><%= review[:role] %></p>
+                <% if review[:project_path].present? %>
+                  <p class="mb-2 small"><%= link_to review[:project_label], review[:project_path], class: "ajax fw-semibold" %></p>
+                <% end %>
+                <a href="<%= review[:link] %>" target="_blank" rel="noopener noreferrer" class="review-feature-link"><%= review[:link_label] %></a>
+              </div>
+            </div>
+            <div class="review-feature-media">
+              <% if review[:image].present? %>
+                <%= image_tag review[:image], alt: "#{review[:name]}, #{review[:role]}", loading: "lazy" %>
+              <% else %>
+                <div class="review-feature-placeholder" aria-hidden="true"><%= review[:name].to_s.first %></div>
+              <% end %>
+            </div>
+          </article>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>
@@ -308,8 +347,6 @@
   </div>
 </div>
 
-<%= render "shared/homepage_offers" %>
-
 <%= render "home/tools_platforms", section_class: "py-5 section-tone-gradient", section_id: "tools-we-work-with", collapse_on_mobile: true %>
 
 <%# 6b. Founder video: add click-to-play YouTube here later with transcript + VideoObject schema %>
@@ -393,61 +430,60 @@
           </div>
         </div>
         <p class="text-center text-muted small mb-3">Weekly demos · Full visibility · No forced retainers</p>
-        <p class="text-center mb-0">
+        <p class="text-center mb-2">
           <%= link_to "How we de-risk projects →", derisk_projects_path, class: "service-card-link ajax" %>
+        </p>
+        <p class="text-center mb-0">
+          <%= link_to "Read the engineering methodology →", methodology_path, class: "service-card-link ajax" %>
         </p>
   </div>
 </section>
 
-<!-- 9. Client reviews (Netsol-style featured quote + portrait) -->
-<% home_reviews = [
-  { name: "Dale Merritt", role: "CEO, GolfPay360", quote: "Been working with Ahmad for almost two years, and he's been great to work with. One of the most reliable developers I've had the pleasure to work with.", image: "ahmad/clients/golf.jpeg", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
-  { name: "Joseph Chiavatti", role: "Technology Founder & REALTOR®", quote: "They care about making sure the project is completed the correct way and are quick to communicate on the channels we use.", image: "ahmad/clients/joseph.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
-  { name: "Zach Marion", role: "Founder, Shoreline Waste Solution", quote: "Responsive, detail-oriented, and focused on delivering quality results.", image: "ahmad/clients/zach.jpg", link: "https://www.upwork.com/freelancers/~01eb09bb74c3e6d04b", link_label: "Read on Upwork" },
-  { name: "Nathan", role: "Founder at Vestra Software", quote: "Working with Ahmad has been an incredible experience. They have demonstrated deep technical expertise, clear communication, and a commitment to delivering a high-quality product to our team.", image: "ahmad/clients/nathan.jpeg", link: "https://www.upwork.com/freelancers/ahmadkamrans", link_label: "Read on Upwork" },
-  { name: "FKA Novara", role: "Startup Founder", quote: "We came to meet Ahmad in 2020 as a startup looking for a developer who could finalize a mockup based on Ruby on Rails. With Ahmad and A'sTechware's help, we brought our application into production, achieving excellent stability and fully meeting customer requirements.", image: "ahmad/clients/Screenshot_1.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
-  { name: "Sven-Volker Nowarra", role: "In-A-Gadda-Da-Vida", quote: "Working with Ahmad for more than a year, we are highly confident with the work and consider the results delivered production ready. We are happy to continue our work with Ahmad and A'sTechware and are highly confident with their work.", image: "ahmad/clients/sven.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
-  { name: "William Schoeffler", role: "Co-Founder and Product @ Hitch", quote: "Ahmad is one of the hardest working engineers I've met. They worked endlessly and around the clock to make incredibly quick progress and took responsibility before deployment by doing detailed testing.", image: "ahmad/clients/william.jpeg", link: "https://www.linkedin.com/services/page/994512312108a6b17b", link_label: "Read on LinkedIn" },
-  { name: "Anthony Barry", role: "MBA | Investor", quote: "Its been a pleasure to work with since they joined the team. They are cooperative, responsive, and will go the extra yard to meet time-sensitive priorities.", image: "ahmad/clients/IMG_9811.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
-  { name: "Ben Selland", role: "Principal at Selland Technologies", quote: "Ahmad is an excellent engineer with a strong eye for details. I enjoy working with Ahmad day to day and our team members do as well.", image: "ahmad/clients/ben-selland.jpeg", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
-  { name: "Ania Dergachev", role: "Head, Product Design Studio", quote: "Ahmad consistently demonstrate reliability and are great team players. They tackle complex problems with a positive attitude and strong determination to find the best solution.", image: "ahmad/clients/ania.png", link: "https://www.linkedin.com/in/engr-ahmad-kamran", link_label: "Read on LinkedIn" },
-  { name: "Brianne Harvey", role: "Founder at Restaurant Resource", quote: "Ahmad has been an exceptional contractor, and we feel incredibly fortunate to have found him. He brings deep technical knowledge to the table, offers thoughtful feedback, and consistently recommends smarter, more efficient solutions.", image: "ahmad/clients/Brianne.jpeg", link: "https://www.upwork.com/freelancers/ahmadkamrans", link_label: "Read on Upwork" }
-] %>
-<section class="home-reviews-section quote-line-section section-tone-white" id="ahmad_clients">
-  <div class="quote-line quote-line--left" aria-hidden="true"></div>
-  <div class="quote-line quote-line--right" aria-hidden="true"></div>
-  <div class="container quote-line-content">
-    <div class="text-center mb-4 mb-lg-5">
-      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">What clients say</h2>
-      <p class="mb-0"><%= link_to "Read all client reviews", reviews_path, class: "service-card-link ajax" %></p>
-    </div>
-    <div class="clients-testimonials-slider position-relative">
-      <% home_reviews.each do |review| %>
-        <div class="clients-slide">
-          <article class="review-feature-card">
-            <div class="review-feature-copy">
-              <p class="review-feature-quote"><%= review[:quote] %></p>
-              <div class="review-feature-person">
-                <p class="review-feature-name"><%= review[:name] %></p>
-                <p class="review-feature-role"><%= review[:role] %></p>
-                <a href="<%= review[:link] %>" target="_blank" rel="noopener noreferrer" class="review-feature-link"><%= review[:link_label] %></a>
+<!-- 11. About (before FAQ) -->
+<% about_photo = Rails.root.join("app/assets/images/about-office.jpg") %>
+<section class="py-5 section-tone-white" id="about_us">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-7">
+        <h2 class="heading-border home-about-heading mb-3 pb-3">About A&apos;sTechware</h2>
+        <p class="mb-3">
+          <%# [[AHMAD: exact registered name, e.g. "Astechware LLC"]] %>
+          Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. A&apos;sTechware (AsTechware LLC) is led by founder Ahmad Kamran, with a team of 20–25 people.
+        </p>
+        <p class="mb-3">
+          We build systems that run every day with real customers, connected to the tools our clients already use, and we stay with them after launch.
+        </p>
+        <p class="mb-0">
+          <%= link_to "More about us →", about_path, class: "home-about-more ajax" %>
+        </p>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="home-about-visual">
+          <% if about_photo.exist? %>
+            <%= image_tag "about-office.jpg", alt: "A'sTechware office", loading: "lazy" %>
+          <% else %>
+            <div class="home-about-stats">
+              <div>
+                <div class="metric-number">20–25</div>
+                <div class="metric-label">people on the team</div>
+              </div>
+              <div>
+                <div class="metric-number">35+</div>
+                <div class="metric-label">projects delivered</div>
+              </div>
+              <div>
+                <div class="metric-number metric-number-markets">US, UK, Canada, Australia</div>
+                <div class="metric-label">where our clients are</div>
               </div>
             </div>
-            <div class="review-feature-media">
-              <% if review[:image].present? %>
-                <%= image_tag review[:image], alt: "#{review[:name]}, #{review[:role]}", loading: "lazy" %>
-              <% else %>
-                <div class="review-feature-placeholder" aria-hidden="true"><%= review[:name].to_s.first %></div>
-              <% end %>
-            </div>
-          </article>
+          <% end %>
         </div>
-      <% end %>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 10. FAQ -->
+<!-- 10. FAQ (after derisk and about) -->
 <section class="py-5 section-tone-gradient" id="home-faq">
   <div class="container">
     <div class="text-center mb-5">
@@ -508,50 +544,6 @@
     });
   })();
 </script>
-
-<!-- 11. About -->
-<% about_photo = Rails.root.join("app/assets/images/about-office.jpg") %>
-<section class="py-5 section-tone-white" id="about_us">
-  <div class="container">
-    <div class="row g-4 align-items-center">
-      <div class="col-12 col-lg-7">
-        <h2 class="heading-border home-about-heading mb-3 pb-3">About A&apos;sTechware</h2>
-        <p class="mb-3">
-          <%# [[AHMAD: exact registered name, e.g. "Astechware LLC"]] %>
-          Software that takes the busywork off legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams. A&apos;sTechware (AsTechware LLC) is led by founder Ahmad Kamran, with a team of 20–25 people.
-        </p>
-        <p class="mb-3">
-          We build systems that run every day with real customers, connected to the tools our clients already use, and we stay with them after launch.
-        </p>
-        <p class="mb-0">
-          <%= link_to "More about us →", about_path, class: "home-about-more ajax" %>
-        </p>
-      </div>
-      <div class="col-12 col-lg-5">
-        <div class="home-about-visual">
-          <% if about_photo.exist? %>
-            <%= image_tag "about-office.jpg", alt: "A'sTechware office", loading: "lazy" %>
-          <% else %>
-            <div class="home-about-stats">
-              <div>
-                <div class="metric-number">20–25</div>
-                <div class="metric-label">people on the team</div>
-              </div>
-              <div>
-                <div class="metric-number">35+</div>
-                <div class="metric-label">projects delivered</div>
-              </div>
-              <div>
-                <div class="metric-number metric-number-markets">US, UK, Canada, Australia</div>
-                <div class="metric-label">where our clients are</div>
-              </div>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 12. Contact -->
 <div id="cta"></div>

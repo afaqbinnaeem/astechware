@@ -4,13 +4,13 @@ require "rails_helper"
 require "nokogiri"
 
 RSpec.describe "Release 4 first visit and layout", type: :request do
-  it "renders verified contractor proof after the homepage CTAs and before the industry catalogue" do
+  it "renders contractor proof near the hero and featured work before the industry catalogue" do
     get "/"
     expect(response).to have_http_status(:ok)
     body = response.body
 
-    expect(body).to include("One contractor runs three companies on one platform")
-    expect(body).to include("See the contractor project")
+    expect(body).to include("A general contractor runs three companies on one platform")
+    expect(body).to include("See how the contractor keeps the books separate")
     expect(body).to include('id="featured-work"')
 
     verified_at = body.index("hero-verified-result")
@@ -35,12 +35,11 @@ RSpec.describe "Release 4 first visit and layout", type: :request do
   end
 
   %w[construction healthcare logistics legal].each do |key|
-    it "uses the free-conversation offer wording for ?review=#{key}" do
+    it "uses the written-assessment offer wording for ?review=#{key}" do
       get "/contact", params: { review: key }
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Bring one recurring task to a free conversation")
-      expect(response.body).to include("we’ll suggest one change your team can try")
-        .or include("we'll suggest one change your team can try")
+      expect(response.body).to include(WorkflowOffer::CUSTOMER_PROMISE)
+      expect(response.body).not_to include("No written deliverable")
     end
   end
 

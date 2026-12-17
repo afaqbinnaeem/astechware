@@ -112,7 +112,7 @@ class HomeController < ApplicationController
     message = if @form.newsletter?
                 "Thanks. You are on the list."
               elsif @form.review_label.present?
-                "We received your #{@form.review_label} request and will reply soon."
+                WorkflowOffer::CONFIRMATION
               else
                 "We received your message and will reply soon."
               end
