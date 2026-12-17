@@ -20,6 +20,22 @@
             built: "Booking and an AI scribe, with the provider approving every note before it reaches the EHR.",
             result: "A provider-approved SOAP note with checked diagnosis codes." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            section_id: "what-reaches-chart",
+            heading: "What reaches the chart?",
+            caption: "Fictional visit note with no patient details.",
+            client_note: "Client project · private clinic group",
+            sample_note: "Fictional visit note",
+            rows: [
+              ["Appointment", "Tuesday at 10 a.m. is confirmed."],
+              ["Draft", "The note says “two weeks”. The duration needs review."],
+              ["Provider correction", "The provider changes the duration to “six weeks” and signs the note."],
+              ["Decision", "The approved wording goes to athenahealth. The draft stays out of the chart."]
+            ],
+            decision: "Appointment synchronization stays separate from approval of clinical text.",
+            next_link_label: "Review a clinic workflow",
+            next_link_path: "/solutions/private-clinics#clinic-review" %>
+
   <%= render "home/case_studies/rollout_notes", body: "We launched online and phone booking synced with athenahealth first, then the scribe with a first group of providers. The clinic’s leadership approved each stage, and providers tested the scribe on real visits, reviewing every draft against their own judgment before signing. We watched the booking sync for errors before each new location went live. Today providers correct anything flagged “VERIFY” before approving a note, the front desk handles booking issues, and our team monitors the athenahealth connection." %>
 
   <section class="py-5 bg-white" id="same-slot-test">
@@ -40,8 +56,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Synthetic appointment, draft, and signed views</h2>
-        <p class="large-para mb-3">Synthetic records only—no patient data. Appointment view: “Jordan Lee,” Tuesday 10:00, provider confirmed. Draft note: “Patient reports knee pain for two weeks,” with “VERIFY” on duration. Signed view: provider changes “two weeks” to “six weeks,” then approves; only then does the note reach athenahealth.</p>
-        <p class="large-para mb-0">Measured time from visit to signature is omitted here unless dates and the denominator are available and approved.</p>
+        <p class="large-para mb-0">Synthetic records only—no patient data. The decision walkthrough above shows how a draft duration moves from “two weeks” to “six weeks” before the approved wording reaches athenahealth.</p>
       </div>
     </div>
   </section>

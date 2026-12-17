@@ -20,6 +20,20 @@
             built: "Lookup moved to its own index. Supplier updates stay on a background path.",
             result: "A buyer can search while stock updates continue in the background." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "Why the final stock check can differ from search",
+            caption: "Search uses an index while stock refresh continues in the background.",
+            client_note: "Client project · Restaurant Resource",
+            sample_note: "Operational path",
+            rows: [
+              ["Search", "Lookup runs on its own index."],
+              ["Background", "Supplier stock refresh continues separately."],
+              ["Between steps", "A buyer may still see the last indexed figure until the next import."],
+              ["Decision", "Checkout checks stock when that step runs."]
+            ],
+            decision: "Search results are not a guarantee of the quantity at checkout." %>
+
+
   <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
 
   <section class="py-5 bg-white" id="search-vs-stock">

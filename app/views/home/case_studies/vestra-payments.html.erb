@@ -20,6 +20,20 @@
             built: "A payment orchestration layer that automates ledgering and split payouts at the point of transaction.",
             result: "On a $1,000 sample, the ledger shows $920, $50 and $30. A payout stays pending until that funding can be paid." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "How an allocation differs from a payout",
+            caption: "Sample rent allocation on a $1,000 charge.",
+            client_note: "Client project · Vestra",
+            sample_note: "Sample allocation",
+            rows: [
+              ["Collected", "$1,000 rent payment."],
+              ["Allocation", "$920 owner, $50 reserve, $30 platform fee."],
+              ["Payout state", "The payout can stay pending until funding is eligible."],
+              ["Decision", "An allocation is recorded before money can be withdrawn."]
+            ],
+            decision: "The ledger allocation is not the same moment as the eventual payout." %>
+
+
   <%= render "home/case_studies/client_quote", slug: "vestra-payments" %>
 
   <section class="py-5 bg-white" id="allocation-sample">

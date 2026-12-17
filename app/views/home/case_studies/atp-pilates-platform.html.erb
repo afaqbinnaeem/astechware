@@ -20,6 +20,20 @@
             built: "A React Native client app, booking for classes and sessions, an AI instructor and a Next.js studio dashboard.",
             result: "One app for booking sessions and following an AI instructor between classes." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            heading: "What a member sees before a staff edit is published",
+            caption: "Studio dashboard beside a synthetic member app.",
+            client_note: "Client project · ATP",
+            sample_note: "Synthetic member example",
+            rows: [
+              ["Staff edit", "While a staff member is making changes, the work stays on the device."],
+              ["Publish", "A deliberate save publishes the finished version."],
+              ["Member view", "A member opening the app halfway through an edit sees the last saved version."],
+              ["Decision", "Unpublished edits stay out of the member experience until save."]
+            ],
+            decision: "Third-party import such as Mindbody remains conditional on API access and rule checks." %>
+
+
   <section class="py-5 bg-white" id="dashboard-and-app">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">

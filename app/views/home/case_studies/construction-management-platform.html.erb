@@ -20,6 +20,23 @@
             built: "One platform for estimating, subcontracts, invoices and payments, with a company toggle.",
             result: "Each company syncs to its own QuickBooks." %>
 
+  <%= render "home/case_studies/decision_walkthrough",
+            section_id: "which-bill",
+            heading: "Which bill can move forward?",
+            caption: "Worked example with sample amounts. The client project keeps three companies’ books separate.",
+            client_note: "Client project",
+            sample_note: "Sample amounts",
+            headers: ["What the reviewer sees", "What happens next"],
+            rows: [
+              ["Approved subcontract of $95,000, plus $8,600 in approved changes", "The revised scope is $103,600."],
+              ["$40,000 already billed", "$63,600 remains before this review."],
+              ["$12,000 for work within the approved scope", "The reviewer can clear it for the correct company’s books."],
+              ["$2,400 for extra fixtures without an approved change", "Hold this amount for review. Ask for the change approval before posting."]
+            ],
+            decision: "If only the $12,000 clears, $51,600 remains. Never deduct the held $2,400 from the remaining balance.",
+            next_link_label: "Walk through an invoice check",
+            next_link_path: "/solutions/construction#invoice-review" %>
+
   <%# TODO: redacted screenshot from Ahmad, client's written OK %>
   <%= render "home/case_studies/proof_record" %>
   <%= render "home/case_studies/rollout_notes", body: "We launched estimating and subcontracts first, then invoices, payments and the QuickBooks sync. The owner approved each stage, and the estimator tested estimates on live bids. Before switching over, we ran a month of real subcontractor bills through the platform alongside the existing QuickBooks process and checked that each one landed in the right company with the right numbering. AP reviews bills that exceed the contract balance. If a sub’s insurance expires, payment stays on hold until current coverage is recorded. Our team handles fixes and changes." %>
