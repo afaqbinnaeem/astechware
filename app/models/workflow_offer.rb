@@ -7,7 +7,8 @@ class WorkflowOffer
   Offer = Struct.new(
     :key, :section_id, :name, :heading, :body, :takeaway,
     :proof_label, :proof_path, :request_label, :message_prompt,
-    :example, :worksheet_title, keyword_init: true
+    :example, :worksheet_title, :homepage_path, :guide_slug, :guide_label, :aside,
+    keyword_init: true
   )
 
   ALL = {
@@ -23,7 +24,65 @@ class WorkflowOffer
       request_label: "Request my free invoice workflow review",
       message_prompt: "Which step takes the most time when a bill arrives?",
       example: "Start with a $100,000 subcontract, $5,000 in approved changes and $94,000 already billed. The balance is $11,000. A $12,500 request is $1,500 over. An $11,000 request has no excess. The comparison prompts a review. It does not approve payment. This simplified example excludes tax, retainage and credits.",
-      worksheet_title: "Bill review worksheet"
+      worksheet_title: "Bill review worksheet",
+      homepage_path: "/solutions/construction#invoice-review",
+      guide_slug: "subcontractor-invoice-checks-before-quickbooks",
+      guide_label: "Check a bill against the remaining subcontract balance",
+      aside: "Looking at estimating instead? Use Discuss a project. One conversation covers this bill check and one change your team can try."
+    ),
+    "healthcare" => Offer.new(
+      key: "healthcare",
+      section_id: "clinic-review",
+      name: "Free clinic workflow review",
+      heading: "What happens after someone books by phone?",
+      body: "Choose one booking or follow-up that staff enter twice. We’ll trace what the caller hears, what the front desk sees and how staff verify the appointment reached the schedule.",
+      takeaway: "A confirmation step and a plan for who checks uncertain bookings.",
+      proof_label: "Follow a booking and a provider-approved note",
+      proof_path: "/case-studies/private-clinic-booking-scribe",
+      request_label: "Request my free clinic workflow review",
+      message_prompt: "Where does your team check the final booking? Please leave out patient information.",
+      example: "A caller requests Friday at 11. The scheduling system has yet to confirm it. The front desk needs to see a pending request and check the schedule before anyone tries again.",
+      worksheet_title: "Five questions for a booking demo",
+      homepage_path: "/solutions/private-clinics#clinic-review",
+      guide_slug: "ai-receptionist-for-clinics",
+      guide_label: "Try five questions for a booking demo",
+      aside: "One conversation covers this booking step and one change your team can try. For a larger clinic system, use Discuss a project."
+    ),
+    "logistics" => Offer.new(
+      key: "logistics",
+      section_id: "dispatch-review",
+      name: "Free dispatch review",
+      heading: "Who updates the driver when tomorrow’s route changes?",
+      body: "Pick a changed booking, missed stop or disputed visit. We’ll follow the update from the dispatcher to the driver and back to the office.",
+      takeaway: "A checklist for who changes the route, who confirms it and who resolves a missed stop.",
+      proof_label: "See how Shoreline verifies curb visits",
+      proof_path: "/case-studies/shoreline-waste-logistics",
+      request_label: "Request my free dispatch review",
+      message_prompt: "Which change is hardest for dispatch to get to a driver?",
+      example: "A guest moves checkout from Tuesday to Thursday. Dispatch moves the departure check, keeps the agreed collection-day tasks and asks the driver to confirm the new route.",
+      worksheet_title: "Route-change worksheet",
+      homepage_path: "/solutions/logistics#dispatch-review",
+      guide_slug: "vacation-rental-trash-service-calendar",
+      guide_label: "Work through a changed rental checkout",
+      aside: "One conversation covers this route change and one change your team can try. For a larger dispatch system, use Discuss a project."
+    ),
+    "legal" => Offer.new(
+      key: "legal",
+      section_id: "intake-review",
+      name: "Free process serving workflow review",
+      heading: "Where does your team retype the same instruction?",
+      body: "Describe one job from the first email to a draft affidavit. We’ll look at where the office checks changes and what the reviewer needs to see before signing.",
+      takeaway: "A checklist for intake, dispatch, the server’s notes and office review.",
+      proof_label: "Follow one instruction through Serva Legal",
+      proof_path: "/case-studies/serva-legal-process-serving",
+      request_label: "Request my free process serving workflow review",
+      message_prompt: "Which handoff would you like to walk through? Please leave out case details.",
+      example: "The original record contains three attachments. The imported file has two. Keep the discrepancy on the review list and assign someone to locate the missing attachment before switching that file over.",
+      worksheet_title: "Open-file comparison worksheet",
+      homepage_path: "/solutions/legal#intake-review",
+      guide_slug: "process-serving-software-migration-checklist",
+      guide_label: "Check open files before switching systems",
+      aside: "One conversation covers this handoff and one change your team can try. The law-firm callback example on this page is a separate sample. For other work, use Discuss a project."
     )
   }.freeze
 

@@ -1,0 +1,21 @@
+<section class="py-5 section-tone-gradient" id="where-work-gets-stuck">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Where does work get stuck?</h2>
+      <p class="mx-auto mb-0" style="max-width: 40rem; line-height: 1.7;">Pick one task your team handles every week. We’ll look at how it works today and suggest one change you can try.</p>
+    </div>
+    <div class="row g-4">
+      <% WorkflowOffer::ALL.each_value do |offer| %>
+        <div class="col-12 col-md-6 col-lg-3">
+          <%= link_to offer.homepage_path, class: "text-decoration-none text-dark d-block h-100", data: { offer: offer.key } do %>
+            <div class="build-system-card p-4 h-100">
+              <span class="case-pill">Free review</span>
+              <h3 class="h5 mb-2"><%= offer.name %></h3>
+              <p class="fw-bold mb-0 small"><%= offer.heading %></p>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

@@ -18,7 +18,7 @@ class ChatbotNewController < ApplicationController
 
     ## COMPANY KNOWLEDGE
     ### About A'sTechware
-    - AI and platform engineering partner founded in 2022 (Wyoming, USA LLC; engineering in Lahore, Pakistan), 20–25 person team, 35+ projects delivered, 99% client retention
+    - AI and platform engineering partner founded in 2022 (Wyoming, USA LLC; engineering in Lahore, Pakistan), 20–25 person team, 35+ projects delivered
     - Founded by Ahmad Kamran (Founder & CEO), leads strategy, client partnerships, and delivery
     - Contact: ahmad@astechware.com | Calendly: https://calendly.com/ahmadkamran/new-meeting
     - Based on production-first engineering philosophy, we ship systems that work under real operational pressure

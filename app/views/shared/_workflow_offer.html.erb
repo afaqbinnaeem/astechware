@@ -6,6 +6,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block"><%= offer.name %></h2>
         <div class="workflow-card p-4 p-lg-5">
+          <p class="small text-uppercase fw-semibold mb-2" style="letter-spacing: 0.04em;">One process. One change to try.</p>
           <h3 class="h5 mb-3"><%= offer.heading %></h3>
           <p style="line-height: 1.7;"><%= offer.body %></p>
           <p class="mb-0" style="line-height: 1.7;"><%= offer.takeaway %></p>
@@ -13,15 +14,17 @@
           <p class="mt-4 mb-4">
             <%= link_to offer.proof_label, offer.proof_path, class: "fw-semibold ajax" %>
           </p>
-          <% guide = published_guide_link("subcontractor-invoice-checks-before-quickbooks", "Check a bill against the remaining subcontract balance", class: "fw-semibold") %>
-          <% if guide.present? %>
-            <p class="mb-4"><%= guide %></p>
+          <% if offer.guide_slug.present? %>
+            <% guide = published_guide_link(offer.guide_slug, offer.guide_label, class: "fw-semibold") %>
+            <% if guide.present? %>
+              <p class="mb-4"><%= guide %></p>
+            <% end %>
           <% end %>
-          <div class="d-flex flex-column flex-sm-row gap-3">
+          <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
             <%= link_to offer.request_label, "/contact?review=#{offer.key}", class: "btn btn-primary rounded-pill", data: { offer: offer.key } %>
             <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary rounded-pill ajax" %>
           </div>
-          <p class="small text-muted mt-3 mb-0">Looking at estimating instead? Use Discuss a project. One conversation covers this bill check and one change your team can try.</p>
+          <p class="small text-muted mt-3 mb-0"><%= offer.aside %></p>
         </div>
       </div>
     </div>
