@@ -42,6 +42,7 @@ Commonly used in production (set as needed):
 - `REDIS_URL` (or `REDIS_HOST` / `REDIS_PORT`)
 - `GOOGLE_WORKSPACE_SMTP_USER`
 - `GOOGLE_WORKSPACE_SMTP_PASSWORD`
+- `MAIL_TO` (recipient for contact-form and unsubscribe notifications)
 - `OPENAI_API_KEY`
 - `OPENAI_MODEL` / `OPENAI_MODEL_NEW`
 - `CHATBOT_NEW`
