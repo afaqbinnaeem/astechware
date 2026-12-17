@@ -40,8 +40,7 @@ Commonly used in production (set as needed):
 - `PORT`
 - `ALLOWED_HOSTS`
 - `REDIS_URL` (or `REDIS_HOST` / `REDIS_PORT`)
-- `GOOGLE_WORKSPACE_SMTP_USER`
-- `GOOGLE_WORKSPACE_SMTP_PASSWORD`
+- `SENDGRID_API_KEY` (API key with Mail Send permission; mail is sent over HTTPS because outbound SMTP is blocked)
 - `MAIL_TO` (recipient for contact-form and unsubscribe notifications)
 - `OPENAI_API_KEY`
 - `OPENAI_MODEL` / `OPENAI_MODEL_NEW`

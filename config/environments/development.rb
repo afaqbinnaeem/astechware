@@ -27,19 +27,8 @@ Rails.application.configure do
   # config.action_mailer.delivery_method = :letter_opener
   # config.action_mailer.perform_deliveries = true
 
-  config.action_mailer.delivery_method = :smtp
   config.action_mailer.perform_deliveries = true
   config.action_mailer.raise_delivery_errors = true
-  # Private Email SMTP
-  config.action_mailer.smtp_settings = {
-    address: 'mail.privateemail.com',
-    port: 587,
-    domain: 'astechware.com',
-    user_name: ENV['GOOGLE_WORKSPACE_SMTP_USER'],
-    password: ENV['GOOGLE_WORKSPACE_SMTP_PASSWORD'],
-    authentication: :plain,
-    enable_starttls_auto: true
-  }
 
   # Enable/disable caching. By default caching is disabled.
   # Run rails dev:cache to toggle caching.
