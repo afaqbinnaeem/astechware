@@ -2,7 +2,7 @@ class ContactFormMailer < ApplicationMailer
   def submit_contact_form(form)
     @form = form
     mail(
-      to: "ahmad@astechwareaiagency.com",
+      to: "ahmad@astechware.com",
       subject: if form.newsletter?
                "Newsletter signup from the website"
              elsif form.review_label.present?

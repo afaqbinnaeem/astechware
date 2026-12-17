@@ -6,9 +6,9 @@ require_relative 'application'
 # Initialize the Rails application.
 Rails.application.initialize!
 
-# Google Workspace SMTP
+# Private Email SMTP
 ActionMailer::Base.smtp_settings = {
-  address: 'smtp.gmail.com',
+  address: 'mail.privateemail.com',
   port: 587,
   domain: 'astechware.com',
   user_name: ENV['GOOGLE_WORKSPACE_SMTP_USER'],
