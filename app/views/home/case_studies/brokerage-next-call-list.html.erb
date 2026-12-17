@@ -49,7 +49,29 @@
                 ["Eligible and due", "40", "39"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
+          Promised callbacks scannable by time on Jo’s sheet: 9:15 C-21 · 9:40 C-88 · 10:00 C-42. After the sample opt-out, C-42 leaves the call list; Jo (existing owner) still sees the commitment for staff review. Matching logic stays on the companion page.
+        </p>
+        <p class="large-para mb-3">Daily call-sheet template:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Promise</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Done</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
           Jo’s 10, then 9, is a subset of the eligible row. It is not added on top of the 8,400 contacts, and it is not added again onto 40 or 39. Four agents each have room for 10. If the team runs out of time slots, the supervisor reviews the remaining requests. A suppression overrides an overdue promise. Confirming a completed callback closes one task. A new request stays open. The list does not invent urgency, and it does not place a call on its own.
         </p>
       </div>
@@ -63,8 +85,11 @@
         <p class="large-para mb-4">
           We’d change a contact’s call preference after the morning list is built and check every agent’s list before the first call.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps showing requests and feedback on a listing. A team-wide callback list would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the inquiry-matching example", case_study_path("brokerage-inquiry-matching"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

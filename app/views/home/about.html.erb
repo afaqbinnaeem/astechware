@@ -1,7 +1,7 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "The Team Behind the Software",
-    description: "Ahmad Kamran leads A'sTechware (AsTechware LLC), building software for legal teams, clinics, contractors, wholesalers, field crews and brokerages.",
+    title: "About A'sTechware and Founder Ahmad Kamran",
+    description: "Ahmad Kamran leads A'sTechware (AsTechware LLC) from Wyoming, with engineering in Lahore. He joins design reviews, demos and escalations on client projects.",
     keywords: "A'sTechware, about A'sTechware, software development company, automation engineering, Ahmad Kamran, legal tech software, healthcare software, construction software, logistics automation"
   ) %>
   <% about_base = Rails.env.production? ? "https://astechware.com" : root_url.chomp("/") %>
@@ -27,8 +27,11 @@
         <h1 class="display-4 fw-bold mb-4" data-page-h1>
           About A&apos;sTechware
         </h1>
-        <p class="lead mb-0 hero-lead" style="max-width: 36rem">
-          Ahmad Kamran leads A&apos;sTechware, building software for legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.
+        <p class="lead mb-0 hero-lead" style="max-width: 40rem">
+          Ahmad Kamran leads A&apos;sTechware (AsTechware LLC) from Wyoming, with engineering in Lahore. He joins design reviews, demos and escalations so the client always has a clear owner. We build software for legal teams, clinics, contractors, wholesalers, field crews, brokerages, marketing teams and ops teams.
+        </p>
+        <p class="mt-4 mb-0">
+          <%= link_to "Read feedback from project owners", reviews_path, class: "service-card-link ajax" %>
         </p>
       </div>
     </div>

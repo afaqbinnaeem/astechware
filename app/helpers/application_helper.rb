@@ -277,14 +277,14 @@ module ApplicationHelper
       {
         slug: "proof-of-service-app-photo-gps",
         path: -> { blog_show_path("proof-of-service-app-photo-gps") },
-        title: "Proof of service app: how photo and GPS logs end \"you never came\" disputes",
-        seo_title: "Proof of Service App: End Pickup Disputes",
+        title: "Proof of service app: photo and GPS logs for route-based visits",
+        seo_title: "Proof of Service Apps for Route-Based Businesses",
         meta_description: "A'sTechware: A proof of service app with geofenced photo logs. What to capture at each stop, how billing ties in, and how to roll it out.",
         keywords: "proof of service app, photo proof of delivery, GPS proof of service, field service photo app, missed pickup disputes",
         category: "Logistics & field service",
         category_slug: "logistics",
-        excerpt_short: "A proof of service app with geofenced photo logs ends 'you never came' disputes. What to capture at each stop, how billing ties in, and how to roll it out.",
-        excerpt_long: "\"You never came\" is one of the most expensive sentences in a service business. Without proof, you either argue, send someone back, or give a credit. A proof of service app records exactly when and where each stop was done, with a photo, so the answer is on screen in seconds.",
+        excerpt_short: "A proof of service app with geofenced photo logs gives the office a visit record to review. What to capture at each stop, how billing ties in, and how to roll it out.",
+        excerpt_long: "\"You never came\" is one of the most expensive sentences in a service business. Without a visit record, you either argue, send someone back, or give a credit. A proof of service app records when and where a stop was logged, with a photo, so the office has something to review—not an automatic end to every dispute.",
         read_time: "5 min",
         date: "30 May 2026", date_iso: "2026-05-30",
         image_alt: "Driver app taking a geotagged photo at a service stop",
@@ -299,14 +299,14 @@ module ApplicationHelper
       {
         slug: "google-business-profile-hvac-job-photos",
         path: -> { blog_show_path("google-business-profile-hvac-job-photos") },
-        title: "Google Business Profile posts for HVAC: turn job photos into posts automatically",
-        seo_title: "Google Business Profile Posts for HVAC",
+        title: "Google Business Profile posts for HVAC: job photos with a manager approval step",
+        seo_title: "Google Business Profile Posts from HVAC Job Photos",
         meta_description: "A'sTechware: How HVAC companies turn job photos into Google Business Profile posts, with an approval step before anything publishes.",
         keywords: "Google Business Profile for HVAC, HVAC local SEO, Google Business Profile posts automation, HVAC marketing automation, job photos to Google posts",
         category: "Home services & HVAC",
         category_slug: "home-services",
-        excerpt_short: "How HVAC companies can turn technician job photos into Google Business Profile posts automatically, with an approval step, so local search gets fresh work.",
-        excerpt_long: "For most HVAC companies, the Google Business Profile brings in more calls than the website. Profiles that show fresh, real work in the right towns tend to look more trustworthy to customers. The problem is time: nobody in the office has an hour a day to write posts. Here is how to turn the photos your technicians already take into Google Business Profile posts automatically.",
+        excerpt_short: "How HVAC companies can turn technician job photos into Google Business Profile posts, with a manager approval step before anything publishes.",
+        excerpt_long: "For most HVAC companies, the Google Business Profile brings in more calls than the website. Profiles that show fresh, real work in the right towns tend to look more trustworthy to customers. The problem is time: nobody in the office has an hour a day to write posts. Here is how to turn the photos your technicians already take into drafts a manager can approve before anything publishes.",
         read_time: "5 min",
         date: "13 Mar 2026", date_iso: "2026-03-13",
         image_alt: "HVAC technician's job photo turned into a Google Business Profile post",
@@ -1192,7 +1192,6 @@ module ApplicationHelper
   # Profile URLs linked in the footer and on /reviews. Do not add profiles that are not in those templates.
   ORGANIZATION_SAME_AS = [
     "https://www.linkedin.com/company/astechware",
-    "https://www.upwork.com/freelancers/ahmadkamrans",
     "https://clutch.co/profile/astechware"
   ].freeze
 
@@ -1209,7 +1208,8 @@ module ApplicationHelper
       "logo" => organization_logo_url,
       "founder" => {
         "@type" => "Person",
-        "name" => "Ahmad Kamran"
+        "name" => "Ahmad Kamran",
+        "sameAs" => ["https://www.upwork.com/freelancers/ahmadkamrans"]
       },
       "address" => {
         "@type" => "PostalAddress",

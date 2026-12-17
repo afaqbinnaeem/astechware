@@ -5,7 +5,7 @@
    ] %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "API Integration & Data Pipeline Services",
+    title: "API Integration & Data Synchronization Services",
     description: "A'sTechware connects QuickBooks, Stripe, EHRs and MLS data, then builds the pipelines and reports that keep every number in sync.",
     keywords: "API integrations, QuickBooks integration, EHR integration, webhook retries, payment integrations, data pipelines, data engineering, reporting dashboards, data warehouse"
   ) %>
@@ -35,10 +35,27 @@
   h1: "Integrations, APIs and data",
   subtitle: "Connect the tools you already use so data moves on its own, lands in one place, and feeds reports your team can trust.",
   audiences: ["Teams retyping between systems", "SaaS products adding the integrations customers ask for", "Companies switching providers", "Owners pulling reports by hand from several tools"],
+  walkthrough: {
+    heading: "Example record map before the tools list",
+    table: {
+      headers: ["Field", "Source", "Destination", "Direction", "Conflict owner"],
+      rows: [
+        ["Job cost amount", "Operations platform", "QuickBooks Online bill or expense", "Ops → QuickBooks", "Controller reviews a mismatch against the job record before posting."],
+        ["Vendor name", "Ops vendor list", "QuickBooks vendor", "Ops → QuickBooks", "Bookkeeper merges duplicates; the integration does not invent a second vendor."],
+        ["Payment status", "QuickBooks Online", "Ops job payment flag", "QuickBooks → Ops", "Office lead checks a paid flag that disagrees with the open bill."]
+      ]
+    },
+    paragraphs: [
+      "Interrupted sync: QuickBooks returns a timeout after the bill draft is created. The safe retry looks up the external id before creating again, so a second click does not post a duplicate. Failures that stay open alert a person.",
+      "An integration assessment delivers the systems in scope, the field map, conflict owners, retry rules, and a written list of what is in or out of the first milestone. Named tools keep their own detail pages rather than long how-to copy here."
+    ],
+    link_label: "Connect job costs and bills to QuickBooks Online",
+    link_path: integration_path("quickbooks-online")
+  },
   builds: ["Two-way syncs (QuickBooks, EHRs, MLS, CRMs)", "Payment integrations", "Text and email messaging", "Webhooks with safe retries", "E-signature", "Booking calendar syncs", "Data pipelines into one database (Postgres, BigQuery or Snowflake)", "Reporting dashboards your team checks daily"],
   calls: [
     ["One source of truth for each record", nil],
-    ["Every sync retries safely", "Nothing is created twice."],
+    ["Every sync retries safely", "A lookup prevents a second create when the first attempt timed out."],
     ["Failures alert a person", "They do not fail quietly."]
   ],
   case_studies: [
@@ -46,7 +63,7 @@
     ["Clinic booking and visit notes", "private-clinic-booking-scribe"],
     ["Showing and offer platform", "instashowing-real-estate"]
   ],
-  extra_link: link_to("See all integrations", integrations_path, class: "fw-semibold ajax"),
+  extra_link: link_to("See all named integration pages", integrations_path, class: "fw-semibold ajax"),
   faqs: api_faqs,
   faq_id: "apiFaq",
   related_services: [

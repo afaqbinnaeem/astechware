@@ -1,5 +1,5 @@
 <% wholesale_faq = [
-       { q: "Which ERPs can it work with?", a: "Any ERP or accounting system with an API or import, such as NetSuite or QuickBooks." },
+       { q: "Which ERPs can it work with?", a: "Systems with an API or import path, such as NetSuite or QuickBooks, once field mapping and write access are confirmed for your setup." },
        { q: "Do customers have to change how they order?", a: "No. They keep emailing POs the way they do now." },
        { q: "What about text and phone orders?", a: "Texts can be read the same way as emails. Phone orders are still entered by your team, in the same review screen." },
        { q: "Does it replace our inside sales team?", a: "No. It does the typing, and your team checks and handles the customers." }
@@ -7,7 +7,7 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Wholesale Distribution Software",
+    title: "Custom Order Entry & Delivery Software for Distributors",
     description: "A'sTechware builds software for wholesale distributors: orders from emails, PDFs and texts drafted into your ERP to check, plus proof of delivery.",
     keywords: "wholesale distribution software, ERP order entry, proof of delivery, wholesale order intake, NetSuite order automation, QuickBooks wholesale"
   ) %>
@@ -57,7 +57,20 @@
 
 <div class="inner-sections wholesale-distribution-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="case-vs-piece">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Sample case-versus-piece mismatch</h2>
+          <p class="large-para mb-3">Email PO: item SKU-4481 ordered as “12”. The catalog sells that SKU by the case of 12 pieces. Draft pick list shows 12 cases until inside sales changes it to 1 case (12 pieces). An unfamiliar item number stays blocked; the buyer’s usual sales contact checks the number against the catalog before the order enters the ERP.</p>
+          <p class="large-para mb-3">For a first call, bring a redacted sample PO, your unit-of-measure rules, and which ERP fields must be filled—no confidential customer files required.</p>
+          <p class="mb-0"><%= link_to "Try a sample order that could be picked incorrectly", case_study_path("shipper-order-to-pick"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -145,18 +158,18 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey track-lines-section" id="where-this-comes-from">
+  <section class="py-5 bg-white track-lines-section" id="where-this-comes-from">
     <%= render "shared/track_lines_background", tone: "white" %>
     <div class="container track-lines-content">
       <div class="row track-lines-grid">
         <div class="col-12 col-lg-10 mx-auto">
-          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Where this comes from</h2>
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Related delivery patterns</h2>
           <div class="workflow-card p-4 p-lg-5">
             <p class="mb-0" style="line-height: 1.7;">
-              We built the same intake for a legal services business: requests arrive as emails and PDFs, and a person approves each drafted record against the original. And we built the delivery side for a route-based service company: a driver app with photo proof at every stop and billing that follows.
+              Cross-industry references sit below the distributor order example above. A route-based driver app shows photo proof at every stop. Intake-from-email patterns on other pages are separate from wholesale ERP posting.
             </p>
             <p class="mt-4 mb-0">
-              <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "fw-semibold ajax" %>
+              <%= link_to "Sample shipper order to pick list", case_study_path("shipper-order-to-pick"), class: "fw-semibold ajax" %>
               <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
               <%= link_to "Driver app case study", case_study_path("shoreline-waste-logistics"), class: "fw-semibold ajax" %>
             </p>

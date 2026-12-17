@@ -42,7 +42,12 @@
                 ["Total leases", "12", "12", "12"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
+          Date overlap highlighted: draft v1 started September 30 while the current term also ends September 30 — one day too early. Draft v2 starts October 1. Statuses stay distinct: draft, approved, sent, delivery failed, and signed.
+        </p>
+        <p class="large-para mb-3">Exception list: Unit 304 · approved · delivery failed. Who corrects a failed send: the coordinator checks the delivery method and resends. Evidence that closes a renewal: fully executed agreement for the future term (not silence, not a single signature when more are required).
+        </p>
+        <p class="large-para mb-0">
           The prior approval covered v1 only. Approving v2 moves Unit 304 into “approved and unsent.” The failed delivery is a later event, not a second approval. A separate successful path, not this failed send, would still need receipt, acceptance, every required signature and activation on October 1. Those are different events. Silence is not acceptance. One signer cannot finish a lease that needs more than one. Current rent does not change before the new term starts. Replaying a confirmation does not create another lease. Only the fully executed agreement is in the future-term count.
         </p>
       </div>
@@ -56,8 +61,11 @@
         <p class="large-para mb-4">
           We’d compare the manager’s renewal count with signed agreements and look for offers counted as complete while delivery or signatures were still outstanding.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "ajax" %> keeps a showing request and the seller’s approval on the listing. Owner review, delivery and a future lease term would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See real estate software for brokers and investors", industry_real_estate_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

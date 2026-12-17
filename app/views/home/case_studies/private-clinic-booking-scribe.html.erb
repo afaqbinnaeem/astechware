@@ -22,6 +22,30 @@
 
   <%= render "home/case_studies/rollout_notes", body: "We launched online and phone booking synced with athenahealth first, then the scribe with a first group of providers. The clinic’s leadership approved each stage, and providers tested the scribe on real visits, reviewing every draft against their own judgment before signing. We watched the booking sync for errors before each new location went live. Today providers correct anything flagged “VERIFY” before approving a note, the front desk handles booking issues, and our team monitors the athenahealth connection." %>
 
+  <section class="py-5 bg-white" id="same-slot-test">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Same-slot software test</h2>
+        <p class="large-para mb-3">
+          On every deploy we fire ten simultaneous requests for the same available slot. Exactly one may succeed. This is a software concurrency test, not a measure of patient throughput or clinic results.
+        </p>
+        <p class="large-para mb-0">
+          <%= link_to "Explore the athenahealth connection", integration_path("fhir-ehr"), class: "service-card-link ajax" %>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="synthetic-views">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Synthetic appointment, draft, and signed views</h2>
+        <p class="large-para mb-3">Synthetic records only—no patient data. Appointment view: “Jordan Lee,” Tuesday 10:00, provider confirmed. Draft note: “Patient reports knee pain for two weeks,” with “VERIFY” on duration. Signed view: provider changes “two weeks” to “six weeks,” then approves; only then does the note reach athenahealth.</p>
+        <p class="large-para mb-0">Measured time from visit to signature is omitted here unless dates and the denominator are available and approved.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="py-5 bg-white">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
@@ -41,7 +65,7 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">The appointment<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
         <p class="large-para mb-0">
-          We built booking around the clinic’s athenahealth workflow. Patients can book online or by phone, and both follow the same scheduling rules. When two people request the same available slot, the reservation is settled in the database. We test that on every deploy: ten requests for the same slot fire at once, and exactly one may succeed. The team can trace the booking and its exchange with the EHR.
+          We built booking around the clinic’s athenahealth workflow. Patients can book online or by phone, and both follow the same scheduling rules. When two people request the same available slot, the reservation is settled in the database. The same-slot software test above runs on every deploy. The team can trace the booking and its exchange with the EHR.
         </p>
       </div>
     </div>

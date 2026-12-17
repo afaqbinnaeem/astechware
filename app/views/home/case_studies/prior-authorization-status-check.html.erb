@@ -36,9 +36,16 @@
                 ["S2", "Supporting note requested", "Authorization desk checks at 4 p.m. local"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          When the note is received, S2 shows “Submitted · Decision pending” only after that submission is recorded. A response for another site is an alternate outcome for S2, not a third service. It needs clarification and does not clear the line. Staff review a decision that matches the service, site and date before updating S2. Nothing here cancels tomorrow’s visit.
+        <p class="large-para mt-4 mb-3">
+          What scheduling sees before the supporting note arrives: S1 cleared; S2 still “Supporting note requested”; visit remains on the calendar for staff review. When the note is received, S2 shows “Submitted · Decision pending” only after that submission is recorded. A fictional partial response for another site is an alternate outcome for S2, not a third service. It needs clarification and does not clear the line. Staff review a decision that matches the service, site and date before updating S2. Treatment and coverage decisions stay with the responsible staff. Nothing here cancels tomorrow’s visit.
         </p>
+        <p class="large-para mb-3">Handoff checklist:</p>
+        <ol class="large-para mb-0">
+          <li>Confirm S1 / S2 owners (scheduler vs authorization desk).</li>
+          <li>Record whether the supporting note has arrived.</li>
+          <li>Escalate a mismatched site/date response for clarification.</li>
+          <li>Leave clinical and coverage decisions with the responsible staff.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -50,8 +57,11 @@
         <p class="large-para mb-4">
           We’d give the coordinator a sample partial approval followed by a response for another location and check that S2 stays open.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> links an approved note to the chart. Reviewing payer responses against an upcoming visit would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See healthcare software and EHR integration", industry_healthcare_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

@@ -32,6 +32,63 @@
         <p class="large-para mb-4">
           In this workflow, the lot would start with its base plan, selected options and the trade orders already issued. The signed change arrives as a PDF. The system would read it and propose which options and order lines it affects, and purchasing checks the proposal against the signed document before approving it. Purchasing would then see the affected lines, supplier commitments and delivery dates together. An unissued order can still be edited, an issued order would get a revision, and material already ordered would be flagged for a cancellation or return decision. After the buyer signs, the three trades are not in the same state. The plumber has acknowledged the revised scope. The tile allowance is still pending. Purchasing is still checking whether the tub supplier will take the original tub back.
         </p>
+        <p class="large-para mb-3">Original order beside its approved replacement:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Line</th>
+                <th scope="col">Original order</th>
+                <th scope="col">Approved replacement</th>
+                <th scope="col">Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Plumbing · tub</td>
+                <td>PO-881 standard tub</td>
+                <td>PO-881-R1 tiled shower rough-in</td>
+                <td>Affected trade</td>
+              </tr>
+              <tr>
+                <td>Tile · bath</td>
+                <td>Allowance $1,200</td>
+                <td>Allowance $2,400 pending</td>
+                <td>Affected trade</td>
+              </tr>
+              <tr>
+                <td>HVAC</td>
+                <td>PO-772 unchanged</td>
+                <td>Same</td>
+                <td>Untouched work</td>
+              </tr>
+              <tr>
+                <td>Tub unit</td>
+                <td>Delivered to yard</td>
+                <td>Hold / return decision</td>
+                <td>Already delivered</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-3">Handoff form for cost approval and installer acknowledgment:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lot</td><td>42</td></tr>
+              <tr><td>Cost delta (illustrative)</td><td>&nbsp;</td></tr>
+              <tr><td>Purchasing cost approval</td><td>&nbsp;</td></tr>
+              <tr><td>Plumber acknowledgment</td><td>&nbsp;</td></tr>
+              <tr><td>Tile installer acknowledgment</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p class="large-para mb-4">
           The purchasing manager decides what happens to that material, approves the revisions and records the reason. Each trade would receive the revision that applies to its work. When an invoice comes in against the original tub line, accounts payable would see the original order, the superseding revision and any approved cancellation charge, and could hold the invoice for review. The lot-cost view would keep the original budget and the cost of the change visible.
         </p>
@@ -49,8 +106,11 @@
         <p class="large-para mb-4">
           Sales is entitled to record what the homeowner bought. Purchasing still has to establish what each trade has committed to do. Keeping both dates and both versions lets a manager distinguish a buyer upgrade from a field correction when the same invoice lands at closing.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "Las Vegas construction project", case_study_path("construction-management-platform"), class: "ajax" %> supplied the underlying experience with controlled cost codes, estimate-to-subcontract assignment and invoice approval. This example would add lot selections and purchase-order revisions.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the jobsite drawing-check example", case_study_path("jobsite-drawing-revision-check"), class: "service-card-link ajax" %> when the field still has yesterday’s sheet.
         </p>
       </div>
     </div>

@@ -34,6 +34,16 @@
   h1: "MVP development",
   subtitle: "Take a new product from idea to launch in milestones, with a working version in front of real users as early as possible.",
   audiences: ["Founders who know their industry but not software", "Funded startups", "Companies launching a new product line"],
+  walkthrough: {
+    heading: "Planning example: smallest paid booking release",
+    paragraphs: [
+      "This is a planning example, not a promise about any one product. Paying user: a club member who books and pays for one tee time online. End-to-end task: choose a slot, pay, and see the booking on the club’s day sheet. Acceptance test: a duplicate booking for the same slot is refused, and the member sees a clear next step.",
+      "Deferred for later: waitlists, gift cards, and multi-course packages. Those belong after the first release proves the core booking path.",
+      "Evidence that would justify more investment after launch: repeated successful bookings by paying members, staff using the day sheet without a parallel spreadsheet, and a short list of real exceptions that need product work. Early validation stays separate from later scaling work."
+    ],
+    link_label: "See the booking problem a first release must handle",
+    link_path: case_study_path("golfpay360-tee-time-booking")
+  },
   builds: ["Designs you can click through", "A first version with accounts, payments and an admin panel", "App store and web launch", "Usage tracking so you see what people actually do"],
   calls: [
     ["The one workflow people pay for comes first", nil],
@@ -41,8 +51,8 @@
     ["Code built to grow, not to throw away", nil]
   ],
   case_studies: [
-    ["Serva Legal", "serva-legal-process-serving"],
     ["Golf booking and payments", "golfpay360-tee-time-booking"],
+    ["Serva Legal", "serva-legal-process-serving"],
     ["AI real estate deal analyzer", "ai-deal-analyzer"]
   ],
   faqs: mvp_faqs,

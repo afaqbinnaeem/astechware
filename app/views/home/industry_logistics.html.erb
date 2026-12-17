@@ -8,8 +8,8 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Logistics & Field Service Software",
-    description: "A'sTechware builds software for delivery companies: routes, a driver app that works offline, photo proof at every stop, and billing when the job is done.",
+    title: "Custom Route Planning & Driver App Development | A'sTechware",
+    description: "A'sTechware builds route planning, offline driver apps and photo proof for can-to-curb operators. See how rental bookings become curb visits.",
     keywords: "logistics software development, dispatch software, route optimization, proof of service, fleet management software, waste hauling software, delivery dispatch app"
   ) %>
   <script type="application/ld+json">
@@ -47,18 +47,64 @@
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
           Software for delivery and route-based companies
         </h1>
-        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
-          For delivery, waste and can-valet routes and field crews: routes, a driver app that works with no signal, photo proof at every stop, and billing that starts the moment the job is done.
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
+          When a customer questions a stop, can your office show what happened? Route planning, a photo of the visit, and an office check sit together. Some charges follow a completed job; others follow a monthly service agreement. Shoreline is only the booking-driven can service: the company takes the can to the curb and brings it back. The municipality or hauler collects.
         </p>
-        <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
-          Book a 30-min call
-        </a>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
+            Book a 30-min call
+          </a>
+          <%= link_to "See how rental bookings become curb visits", case_study_path("shoreline-waste-logistics"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <div class="inner-sections logistics-industry-page">
+
+  <section class="py-5 bg-white" id="blocked-stop">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Blocked stop, offline photo, office resolution</h2>
+          <ol class="service-page-list mb-3">
+            <li>Blocked stop: the driver marks the can inaccessible and chooses a reason.</li>
+            <li>Offline photo: the phone saves the photo and note with no signal; it syncs when coverage returns.</li>
+            <li>Office resolution: the office reviews the photo, rebooks or credits, and the customer record shows what happened.</li>
+          </ol>
+          <p class="large-para mb-0">Any hauling or dumpster flow shown elsewhere on this site is a demonstration example, not Shoreline’s delivered can-to-curb scope.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="can-valet-demo">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Can-valet booking to visit (demonstration)</h2>
+          <p class="large-para mb-3">
+            This logistics page stays the home for all route businesses. A separate can-valet URL waits until buyers ask for it. Meanwhile, a booking-to-visit demonstration on a test property:
+          </p>
+          <ol class="service-page-list mb-3">
+            <li>Changed booking: checkout moves from Saturday to Friday at 100 Test Shore Dr.</li>
+            <li>Revised stops: Friday curb pull is added; Saturday stop is removed after dispatcher approval.</li>
+            <li>Offline task: the driver records the Friday visit with no signal; it syncs later.</li>
+            <li>Blocked can: access is blocked; the photo and reason reach the office.</li>
+            <li>Office resolution: rebook or note on the customer record — separate from the monthly service agreement.</li>
+          </ol>
+          <p class="large-para mb-3">
+            Monthly agreements stay separate from visit evidence. A photo supports that the stop was logged; it is not itself the subscription charge. Shoreline rolls cans to the curb and back — the municipality or hauler collects the trash. Shoreline does not collect municipal waste.
+          </p>
+          <p class="mb-0">
+            <%= link_to "See Shoreline’s can-to-curb project", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
+            and <%= link_to "Zach Marion’s review on Clutch", "https://clutch.co/profile/astechware", target: "_blank", rel: "noopener noreferrer", class: "service-card-link" %>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="py-5 bg-white" id="problems">
     <div class="container">

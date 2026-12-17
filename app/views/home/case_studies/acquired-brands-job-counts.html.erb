@@ -40,8 +40,28 @@
                 ["Meet the agreed revenue-job definition (group report)", "100"]
               ],
               amount_columns: [1] %>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           A new job type appears in Brand B’s next file. The report would mark the brand’s total as provisional, and the system would suggest a category from the type’s name and sample jobs, with its reasoning. The integration lead approves or changes it. Once the mapping is approved, the team would see the changed total, the definition and the underlying jobs, and the group figure would still be calculated from the shared definition. Each GM would see their own detail, and the group view would show the figures its users are authorized to inspect.
+        </p>
+        <p class="large-para mb-3">Definition sheet (shared rules · reporting date = week ending Sunday):</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">Group definition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Completed work</td><td>Revenue-producing job closed in the reporting week</td></tr>
+              <tr><td>Callbacks</td><td>No-charge return visits — separate line, not in completed work</td></tr>
+              <tr><td>Reopened tickets</td><td>Same job ID reopened after close — counts once when finally closed</td></tr>
+              <tr><td>Reporting date</td><td>Week ending Sunday 23:59 local to each brand</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
+          New rule example: when “warranty repair” is remapped out of completed work, Brand A’s local view still shows 106 closed jobs; the combined group count drops from 100 to 94 for that week. Each brand keeps its local view.
         </p>
       </div>
     </div>
@@ -65,8 +85,11 @@
         <p class="large-para mb-4">
           A board can agree on a number while two brands disagree about what it measures. A definition, an owner and a way back to the source give the integration team something it can reuse when the next company joins.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our related client project brought three construction businesses into <%= link_to "one platform", case_study_path("construction-management-platform"), class: "ajax" %> while each kept its own QuickBooks account. This example applies that experience to group operating metrics.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See API integration and data synchronization services", api_integrations_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

@@ -34,6 +34,23 @@
   h1: "Machine learning development",
   subtitle: "Models that sort, predict and flag inside the tools your team already uses, with a person reviewing the calls that matter.",
   audiences: ["Teams with piles of documents to sort", "Businesses that want forecasts they can act on", "Platforms that need to catch unusual activity"],
+  walkthrough: {
+    heading: "When to use rules, a model, or a person",
+    table: {
+      headers: ["Approach", "Historical examples needed", "Success measure"],
+      rows: [
+        ["Fixed rules", "A short list of known patterns you can write down (for example: document type codes, amount thresholds).", "Every matching case follows the rule; edge cases are listed and routed to a person."],
+        ["Trained model", "Enough labeled examples of the same decision for the model to learn the pattern, with a held-out sample kept for testing.", "On the held-out sample, useful catches outweigh the false alarms your team can afford to review."],
+        ["Human review", "Clear fields and source documents so a reviewer can check the draft without redoing the whole job.", "Reviewers catch known test errors before those drafts post; unresolved fields stay blank."]
+      ]
+    },
+    paragraphs: [
+      "On a small sample of twenty past cases, a miss is a real exception the model never flagged. A false alarm is a normal case it wrongly flagged. Count both before you trust the alert in live work.",
+      "Keep deterministic calculations in code. A predicted risk score or suggested label is separate from a calculated total, margin, or offer figure. The prediction can be wrong; the calculation should not depend on it."
+    ],
+    link_label: "See which offer figures are calculated and which are explained",
+    link_path: case_study_path("ai-deal-analyzer")
+  },
   builds: ["Document classification and extraction", "Predictions inside your workflows", "Anomaly alerts on payments and usage", "Search and matching across large catalogs", "Data pipelines with monitoring"],
   calls: [
     ["The simplest model that works", "We start with rules and small models before anything bigger."],
@@ -41,9 +58,9 @@
     ["Low-confidence calls go to a person", "They do not go straight into your system."]
   ],
   case_studies: [
+    ["AI deal analyzer", "ai-deal-analyzer"],
     ["Marketplace search and stability rescue", "restaurant-resource-rescue"],
-    ["Marketplace split payments", "vestra-payments"],
-    ["Earned wage access", "zofi-cash-fintech"]
+    ["Marketplace split payments", "vestra-payments"]
   ],
   faqs: ml_faqs,
   faq_id: "mlFaq",

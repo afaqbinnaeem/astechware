@@ -5,97 +5,97 @@
 class CaseStudyCatalog
   CATALOG = {
     "private-clinic-booking-scribe" => {
-      title: "From Booking to a Provider-Approved Note",
+      title: "athenahealth Booking & AI Scribe Case Study",
       description: "A'sTechware: How a private clinic books visits and keeps unsigned notes out of the chart until the provider approves the drafted note.",
       keywords: "healthcare AI, medical voice automation, AI medical scribe, athenahealth, private clinic software, case study",
       quote_name: nil
     },
     "serva-legal-process-serving" => {
-      title: "Serva Legal Affidavits and Invoices",
+      title: "Serva Legal Case Study in Process Serving Automation",
       description: "A'sTechware: Serva turns a law firm's email into a signed affidavit and invoice, with GPS proof and reviewed server notes.",
       keywords: "Serva Legal, process serving software, affidavit of service, legal operations automation, process serving SaaS, case study",
       quote_name: nil
     },
     "ai-deal-analyzer" => {
-      title: "AI Real Estate Deal Analyzer",
+      title: "Real Estate Deal Analysis Software Case Study",
       description: "A'sTechware: From a property address to an offer price an investor can check, with comps, the numbers and the reasoning side by side.",
       keywords: "real estate AI, investment analysis automation, real estate software, property analysis automation, case study",
       quote_name: nil
     },
     "shoreline-waste-logistics" => {
-      title: "Route & Proof-of-Service Platform",
+      title: "Can-to-Curb Route Software for Shoreline Waste Solution",
       description: "A'sTechware: Shoreline Waste Solution takes rental cans to the curb and brings them back. A visit photo shows the stop, not that the town emptied the can.",
       keywords: "can-to-curb software, route planning, proof of service, vacation rental trash service, case study",
       quote_name: "Zach Marion"
     },
     "vestra-payments" => {
-      title: "Marketplace Split Payments Platform",
+      title: "Vestra Marketplace Split Payouts Case Study",
       description: "A'sTechware: A $1,000 rent sample divides into $920, $50 and $30. Finance can see that allocation before the payout becomes eligible to send.",
       keywords: "marketplace payments, split payouts, Stripe Connect, payment settlement, fintech engineering, case study",
       quote_name: "Nathan"
     },
     "zofi-cash-fintech" => {
-      title: "Earned Wage Access App",
+      title: "Payroll Advance Reconciliation Case Study",
       description: "A'sTechware: A payroll deduction points back to the advance that created it. A failed payout or a corrected timesheet stays with the employer.",
       keywords: "earned wage access, payroll settlement automation, fintech software development, case study",
       quote_name: nil
     },
     "golfpay360-tee-time-booking" => {
-      title: "Golf Booking & Payments Platform",
+      title: "Tee-Time Booking & Payments Case Study",
       description: "A'sTechware: Two golfers try for the last player spot in the 7 a.m. group. One booking is confirmed. The other request does not become a second booking.",
       keywords: "golf booking software, tee time booking, Stripe Terminal, POS integration, multi-tenant SaaS, case study",
       quote_name: "Dale Merritt"
     },
     "red-dragon-hvac" => {
-      title: "HVAC Marketing Automation",
+      title: "Red Dragon HVAC Job Photo Automation Case Study",
       description: "A'sTechware: A technician texts a job photo from the field. The office gets a draft, and a manager approves it before anything is published.",
       keywords: "HVAC marketing automation, field service software, job photo drafts, manager approval, case study",
       quote_name: nil
     },
     "eventvesta-ai-marketing" => {
-      title: "AI Marketing Workflow Platform",
+      title: "Event Campaign Approval Software Case Study",
       description: "A'sTechware: From one event brief to an approved calendar of posts and ads, drafted, edited and approved before anything runs.",
       keywords: "AI marketing automation, event marketing software, workflow automation, Meta ads automation, case study",
       quote_name: nil
     },
     "instashowing-real-estate" => {
-      title: "Showing Scheduling and Seller Approvals",
+      title: "InstaShowing Real Estate Scheduling Case Study",
       description: "A'sTechware: InstaShowing keeps showing requests and seller approvals together on the listing, so the office can see which request the seller approved.",
       keywords: "real estate software, property showing automation, seller approvals, InstaShowing, case study",
       quote_name: "Joseph Chiavatti"
     },
     "word-of-mouth-modernization" => {
-      title: "Legacy Platform Modernization",
+      title: "Word of Mouth Legacy PHP Migration Case Study",
       description: "A'sTechware: How Word of Mouth moved a live marketplace off legacy PHP in stages, with old and new systems running side by side.",
       keywords: "platform modernization, legacy software modernization, marketplace transformation, staged migration, case study",
       quote_name: nil
     },
     "restaurant-resource-rescue" => {
-      title: "Catalog Search Apart from the Stock Refresh",
+      title: "Restaurant Resource Catalog Search Case Study",
       description: "A'sTechware: Catalog lookup runs on its own index, so a buyer’s search does not wait on the background jobs that refresh supplier stock levels.",
       keywords: "marketplace search, Meilisearch, restaurant equipment parts, inventory search, case study",
       quote_name: "Brianne Harvey"
     },
     "construction-management-platform" => {
-      title: "From an Estimate Line to a Paid Subcontract",
+      title: "Three Construction Companies and QuickBooks Online",
       description: "A'sTechware: How one contractor keeps three companies' subcontract bills in the right QuickBooks, each company syncing to its own.",
       keywords: "construction software, construction management platform, QuickBooks integration, subcontract automation, case study",
       quote_name: nil
     },
     "atp-pilates-platform" => {
-      title: "Studio Booking and Guided Practice",
+      title: "ATP Pilates Booking & Guided Practice Case Study",
       description: "A'sTechware: How ATP members book a class and keep practicing between visits, with a member app and a studio dashboard staff control.",
       keywords: "ATP, Pilates studio software, fitness booking app, AI instructor, React Native, Next.js, case study",
       quote_name: nil
     },
     "shipper-order-to-pick" => {
-      title: "A Shipper File the Warehouse Can Pick",
+      title: "3PL Order Import and Unit Conversion Example",
       description: "A'sTechware: The shipper ordered 10 cases the warehouse would have picked as 10 pieces. The order is held until the case size is confirmed.",
       keywords: "3PL software, warehouse order mapping, EDI 940, fulfillment workflow, case study",
       quote_name: nil
     },
     "medical-records-completeness" => {
-      title: "Medical Records That Arrive Incomplete",
+      title: "Medical Record Request Tracking for Injury Firms",
       description: "A'sTechware: Three months of records came back. Why can't the demand go out? Received and complete are tracked as separate states.",
       keywords: "personal injury law software, medical records request, Filevine, legal workflow, case study",
       quote_name: nil
@@ -107,31 +107,31 @@ class CaseStudyCatalog
       quote_name: nil
     },
     "freight-load-billing" => {
-      title: "A Delivered Load That Can't Be Billed",
+      title: "Freight Billing and Missing Delivery Receipts",
       description: "A'sTechware: A delivered load that can't be billed yet. The linehaul and the detention charge each need their own documents and approvals.",
       keywords: "freight billing software, proof of delivery, detention charge, brokerage, case study",
       quote_name: nil
     },
     "option-change-after-orders" => {
-      title: "An Option Change After Orders Go Out",
+      title: "Homebuilder Change Orders After Purchasing",
       description: "A'sTechware: The buyer changed the shower after trade orders went out. Each trade's order is revised, and the invoice for the old tub is held.",
       keywords: "production homebuilding software, option change, purchase order revision, case study",
       quote_name: nil
     },
     "hvac-inquiry-ownership" => {
-      title: "Who Owns an HVAC Inquiry After Marketing",
+      title: "HVAC Lead Handoff from Website to Dispatch",
       description: "A'sTechware: The homeowner booked by phone. Why is the branch still calling? A web inquiry is linked to the job booked by phone.",
       keywords: "HVAC software, ServiceTitan, HubSpot, home services lead matching, case study",
       quote_name: nil
     },
     "acquired-brands-job-counts" => {
-      title: "When Acquired Brands Count Jobs Differently",
+      title: "Combining Job Counts Across Service Companies",
       description: "A'sTechware: One brand closed 106 jobs. Which 100 belong in the group report? Each brand keeps its own count under one shared definition.",
       keywords: "home services rollup, private equity reporting, job completion definition, case study",
       quote_name: nil
     },
     "multi-club-member-activity" => {
-      title: "A Visit at the Other Club",
+      title: "Member Activity Across Multiple Club Locations",
       description: "A'sTechware: Why an active member landed on the win-back list. Activity is checked across clubs before a win-back message goes out.",
       keywords: "multi-club recreation software, CourtReserve, member activity, win-back, case study",
       quote_name: nil

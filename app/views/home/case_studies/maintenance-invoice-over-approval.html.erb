@@ -37,8 +37,12 @@
                 ["INV-62", "$1,200 held", "Reconciled bill to accounts payable for review", "Request a corrected invoice"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          $1,200 minus $450 is $750, and that gap is what still needs an owner decision. Viewing, forwarding, opening, a photo or a payment reserve is not approval. A duplicate of INV-62 cannot post twice.
+        <p class="large-para mt-4 mb-3">
+          Approved valve repair ($450) beside the later replacement request (revision 2). The difference’s approval status ($750 under review) stays separate from the whole invoice ($1,200 held). Viewing, forwarding, opening, a photo or a payment reserve is not approval. A duplicate of INV-62 cannot post twice. Approval history stays visible when the request changes.
+        </p>
+        <p class="large-para mb-3">Owner-facing preview: “Valve repair approved at $450. Additional pipe replacement of $750 is awaiting your decision. No payment of $1,200 will post until that decision is recorded.”</p>
+        <p class="large-para mb-0">
+          Sample revised work order: WO-782 rev 2 · pipe replacement · pending owner approval · prior $450 approval retained with its timestamp.
         </p>
       </div>
     </div>
@@ -51,8 +55,11 @@
         <p class="large-para mb-4">
           We’d reconstruct one completed repair in timestamp order with accounts payable and confirm how much was authorized each time the scope changed.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> warns when a vendor bill would pass the subcontract balance. This example applies that kind of check to a maintenance approval.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See real estate software for brokers and investors", industry_real_estate_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

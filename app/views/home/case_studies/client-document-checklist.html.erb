@@ -39,8 +39,15 @@
                 ["Uncertain owner", "1 · R16, Member B or Member C", "0 · reviewer assigned it to Member B"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
           The draft request would read: “Please upload the reverse side for Member B and a clearer copy of Member A’s blurred page.” One PDF can support more than one item. Replacing a page keeps both versions and reopens only the items that page affects. A reminder cannot ask again for an item accepted after the draft was created. The two counts stay separate: 42 files and 16 checklist items.
+        </p>
+        <p class="large-para mb-3">Annotated fictional file (R14): missing reverse side, tied to requirement “Member B · ID reverse,” review status Absent.</p>
+        <p class="large-para mb-3">
+          Client-safe request for a clearer copy: “Please upload a clearer scan of Member A’s page 3 (R15). Blurry text on the current file cannot be reviewed.”
+        </p>
+        <p class="large-para mb-0">
+          A replacement for R15 changes that one item and leaves R14 and the rest of the checklist as they were.
         </p>
       </div>
     </div>
@@ -53,8 +60,11 @@
         <p class="large-para mb-4">
           We’d compare the draft request with a paralegal’s review of a fictional folder that includes similar names and duplicate scans.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps source notes beside the office review. A client document checklist would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See medical-record request tracking", case_study_path("medical-records-completeness"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

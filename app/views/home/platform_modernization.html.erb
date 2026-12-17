@@ -1,13 +1,13 @@
 <% mod_faqs = [
-     { q: "Will our users see downtime?", a: "We plan for none. Each move is tested and can be switched back." },
+     { q: "Will our users see downtime?", a: "We plan cutovers so people keep working. Each moved route is tested and can be switched back." },
      { q: "Can we keep shipping features?", a: "Yes, on the new platform as it grows." },
      { q: "Do we have to change language?", a: "No. Sometimes the right answer is a cleaner version of the same stack." }
    ] %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Legacy Software Modernization Services",
-    description: "A'sTechware rescues slow, fragile platforms and modernizes them step by step without downtime, from performance fixes to full rebuilds.",
-    keywords: "legacy software modernization, platform modernization, zero downtime migration, SaaS rescue"
+    title: "Legacy Software Modernization & Migration Services",
+    description: "A'sTechware rescues slow, fragile platforms and modernizes them step by step while users keep working, from performance fixes to staged rebuilds.",
+    keywords: "legacy software modernization, platform modernization, staged migration, SaaS rescue"
   ) %>
   <script type="application/ld+json">
   <%= raw({
@@ -35,10 +35,27 @@
   h1: "Legacy software modernization",
   subtitle: "Move off old, slow or fragile systems one piece at a time, while your users keep working.",
   audiences: ["SaaS products having outages", "Businesses running on old PHP, Rails or Laravel apps", "Teams afraid to deploy"],
+  walkthrough: {
+    heading: "Fix, move one module, or replace",
+    table: {
+      headers: ["Choice", "When it fits", "Cost of running both"],
+      rows: [
+        ["Fix a bottleneck", "One slow query, crash loop, or hot path is the main pain and the rest of the stack is tolerable.", "Usually none: you stay on the same system while you stabilize."],
+        ["Migrate one module", "One route family or service can move while the rest stays live.", "You pay for dual routing, duplicate monitoring, and keeping shared data in sync until the old path retires."],
+        ["Replace the platform", "The architecture itself blocks shipping, and a staged rebuild is cheaper than endless patches.", "Old and new run together longest: two deploy pipelines, two stacks to staff, and cutover rehearsals until traffic finishes moving."]
+      ]
+    },
+    paragraphs: [
+      "Example first cutover: the public browse route serves from the new stack while account and checkout stay on the earlier version. Existing links keep working.",
+      "Failure signal: error rate or latency for that route crosses the agreed threshold. The person on call switches that route back to the earlier version."
+    ],
+    link_label: "See how a live PHP marketplace moved in stages",
+    link_path: case_study_path("word-of-mouth-modernization")
+  },
   builds: ["Stabilization: slow queries, caching, crashing jobs", "An edge layer that absorbs traffic spikes", "Step-by-step migration to a modern stack", "Data migration", "Tests and automatic deployments"],
   calls: [
     ["Stabilize first", "The old system holds up while the new one grows."],
-    ["One feature at a time", "Each move sits behind a switch you can turn back instantly."],
+    ["One feature at a time", "Each move sits behind a switch you can turn back."],
     ["Old code gets deleted once it's replaced", "The two versions can't drift."]
   ],
   case_heading: "Rescues we've done",

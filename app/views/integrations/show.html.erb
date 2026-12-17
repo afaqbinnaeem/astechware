@@ -1,5 +1,6 @@
 <% entry = @integration %>
-<% page_title = entry[:title] %>
+<% page_title = entry[:seo_title].presence || entry[:title] %>
+<% visible_title = entry[:title] %>
 <% meta_description = entry[:meta_description] %>
 <% faqs = Array(entry[:faqs]) %>
 
@@ -44,7 +45,7 @@
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          <%= page_title %>
+          <%= visible_title %>
         </h1>
       </div>
     </div>
@@ -56,14 +57,59 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <% Array(entry[:intro]).each do |paragraph| %>
-          <p class="large-para <%= paragraph == Array(entry[:intro]).last ? 'mb-0' : 'mb-4' %>"><%= paragraph %></p>
+          <p class="large-para <%= paragraph == Array(entry[:intro]).last && entry[:proof_label].blank? ? 'mb-0' : 'mb-4' %>"><%= paragraph %></p>
+        <% end %>
+        <% if entry[:proof_label].present? %>
+          <% proof_href = entry[:proof_path].presence %>
+          <% if proof_href.blank? && entry[:proof_blog].present? %>
+            <% guide = blog_article_by_slug(entry[:proof_blog]) %>
+            <% proof_href = guide.present? && blog_article_published?(guide) ? blog_show_path(entry[:proof_blog]) : entry[:proof_fallback] %>
+          <% end %>
+          <% if proof_href.present? %>
+            <p class="mb-0"><%= link_to entry[:proof_label], proof_href, class: "service-card-link ajax" %></p>
+          <% end %>
         <% end %>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey flow-lines-section"  id="use-cases">
-  <%= render "shared/flow_lines_background", tone: "gradient" %>
+  <% if entry[:operations].present? %>
+    <section class="py-5 bg-light-grey" id="operations">
+      <div class="container">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block"><%= entry[:operations][:heading] %></h2>
+          <% if entry[:operations][:table].present? %>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered bg-white mb-0">
+                <thead>
+                  <tr>
+                    <% Array(entry[:operations][:table][:headers]).each do |header| %>
+                      <th scope="col"><%= header %></th>
+                    <% end %>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% Array(entry[:operations][:table][:rows]).each do |row| %>
+                    <tr>
+                      <% Array(row).each do |cell| %>
+                        <td><%= cell %></td>
+                      <% end %>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% end %>
+          <% Array(entry[:operations][:paragraphs]).each do |paragraph| %>
+            <p class="large-para mb-3"><%= paragraph %></p>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="py-5 <%= entry[:operations].present? ? 'bg-white' : 'bg-light-grey' %> flow-lines-section"  id="use-cases">
+  <%= render "shared/flow_lines_background", tone: entry[:operations].present? ? "white" : "gradient" %>
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Common use cases<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>

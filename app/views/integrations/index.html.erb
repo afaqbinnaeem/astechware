@@ -1,20 +1,62 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Integrations We Build",
+    title: "Software Integrations We Build",
     description: IntegrationCatalog::INDEX_META_DESCRIPTION,
     keywords: "QuickBooks integration, Stripe Connect integration, Twilio integration, FHIR integration, RESO MLS API, DocuSign integration, API integrations"
   ) %>
 <% end %>
+
+<% groups = [
+     {
+       heading: "Accounting",
+       items: [
+         { slug: "quickbooks-online", task: "Post job costs and bills to the right company books", status: "Shipped" }
+       ]
+     },
+     {
+       heading: "Payments",
+       items: [
+         { slug: "stripe", task: "Split a marketplace charge into owner, reserve, and fee payouts", status: "Shipped" },
+         { slug: "payment-gateway-migration", task: "Move open charges and refunds to a new processor", status: "Example / scoped per cutover", note: "A processor migration is a cutover project, not the same as an ongoing Stripe connection." }
+       ]
+     },
+     {
+       heading: "Communication",
+       items: [
+         { slug: "twilio", task: "Route a missed call, booking text, or field photo to the right inbox", status: "Shipped" },
+         { slug: "microsoft-365-outlook", task: "Draft a bill or document from a mailbox attachment", status: "Shipped" },
+         { slug: "google-business-profile", task: "Turn an approved job photo into a local profile post", status: "Shipped" }
+       ]
+     },
+     {
+       heading: "Clinical systems",
+       items: [
+         { slug: "fhir-ehr", task: "Keep clinic booking and notes in sync with the EHR", status: "Shipped with athenahealth; other EHRs need access approval" }
+       ]
+     },
+     {
+       heading: "Property",
+       items: [
+         { slug: "reso-mls", task: "Keep showings tied to live listing availability", status: "Shipped path; each market needs access approval" }
+       ]
+     },
+     {
+       heading: "Signing",
+       items: [
+         { slug: "docusign", task: "Send an agreement through an approval and signature workflow", status: "Integration example; some projects use built-in signing instead" }
+       ]
+     }
+   ] %>
 
 <div class="hero-section py-5 service-page-hero">
   <div class="container">
     <div class="row align-items-center min-vh-50">
       <div class="col-12 col-lg-8 text-start">
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
-          Integrations we build
+          Software integrations we build
         </h1>
         <p class="mb-0 hero-lead" style="max-width: 36rem">
-          Production connections we have engineered for legal, healthcare, construction, logistics, real estate, and fintech teams, grounded in shipped case studies, from work we have shipped.
+          Start from the job you need done, or from the brand you already use. Each connector is marked as shipped, needs access approval, or an example.
         </p>
       </div>
     </div>
@@ -22,30 +64,33 @@
 </div>
 
 <div class="inner-sections">
-  <section class="py-5 bg-light-grey track-lines-section"  id="integration-cards">
-  <%= render "shared/track_lines_background", tone: "gradient" %>
-    <div class="container track-lines-content">
-      <div class="row g-4 track-lines-grid">
-        <% @integrations.each do |slug, entry| %>
-          <div class="col-12 col-md-6 col-lg-4">
-            <%= link_to integration_path(slug), class: "text-decoration-none text-dark d-block h-100 ajax" do %>
-              <div class="workflow-card p-4 h-100">
-                <h2 class="h5 mb-2"><%= slug == "twilio" ? "Twilio texting and calls" : entry[:title] %></h2>
-                <p class="mb-3 small text-muted" style="line-height: 1.6;">
-                  <%= Array(entry[:intro]).first %>
-                </p>
-                <% if entry[:case_study_slugs].present? %>
-                  <p class="mb-0 small fw-semibold text-primary">View integration &rarr;</p>
-                <% else %>
-                  <p class="mb-0 small fw-semibold text-primary">Learn more &rarr;</p>
-                <% end %>
-              </div>
-            <% end %>
+  <% groups.each_with_index do |group, idx| %>
+    <section class="py-5 <%= idx.even? ? 'bg-white' : 'bg-light-grey' %>" id="<%= group[:heading].parameterize %>">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 mx-auto mb-4">
+            <h2 class="heading-border heading-center mb-0 pb-3 d-inline-block"><%= group[:heading] %></h2>
           </div>
-        <% end %>
+        </div>
+        <div class="row g-4">
+          <% group[:items].each do |item| %>
+            <% entry = IntegrationCatalog.find(item[:slug]) %>
+            <div class="col-12 col-md-6">
+              <div class="workflow-card p-4 h-100">
+                <p class="small text-muted mb-1"><%= item[:status] %></p>
+                <h3 class="h5 mb-2"><%= entry.present? ? (item[:slug] == "twilio" ? "Twilio texting and calls" : entry[:title]) : item[:slug] %></h3>
+                <p class="mb-3" style="line-height: 1.7;"><%= item[:task] %></p>
+                <% if item[:note].present? %>
+                  <p class="small mb-3" style="line-height: 1.7;"><%= item[:note] %></p>
+                <% end %>
+                <p class="mb-0"><%= link_to "Open #{entry.present? ? entry[:name] : item[:slug]} →", integration_path(item[:slug]), class: "service-card-link ajax" %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  <% end %>
 
   <%= render "shared/related_links", page_key: "integrations" %>
 
@@ -54,7 +99,12 @@
       <p class="large-para mb-4" style="max-width: 900px; margin-left: auto; margin-right: auto;">
         Need a hub-and-spoke integration architecture, error handling, and monitoring, not a one-off script? Our API integration practice covers discovery through production handoff.
       </p>
-      <%= link_to "API integration services →", api_integrations_path, class: "service-card-link ajax" %>
+      <p class="mb-3">
+        <%= link_to "See how we plan a connection between two tools", api_integrations_path, class: "service-card-link ajax" %>
+      </p>
+      <p class="mb-0">
+        <%= link_to "Order entry for wholesale distributors →", industry_wholesale_distribution_path, class: "service-card-link ajax" %>
+      </p>
     </div>
   </section>
 </div>

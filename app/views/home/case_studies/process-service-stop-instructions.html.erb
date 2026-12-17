@@ -42,7 +42,18 @@
                 ["10:16", "The 10:05 note arrives", "Supervisor review, beside the stop"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
+          Sample timeline anchors: last phone sync 9:42 → office cancel request 10:07 → office hold 10:08 → field acknowledgment 10:14. Separate labels: <strong>office hold</strong> (job held at 10:08) is not the same as <strong>field confirmation</strong> (server acknowledges version 3 at 10:14). A queued notice is neither.
+        </p>
+        <p class="large-para mb-3">Dispatcher checklist for an offline phone:</p>
+        <ol class="large-para mb-3">
+          <li>Record last sync time on the device.</li>
+          <li>Place the office hold and note the cancel request time.</li>
+          <li>Queue the stop notice; do not tell the firm the server has seen it yet.</li>
+          <li>Escalate by voice or SMS until acknowledgment arrives.</li>
+          <li>Only after field confirmation, update the firm that the server has the stop.</li>
+        </ol>
+        <p class="large-para mb-0">
           A stale copy of version 2 cannot clear version 3. The note keeps the time it was written and the time the office received it.
         </p>
       </div>
@@ -56,8 +67,11 @@
         <p class="large-para mb-4">
           We’d run the exercise with a device offline and ask when dispatch could first tell the firm the server had seen the stop.
         </p>
-        <p class="large-para mb-0">
-          <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps field notes for office review beside the source notes. Carrying a cancellation onto a disconnected phone would be a further step.
+        <p class="large-para mb-3">
+          This offline-stop scenario stays separate from Serva’s production rollout. <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps field notes for office review beside the source notes. Carrying a cancellation onto a disconnected phone would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "Follow one instruction through Serva Legal", case_study_path("serva-legal-process-serving"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

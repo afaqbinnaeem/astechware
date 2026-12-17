@@ -42,9 +42,53 @@
                 ["Distinct referrals", "86", "86", "86"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          Booked through unassigned are the 86 referrals. R-204 is one of them, owned by referral desk B, not an extra person. Still unbooked is the subset waiting on a visit: 35, then 35, then 34. A complete packet is not an appointment.
+        <p class="large-para mt-4 mb-3">
+          Booked through unassigned are the 86 referrals. R-204 is one of them, owned by referral desk B, not an extra person. Still unbooked is the subset waiting on a visit: 35, then 35, then 34. A complete packet is not an appointment. Fictional waiting population — labeled as sample data only.
         </p>
+        <p class="large-para mb-3">One-page coordinator view:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Referral</th>
+                <th scope="col">Source</th>
+                <th scope="col">Missing item</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Next check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>R-204</td>
+                <td>Fax · Clinic North</td>
+                <td>Outside report</td>
+                <td>Desk B</td>
+                <td>Thursday</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-3">
+          Outside report arrives for R-204 → ready to schedule. Duplicated referral: a second fax for the same person opens as R-204-dup and is merged after review — it does not add a 87th person.
+        </p>
+        <p class="large-para mb-3">Blank version for a walkthrough:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Referral</th>
+                <th scope="col">Source</th>
+                <th scope="col">Missing item</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Next check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -56,8 +100,11 @@
         <p class="large-para mb-4">
           We’d ask a referral coordinator to check a de-identified log with duplicate faxes and cancellations, looking for anyone left without an owner.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> keeps phone and online appointments in sync with the EHR as bookings change. This example follows the work before a booking exists.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See booking and visit notes for private clinics", industry_private_clinics_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

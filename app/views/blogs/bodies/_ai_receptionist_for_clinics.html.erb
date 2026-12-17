@@ -6,16 +6,17 @@
 <thead><tr><th scope="col">What the system does</th><th scope="col">What the caller can reasonably expect</th></tr></thead>
 <tbody>
 <tr><th scope="row">Takes a message</th><td>A member of staff will follow up</td></tr>
+<tr><th scope="row">Reads live availability</th><td>The caller hears open slots; nothing is booked yet</td></tr>
 <tr><th scope="row">Sends an appointment request</th><td>The clinic still needs to confirm a time</td></tr>
 <tr><th scope="row">Creates a confirmed appointment</th><td>Staff can find the appointment in the agreed scheduling system</td></tr>
 </tbody>
 </table>
 </div>
-<p>A message-taking service may be enough if staff need to approve every new appointment. If you expect after-hours callers to leave with a confirmed slot, test the last row.</p>
+<p>Message-taking, live availability, and a confirmed booking are three different promises. A message-taking service may be enough if staff need to approve every new appointment. If you expect after-hours callers to leave with a confirmed slot, test the last row.</p>
 <h2 id="give-the-vendor-a-difficult-call">Give the vendor a difficult call</h2>
-<p>Use a fictional schedule and a test caller. Ask for Friday at 10, then have a staff member take that slot through another channel while the caller is still deciding.</p>
+<p>Use a fictional schedule and a test caller. Ask for Friday at 10 (unavailable because a staff member took that slot through another channel while the caller is still deciding). That is the handoff: the system must not claim confirmation for a slot that is gone.</p>
 <p>A useful demonstration should show the caller being offered a valid alternative. Continue with Friday at 11 and ask the vendor to show what happens if the booking response is delayed.</p>
-<p>In that situation, a helpful message might be “I haven’t been able to confirm that time yet. The front desk will check the request before booking again.” Ask where the follow-up appears and who will see it when the office opens.</p>
+<p>In that situation, a helpful message might be “I haven’t been able to confirm that time yet. The front desk will check the request before booking again.” Ask where the follow-up appears and who will see it when the office opens. Then run a cancellation: cancel the test appointment and refresh the clinic schedule so staff can verify the original slot is free again.</p>
 <h2 id="five-questions-to-ask-while-the-screen-is-open">Five questions to ask while the screen is open</h2>
 <ol>
   <li>Which schedule decides whether this appointment type is available at this location?</li>

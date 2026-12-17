@@ -22,14 +22,18 @@
 
   <%= render "home/case_studies/client_quote", slug: "restaurant-resource-rescue" %>
 
-  <section class="py-5 bg-white">
+  <section class="py-5 bg-white" id="search-vs-stock">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Old wait vs indexed lookup</h2>
+        <p class="large-para mb-3">Old path: a catalog request could wait on the same work that refreshed supplier stock. New path: lookup runs on its own index while stock refresh continues in the background. If stock changes between search and checkout, the buyer still sees the last indexed figure until the next import; checkout uses the freshest available quantity check when that step runs.</p>
+        <p class="large-para mb-3">Endpoint performance numbers publish only after a retest under comparable conditions with sample size, percentile, date, and cache state. Endpoint timings stay separate from whole-page speed.</p>
+        <p class="mb-3"><%= link_to "Discuss a slow feature in a live SaaS platform", industry_b2b_saas_path, class: "service-card-link ajax" %></p>
         <p class="large-para mb-4">
           A related workflow example on sample data, separate from this client’s build: <%= link_to "“An emailed order in the customer’s own part numbers”", "#customer-priced-order" %>
         </p>
         <p class="large-para mb-0">
-          A buyer searching Restaurant Resource’s catalog could end up waiting on the same work that refreshed supplier stock. We moved lookup onto its own index and left supplier updates on a background path. A search can finish while a stock figure is still as old as the last import.
+          A buyer searching Restaurant Resource’s catalog could end up waiting on the same work that refreshed supplier stock. We moved lookup onto its own index and left supplier updates on a background path.
         </p>
       </div>
     </div>

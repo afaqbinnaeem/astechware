@@ -6,7 +6,7 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "B2B SaaS Development & Rebuilds",
+    title: "B2B SaaS Development & Platform Modernization",
     description: "A'sTechware helps B2B SaaS teams rebuild slow or fragile products, add features and AI, and move off old stacks without downtime.",
     keywords: "B2B SaaS development, SaaS rebuild, platform modernization, SaaS performance, multi-tenant SaaS, AI features for SaaS"
   ) %>
@@ -60,7 +60,46 @@
 
 <div class="inner-sections b2b-saas-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="three-paths">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Three paths for product leaders</h2>
+        </div>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Stabilize a slow operation</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Fix the hot path that times out or crashes under load before you rewrite everything.</p>
+            <p class="mb-0"><%= link_to "Restaurant Resource catalog search", case_study_path("restaurant-resource-rescue"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Replace a legacy module</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Move one route family while customers keep working. Migration engineering detail stays on the modernization page.</p>
+            <p class="mb-0"><%= link_to "Word of Mouth staged move", case_study_path("word-of-mouth-modernization"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Add a reviewed AI feature</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Drafts and suggestions enter the product only after a person signs off.</p>
+            <p class="mb-0"><%= link_to "EventVesta approved campaigns", case_study_path("eventvesta-ai-marketing"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <p class="large-para mb-3">Sample rollout by customer group: pilot ten accounts on the new search path, then the next fifty, then everyone else. Stop condition: error rate or empty-result rate on the watched query crosses the agreed limit, and traffic returns to the previous path. Business metric to watch: successful searches that reach a product page without a support ticket about “can’t find stock.”</p>
+          <p class="mb-0"><%= link_to "See how catalog search was separated from stock refresh", case_study_path("restaurant-resource-rescue"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -96,7 +135,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="what-we-build">
+  <section class="py-5 bg-white" id="what-we-build">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -117,7 +156,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="calls-we-make">
+  <section class="py-5 bg-light-grey" id="calls-we-make">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">

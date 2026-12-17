@@ -24,7 +24,17 @@
   <%= render "home/case_studies/proof_record" %>
   <%= render "home/case_studies/rollout_notes", body: "We launched estimating and subcontracts first, then invoices, payments and the QuickBooks sync. The owner approved each stage, and the estimator tested estimates on live bids. Before switching over, we ran a month of real subcontractor bills through the platform alongside the existing QuickBooks process and checked that each one landed in the right company with the right numbering. AP reviews bills that exceed the contract balance. If a sub’s insurance expires, payment stays on hold until current coverage is recorded. Our team handles fixes and changes." %>
 
-  <section class="py-5 bg-white">
+  <section class="py-5 bg-white" id="parallel-month">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Month of parallel bill checks</h2>
+        <p class="large-para mb-3">Before cutover, a month of real subcontractor bills ran through the platform beside existing QuickBooks. Each bill had to land in the right company with the right numbering. Redacted example: estimate line for doors on Valley GC, subcontract for that company, bill matched to cost code 08-14. An over-balance bill is sent for review and stays out of QuickBooks until cleared. Procore and Sage scenarios later on this page are illustrative samples, separate from the deployed QuickBooks work.</p>
+        <p class="mb-0"><%= link_to "See how the QuickBooks mapping works", integration_path("quickbooks-online"), class: "service-card-link ajax" %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <p class="large-para mb-4">

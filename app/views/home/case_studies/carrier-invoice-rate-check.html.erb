@@ -38,8 +38,11 @@
                 ["Invoice", "$2,850 claimed", "$2,550 supported today", "Full $2,850 to accounts payable for review", "Request a corrected bill. Invoice held."]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          A receipt from another load does not qualify. Uploading the same PDF again does not create a second payable. The carrier bill stays separate from anything the brokerage invoices its customer.
+        <p class="large-para mt-4 mb-3">
+          Highlighted from the table: agreed base $2,400; unloading $150 supported by receipt U-19 (traceable from the Support column); layover $300 unsupported without written dispatch approval. This page is carrier cost review, not customer invoicing.
+        </p>
+        <p class="large-para mb-0">
+          Both outcomes for the held layover: (1) AP lead M. Ortiz verifies written dispatch approval for this load and amount → full $2,850 goes to accounts payable for review. (2) M. Ortiz finds no written approval → office requests a corrected bill; invoice stays held. A driver’s request alone cannot release the hold. A receipt from another load does not qualify. Uploading the same PDF again does not create a second payable. The carrier bill stays separate from anything the brokerage invoices its customer.
         </p>
       </div>
     </div>
@@ -52,8 +55,11 @@
         <p class="large-para mb-4">
           We’d review a closed carrier batch alongside the controller and trace each extra charge to the rate agreement, receipt or dispatcher’s approval.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "construction platform", case_study_path("construction-management-platform"), class: "ajax" %> checks vendor bills against the subcontract before approval. This example applies that kind of check to a freight agreement.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the freight billing example", case_study_path("freight-load-billing"), class: "service-card-link ajax" %> when the shipper invoice side is missing a delivery receipt.
         </p>
       </div>
     </div>

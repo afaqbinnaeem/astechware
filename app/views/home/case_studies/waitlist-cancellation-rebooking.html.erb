@@ -29,14 +29,19 @@
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">Three ways the 4:15 offer can end<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-3">Visual outcomes for the 4:15 offer: accepted, expired, or already taken.</p>
         <%= render "home/case_studies/sample_record",
-              headers: ["June 9 offer", "Accept at 4:19", "Opened at 4:26", "Opening changes while deciding"],
+              headers: ["June 9 offer", "Accepted at 4:19", "Expired (opened at 4:26)", "Already taken (slot changes while deciding)"],
               rows: [
-                ["Slot", "June 10, 10:00–10:40, North, provider K, room 2. Held until 4:25.", "Expired at 4:25", "Recheck the new opening"],
+                ["Outcome label", "Accepted", "Expired", "Already taken — recheck"],
+                ["Slot", "June 10, 10:00–10:40, North, provider K, room 2. Held until 4:25.", "Hold ended at 4:25", "Recheck the new opening"],
                 ["Who fits", "W-13 opted in. W-11 needs 60 minutes. W-12 is South only.", "No new hold", "W-13’s opt-in stays visible"],
-                ["June 24, 2 p.m.", "Released only after the move succeeds", "Stays", "Stays until the new booking is confirmed"]
+                ["June 24, 2 p.m. (old appointment)", "Released only after the move succeeds", "Stays — not released", "Stays until the new booking is confirmed"]
               ],
               emphasize_last: true %>
+        <p class="large-para mt-4 mb-0">
+          The old June 24 appointment is released only on the Accepted path after the move succeeds. Expired and Already taken leave June 24 in place.
+        </p>
       </div>
     </div>
   </section>
@@ -46,10 +51,13 @@
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What we’d check when two people accept</h2>
         <p class="large-para mb-4">
-          We’d simulate two people accepting the same opening while the calendar is slow and make sure neither loses their original visit by mistake.
+          Two-person acceptance test: W-13 and W-14 both tap accept on the same 4:15 hold while the calendar is slow. Only one booking can succeed; the other keeps their original visit. Neither loses June 24 by mistake.
         </p>
-        <p class="large-para mb-0">
-          Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> settles concurrent attempts to book one time so only one can succeed. Protecting an existing booking during a waitlist move would be a further step.
+        <p class="large-para mb-3">
+          This waitlist sample stays distinct from the delivered clinic platform. Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> settles concurrent attempts to book one time so only one can succeed. Protecting an existing booking during a waitlist move would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "Follow a visit from booking to sign-off on the clinic project", case_study_path("private-clinic-booking-scribe"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

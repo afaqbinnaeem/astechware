@@ -72,7 +72,7 @@ reviews = [
 end %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Client Reviews",
+    title: "A'sTechware Client Reviews & Project Results",
     description: "Client reviews for A'sTechware on Upwork, LinkedIn and Clutch from GolfPay360, Shoreline Waste, InstaShowing, Restaurant Resource and other production clients.",
     keywords: "A'sTechware reviews, Clutch review, GolfPay360 review, Shoreline Waste review, InstaShowing review, Restaurant Resource review, Upwork reviews, LinkedIn recommendations"
   ) %>
@@ -87,9 +87,12 @@ end %>
             data-page-h1>
           What our clients say
         </h1>
-        <p class="lead mb-0 hero-lead"
-           style="max-width: 36rem">
-          5.0 on Upwork and <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer">Clutch</a> &middot; recommendations on LinkedIn
+        <p class="lead mb-3 hero-lead"
+           style="max-width: 40rem">
+          5.0 on Upwork (profile) and <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer">Clutch</a> (company reviews) &middot; recommendations on LinkedIn. Scores sit next to their source.
+        </p>
+        <p class="mb-0">
+          <%= link_to "Read the project behind Zach Marion’s review", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
         </p>
       </div>
     </div>

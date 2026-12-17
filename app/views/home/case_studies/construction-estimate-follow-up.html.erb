@@ -41,9 +41,32 @@
                 ["Due for follow-up", "7", "Q-112 is due today"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
           The seven groups are classified once and sum to 37. Q-112 would preview “Hi Jo, does the May 6 deck estimate still fit the work you had in mind?” If a reply arrives, that reminder leaves the send queue and the record shows who will answer. A reply on a stale version is reviewed against the current one. Q-104 stays a price without the stairs, not a different job. Suppressed contacts and a late acceptance do not get a reminder. There is one draft per quote version and due event.
         </p>
+        <p class="large-para mb-3">Two short replies that land in different queues (staff named):</p>
+        <ul class="large-para mb-3">
+          <li>“Can you price it without the stairs?” → estimating queue · owner: estimator Dana Cole (Q-104).</li>
+          <li>“Call me Tuesday afternoon.” → future callback queue · owner: sales lead Sam Ortiz (Q-108).</li>
+        </ul>
+        <p class="large-para mb-3">Editable Friday checklist:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Quote</th>
+                <th scope="col">Action</th>
+                <th scope="col">Done</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Q-112</td><td>Follow-up call</td><td>&nbsp;</td></tr>
+              <tr><td>Q-091</td><td>Decline — mark closed</td><td>&nbsp;</td></tr>
+              <tr><td>Q-108</td><td>Reschedule callback</td><td>&nbsp;</td></tr>
+              <tr><td>Q-077</td><td>Stop reminders</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -55,8 +78,11 @@
         <p class="large-para mb-4">
           We’d compare one Friday’s list with the owner’s choices and check what happens if a homeowner replies just before a reminder is due.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           The <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %> uses a bid inbox and estimate records. Checking outgoing quotes against replies would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See Outlook email automation for bills and documents", integration_path("microsoft-365-outlook"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

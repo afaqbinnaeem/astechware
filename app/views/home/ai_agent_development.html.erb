@@ -1,11 +1,11 @@
 <% ai_faqs = [
      { q: "Which AI models do you use?", a: "OpenAI, Anthropic (Claude) and Google Gemini, chosen per task." },
-     { q: "Is our data used to train models?", a: "No. We use providers and plans that don't train on your data." },
-     { q: "What happens when the AI gets something wrong?", a: "The review step catches it, and every action is logged so you can see what happened." }
+     { q: "Is our data used to train models?", a: "We choose providers and plans that say they do not train on customer data for that product. Your own retention rules and contracts still decide what is stored and for how long." },
+     { q: "What happens when the AI gets something wrong?", a: "A person reviews the fields that matter before they post. Blank or flagged fields stay open. Staff can still miss a correction, so the pilot test includes a known error that must be caught before go-live." }
    ] %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "AI Agent Development Services",
+    title: "AI Agent Development & Workflow Automation Services",
     description: "A'sTechware builds AI agents that read emails and documents, fill in your systems and handle follow-ups, with a person checking anything that matters.",
     keywords: "AI agent development, workflow automation, document automation, email intake, human in the loop AI"
   ) %>
@@ -35,6 +35,16 @@
   h1: "AI agents and automation",
   subtitle: "Software that reads emails and documents, fills in your systems and handles the follow-ups, with a person checking anything that matters.",
   audiences: ["Operations teams buried in data entry", "SaaS teams adding AI features to their product", "Companies whose AI pilot never made it into daily use"],
+  walkthrough: {
+    heading: "One synthetic PDF through review",
+    paragraphs: [
+      "Input: a sample PDF that says the serve was attempted at 14 Main Street on 12 March. The draft record fills address, date and attempt type.",
+      "Correction: a reviewer changes “14 Main” to “14 Main Street, Unit B” because the PDF cropped the unit. Signing the affidavit waits for that person. The draft does not become a filed record on its own.",
+      "Pilot test before go-live: feed one known wrong address and confirm the reviewer catches it. If that miss reaches a signed document, the pilot fails."
+    ],
+    link_label: "See a team check a draft against the original email",
+    link_path: case_study_path("serva-legal-process-serving")
+  },
   builds: ["Document and email intake into your records", "Workflows across your tools (CRM, accounting, ticketing)", "AI features inside your product", "Drafts for review: notes, estimates, replies", "A log of every action the system takes"],
   calls: [
     ["A person approves what matters", "You decide which steps need a human sign-off."],

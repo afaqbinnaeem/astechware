@@ -6,7 +6,7 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Healthcare Software & EHR Integration",
+    title: "Custom Healthcare Software & EHR Integration",
     description: "A'sTechware builds healthcare software: EHR integration over FHIR, booking, visit notes and AI features, so patient identifiers never reach the model.",
     keywords: "healthcare software development, FHIR EHR integration, HIPAA-ready healthcare software, SMART on FHIR, clinic booking software, AI visit notes"
   ) %>
@@ -56,7 +56,44 @@
 
 <div class="inner-sections healthcare-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="who-its-for">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-5">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Two plain-language routes</h2>
+        </div>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Clinic owners who need booking</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Keep the patient system you already use. Online and phone booking follow the same rules, reminders go out, and the schedule the front desk sees matches the chart.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Healthtech teams who need an EHR connection</h3>
+            <p class="mb-0 small" style="line-height: 1.7;">Connect your product over FHIR (or HL7 where required), confirm write access with the vendor first, and keep clinical drafts out of the chart until a provider approves them.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h3 class="h6 mb-3">Delivered with athenahealth</h3>
+          <ul class="service-page-list mb-3">
+            <li>Bi-directional appointment and availability sync</li>
+            <li>Online and phone booking settled against the same rules</li>
+            <li>Provider-approved visit notes before anything reaches the chart</li>
+            <li>SMART on FHIR authorization on a HIPAA-ready stack</li>
+          </ul>
+          <p class="large-para mb-3">Other EHRs and hospital interfaces need scoping once API access and write permissions are confirmed. Adapter work on the same integration layer is not a greenfield rebuild, but it is not automatic either.</p>
+          <p class="mb-0"><%= link_to "Check what can sync with an existing EHR", integration_path("fhir-ehr"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -92,7 +129,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="what-we-build">
+  <section class="py-5 bg-white" id="what-we-build">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -114,7 +151,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="calls-we-make">
+  <section class="py-5 bg-light-grey" id="calls-we-make">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -144,8 +181,8 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey track-lines-section" id="case-study">
-    <%= render "shared/track_lines_background", tone: "gradient" %>
+  <section class="py-5 bg-white track-lines-section" id="case-study">
+    <%= render "shared/track_lines_background", tone: "white" %>
     <div class="container track-lines-content">
       <div class="row track-lines-grid">
         <div class="col-12 col-lg-10 mx-auto">

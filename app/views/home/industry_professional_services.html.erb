@@ -56,7 +56,20 @@
 
 <div class="inner-sections professional-services-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="intake-walkthrough">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Intake to approval (fictional records)</h2>
+          <p class="large-para mb-3">Accounting firm example. A PDF engagement request for “Northwind Advisory LLC” arrives by email. The draft client record fills name, contact, and requested services. A partner changes the entity name to match the letterhead and marks one conflict flag for review. The job and first bill draft stay blocked until that person approves.</p>
+          <p class="large-para mb-3">Dispatch boards and affidavits stay on the process-serving page. Document collection for an open file is the matching example here.</p>
+          <p class="mb-0"><%= link_to "Check missing documents in a sample client file", case_study_path("client-document-checklist"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -92,7 +105,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="what-we-build">
+  <section class="py-5 bg-white" id="what-we-build">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -114,7 +127,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="calls-we-make">
+  <section class="py-5 bg-light-grey" id="calls-we-make">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -144,7 +157,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey track-lines-section" id="proof">
+  <section class="py-5 bg-white track-lines-section" id="proof">
     <%= render "shared/track_lines_background", tone: "white" %>
     <div class="container track-lines-content">
       <div class="row track-lines-grid">
@@ -152,12 +165,12 @@
           <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Proof</h2>
           <div class="workflow-card p-4 p-lg-5">
             <p class="mb-0" style="line-height: 1.7;">
-              We built intake that reads requests from emails and PDFs, with a side-by-side check before anything goes live, for a legal services business. And we push approved invoices and bills into each company&rsquo;s own QuickBooks on a multi-company construction platform.
+              Document collection for an open client file shows who still owes what before work continues. The construction example on this page demonstrates the accounting connection only: approved invoices and bills into each company&rsquo;s own QuickBooks on a multi-company platform.
             </p>
             <p class="mt-4 mb-0">
-              <%= link_to "Serva Legal", case_study_path("serva-legal-process-serving"), class: "fw-semibold ajax" %>
+              <%= link_to "Sample client document checklist", case_study_path("client-document-checklist"), class: "fw-semibold ajax" %>
               <span class="mx-2 text-muted" aria-hidden="true">&middot;</span>
-              <%= link_to "Construction QuickBooks case study", case_study_path("construction-management-platform"), class: "fw-semibold ajax" %>
+              <%= link_to "Construction QuickBooks accounting connection", case_study_path("construction-management-platform"), class: "fw-semibold ajax" %>
             </p>
           </div>
         </div>

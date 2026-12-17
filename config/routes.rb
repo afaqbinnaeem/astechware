@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get 'blogs/impact-of-ai-ml-on-food-industry', to: redirect('/case-studies/restaurant-resource-rescue', status: 301)
   get 'blogs/vestra-app-case-study', to: redirect('/case-studies/vestra-payments', status: 301)
   {
-    "hipaa-compliant-ai-healthcare-companies-guide" => "/blogs/hipaa-ready-software-vendor-questions",
+    "hipaa-compliant-ai-healthcare-companies-guide" => "/solutions/healthcare",
     "ai-chatbot-death-spiral" => "/services/ai-agent-development",
     "agentic-ai-governance" => "/services/ai-agent-development",
     "multimodal-ai-pitfalls" => "/services/ai-agent-development",

@@ -32,6 +32,59 @@
         <p class="large-para mb-4">
           The web inquiry would open with a source, service address and assigned person. The system would read the homeowner’s message, such as “AC blowing warm, unit is 15 years old”, and suggest whether it is a repair or a replacement, how urgent it is and which branch should take it. The office confirms or changes that suggestion before the inquiry is routed, and a branch queue shows inquiries that still need a decision. When the sample ServiceTitan booking comes in, we’d compare its customer, location and job reference with the HubSpot inquiry using fixed rules, not suggestions. A clear match would close the booking follow-up. Two possible properties for the same phone number would send the match to a person, with the reason shown.
         </p>
+        <p class="large-para mb-3">One enquiry across form, call, and booking:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Time</th>
+                <th scope="col">Follow-up effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Web form (INQ-88)</td>
+                <td>09:12</td>
+                <td>Opens booking follow-up</td>
+              </tr>
+              <tr>
+                <td>Inbound call</td>
+                <td>09:40</td>
+                <td>Logged on same enquiry</td>
+              </tr>
+              <tr>
+                <td>Phone booking confirmed</td>
+                <td>09:48</td>
+                <td>Stops the booking follow-up</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-3">
+          Shared-phone exception: the same number matches two service addresses. The system does not auto-merge; a person picks the property before the follow-up can close.
+        </p>
+        <p class="large-para mb-3">Example daily list for an unassigned enquiry:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Enquiry</th>
+                <th scope="col">Age</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Next action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>INQ-91</td>
+                <td>2h</td>
+                <td>Unassigned</td>
+                <td>Call back · assign North branch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p class="large-para mb-0">
           Moving the visit from Tuesday to Thursday would keep the job link and record one booking. If the job produces an estimate the homeowner has yet to accept, the owner of that estimate would get a separate follow-up. A branch manager could drill from reported bookings to individual jobs and tell booked work, accepted estimates and invoiced revenue apart.
         </p>
@@ -46,8 +99,11 @@
         <p class="large-para mb-4">
           The easiest way to get a misleading conversion report is to count appointments as jobs. The easiest way to annoy a customer is to treat every similar name as a match. We’d keep the original inquiry, the job and the appointments visible so the branch can check either decision.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           This example uses sample exports. A live rollout would start with the shop’s existing connectors, tenant permissions and matching rules. ServiceTitan only allows connections through its approved paths, so a live version would run either through its app program or as an app the shop owns on an eligible ServiceTitan plan. Our client work for <%= link_to "Red Dragon HVAC", case_study_path("red-dragon-hvac"), class: "ajax" %> covers a different part of the business, turning technicians’ job photos into manager-approved local posts.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See HVAC and home service software", industry_home_services_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

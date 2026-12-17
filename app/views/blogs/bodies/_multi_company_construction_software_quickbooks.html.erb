@@ -25,28 +25,22 @@
   <li>Nobody sees all the companies' jobs and money in one view.</li>
 </ul>
 <h2 id="what-to-share-and-what-to-keep-separate">What to share and what to keep separate</h2>
+<p>Printable matrix:</p>
 <div class="table-responsive"><table class="table table-sm">
 <thead><tr>
-<th>Share across companies</th>
-<th>Keep separate per company</th>
+<th>Item</th>
+<th>Shared?</th>
+<th>Separate per company?</th>
 </tr></thead><tbody>
-<tr>
-<td>Team members and roles</td>
-<td>QuickBooks file and bank accounts</td>
-</tr>
-<tr>
-<td>Contacts and subcontractors</td>
-<td>Invoice and contract numbering</td>
-</tr>
-<tr>
-<td>Insurance records</td>
-<td>Estimate templates and branding</td>
-</tr>
-<tr>
-<td>Cost code master list</td>
-<td>Job lists and reports</td>
-</tr>
+<tr><td>Cost codes (master list)</td><td>Yes</td><td>Picks still post to the active company</td></tr>
+<tr><td>Job numbers</td><td>No</td><td>Yes</td></tr>
+<tr><td>Bank records</td><td>No</td><td>Yes</td></tr>
+<tr><td>Invoices</td><td>No</td><td>Yes</td></tr>
+<tr><td>Team members and roles</td><td>Yes</td><td>—</td></tr>
+<tr><td>Contacts and subcontractors</td><td>Yes</td><td>—</td></tr>
+<tr><td>QuickBooks file</td><td>No</td><td>Yes</td></tr>
 </tbody></table></div>
+<p>Wrong-company walk-through: estimator drafts a bill while “Valley GC” is active, then notices the sub belongs to “Desert Fab.” Correction happens before post—switch the company header and rematch the vendor. After posting, a wrong-company bill needs a void/credit in QuickBooks, not a silent rewrite. See <a href="/integrations/quickbooks-online">QuickBooks Online integration</a> and the <a href="/case-studies/construction-management-platform">three-company project</a>.</p>
 <h2 id="how-the-quickbooks-sync-works">How the QuickBooks sync works</h2>
 <p>Each company connects its own QuickBooks Online account. Every job becomes a sub-customer in the right company's books. When an invoice or a subcontractor bill is approved in the platform, it is pushed to QuickBooks with the right cost code, so nobody retypes it. QuickBooks stays the source of truth for cost codes.</p>
 <h2 id="controls-that-save-money">Controls that save money</h2>

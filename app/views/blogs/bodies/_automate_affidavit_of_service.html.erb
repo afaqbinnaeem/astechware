@@ -30,13 +30,14 @@
   <li>Pick the template: the court and jurisdiction on the job select the right affidavit format.</li>
   <li>Generate the document: the system fills the template and produces a PDF.</li>
   <li>Attach exhibits: photos or a GPS log are added where your clients or courts want them.</li>
-  <li>Send for signature: the server signs electronically, for example through <a href="/integrations/docusign">DocuSign</a>.</li>
+  <li>Send for signature: the server signs electronically. A generic <a href="/integrations/docusign">DocuSign</a> option is one path; some builds use a built-in signing tool instead.</li>
   <li>Deliver and invoice: the signed affidavit goes to the client, and the invoice is created at the same moment.</li>
 </ol>
+<p>Synthetic example: reviewed attempt note “Person answered; documents left with resident” sits beside draft affidavit field “Manner of service.” The office keeps both until the approved wording is chosen. Jurisdiction-specific wording is reviewed before publication.</p>
 <h2 id="what-stays-with-a-person">What stays with a person</h2>
 <p>The server reviews the affidavit and swears to it. Office staff can spot-check before it goes out. Notarization or commissioning stays in place wherever your jurisdiction requires it. Automation removes the typing, not the responsibility.</p>
 <h2 id="what-changes-in-practice">What changes in practice</h2>
-<p>For <a href="/case-studies/serva-legal-process-serving">Serva Legal</a>, affidavit prep was generated from the job record instead of typed from scratch. Intake and invoicing were automated in the same platform, so a job now moves from request to signed affidavit to invoice without anyone retyping it.</p>
+<p>For <a href="/case-studies/serva-legal-process-serving">Serva Legal</a>, affidavit prep was generated from the job record instead of typed from scratch, and signing used the platform’s built-in tool (server then commissioner)—separate from a DocuSign deployment. Intake and invoicing were automated in the same platform, so a job now moves from request to signed affidavit to invoice without anyone retyping it.</p>
 <h2 id="how-to-set-it-up">How to set it up</h2>
 <ol>
   <li>Collect every affidavit format you currently use and mark which courts use which.</li>

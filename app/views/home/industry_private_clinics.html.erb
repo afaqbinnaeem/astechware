@@ -1,13 +1,13 @@
 <% private_clinics_faq = [
        { q: "Is the platform HIPAA compliant?", a: "We build HIPAA-ready systems with BAAs, audit logging, and access controls appropriate to your role as covered entity or business associate. We do not claim HIPAA compliance on your behalf without your operational controls in place." },
        { q: "Does patient data go to an AI model?", a: "Only after names, dates of birth and record numbers are replaced with tokens. The real values are put back on our server." },
-       { q: "Which EHRs can it work with?", a: "Any EHR that allows booking and note writing through its API. In our build that was athenahealth over FHIR R4." },
+       { q: "Which EHRs can it work with?", a: "athenahealth over FHIR R4 is the tested production path. Other EHRs need scoping once API access and write permissions are confirmed." },
        { q: "Can patients still book by phone?", a: "Yes. Your front desk keeps the phone. Phone booking can also run through the same system later, but most clinics start with online booking and reminders." }
      ] %>
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Booking & Visit Notes for Private Clinics",
+    title: "Custom Clinic Booking & AI Visit Note Software",
     description: "A'sTechware builds online booking, reminders and visit notes for private clinics. The provider reviews every draft, and it syncs with the EHR you use.",
     keywords: "private clinic booking software, clinic visit notes, AI scribe private clinic, EHR scheduling sync, clinic appointment reminders, HIPAA-ready clinic software"
   ) %>
@@ -47,7 +47,7 @@
           Booking, reminders and visit notes for private clinics
         </h1>
         <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
-          Patients book online any time, reminders go out on their own, and the visit note is drafted by the time the patient leaves. Your providers review and sign, and it all syncs with your EHR.
+          Patients book online, reminders go out, and a draft visit note is ready for the provider to review before it reaches the chart. Booking and notes sync with the EHR you use once that connection is tested for your practice.
         </p>
         <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
           Book a 30-min call
@@ -59,7 +59,25 @@
 
 <div class="inner-sections private-clinics-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="appointment-timeline">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">From receptionist to clinician</h2>
+          <ol class="service-page-list mb-4">
+            <li>Receptionist: confirms the slot, collects intake, and checks the patient in.</li>
+            <li>Visit: the encounter is recorded; a draft note is prepared for review.</li>
+            <li>Provider review: the clinician edits the draft beside the source notes, then signs. The chart receives the approved wording only.</li>
+          </ol>
+          <h3 class="h6 mb-3">Short booking walkthrough (fictional records)</h3>
+          <p class="large-para mb-3">Patient “Jordan Lee” requests Tuesday 10:00. The slot is held while the system checks the provider calendar. A second request for the same slot is refused. Jordan receives a confirmation text. Scheduling behavior depends on the tested EHR connection for your clinic.</p>
+          <p class="mb-0"><%= link_to "See a sample waitlist offer and reschedule", case_study_path("waitlist-cancellation-rebooking"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -82,20 +100,22 @@
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
             <h3 class="h6 mb-2">No-shows and empty slots</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Reminders and rescheduling are handled by hand, so a cancelled slot usually stays empty.</p>
+            <p class="mb-3 small" style="line-height: 1.7;">Reminders and rescheduling are handled by hand, so a cancelled slot usually stays empty.</p>
+            <p class="mb-0"><%= link_to "Sample cancellation and waitlist rebooking", case_study_path("waitlist-cancellation-rebooking"), class: "service-card-link ajax" %></p>
           </div>
         </div>
         <div class="col-12 col-md-6">
           <div class="workflow-card p-4 h-100">
             <h3 class="h6 mb-2">Tools that don&rsquo;t talk</h3>
-            <p class="mb-0 small" style="line-height: 1.7;">Booking in one place, notes in another, and the EHR updated by hand.</p>
+            <p class="mb-3 small" style="line-height: 1.7;">Booking in one place, notes in another, and the EHR updated by hand.</p>
+            <p class="mb-0"><%= link_to "Sample treatment-plan follow-up", case_study_path("treatment-plan-follow-up"), class: "service-card-link ajax" %></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5 bg-light-grey" id="what-we-build">
+  <section class="py-5 bg-white" id="what-we-build">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
@@ -117,7 +137,7 @@
     </div>
   </section>
 
-  <section class="py-5 bg-white" id="calls-we-make">
+  <section class="py-5 bg-light-grey" id="calls-we-make">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">

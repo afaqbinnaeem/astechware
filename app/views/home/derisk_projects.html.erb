@@ -1,6 +1,6 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "How We De-Risk Software Projects",
+    title: "Software Project Milestones, Ownership & Handover",
     description: "A'sTechware uses milestone payments, full code ownership from day one, weekly visibility and clear exit points, so you can pause or hand the work off.",
     keywords: "de-risk software projects, milestone payments, code ownership, engineering partner, software project risk, A'sTechware"
   ) %>
@@ -13,8 +13,11 @@
             <h1 class="display-4 fw-bold mb-4" data-page-h1>
                How we de-risk software and automation projects
             </h1>
-            <p class="lead mb-5 hero-lead" style="max-width: 36rem">
-               Many of our clients come to us after a difficult experience with developers or agencies missed deadlines, unclear progress, surprise costs, or systems they don&apos;t truly own.
+            <p class="lead mb-4 hero-lead" style="max-width: 40rem">
+               Many of our clients come to us after a difficult experience with developers or agencies missed deadlines, unclear progress, surprise costs, or systems they don&apos;t truly own. This page is the buyer protection. Methodology stays the build sequence.
+            </p>
+            <p class="mb-0">
+               <%= link_to "Read the engineering methodology", methodology_path, class: "service-card-link ajax" %>
             </p>
          </div>
       </div>
@@ -186,6 +189,21 @@
                            <li>Another team can continue without dependency on us</li>
                         </ul>
                      </div>
+                  </div>
+               </div>
+
+               <div class="mb-5">
+                  <h2 class="heading-border mb-4 pb-3">Handover checklist</h2>
+                  <div class="workflow-card p-4">
+                     <p class="mb-3">Before an engagement ends, we check these against the real contract:</p>
+                     <ul class="mb-4" style="padding-left: 1.5rem">
+                        <li>Repository access in your accounts</li>
+                        <li>A deployed build you can run</li>
+                        <li>Operating instructions for the people who will keep it running</li>
+                        <li>Open dependencies and who renews them</li>
+                     </ul>
+                     <p class="mb-3">Sample acceptance test: the office posts one bill into the right company&apos;s QuickBooks and the totals match. If that test fails, the milestone stays open until it passes or you decide to stop.</p>
+                     <p class="mb-0"><%= link_to "See the build sequence on the methodology page", methodology_path, class: "service-card-link ajax" %></p>
                   </div>
                </div>
 

@@ -5,7 +5,7 @@
    ] %>
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Custom Software, Web & Mobile App Development",
+    title: "Custom Software Development for Web & Mobile",
     description: "A'sTechware builds custom web and mobile software around how your team already works, delivered in milestones, and you own the code.",
     keywords: "custom software development, web app development, iOS Android apps, customer portals, internal tools"
   ) %>
@@ -35,6 +35,22 @@
   h1: "Custom software, web and mobile apps",
   subtitle: "Customer portals, internal tools, SaaS platforms and mobile apps, built around how your business actually works.",
   audiences: ["Businesses outgrowing spreadsheets", "Founders building a product for the industry they know", "Teams whose off-the-shelf tool doesn't fit"],
+  walkthrough: {
+    heading: "Build versus buy for three common jobs",
+    table: {
+      headers: ["Job", "Off-the-shelf limit", "When custom is worth it"],
+      rows: [
+        ["Customer portal", "Shared logins, generic status pages, and no place for your exceptions.", "Customers need one login that shows their jobs, documents, and the next action your office already takes."],
+        ["Operations dashboard", "Spreadsheets break when two people edit the same day, and reports lag the field.", "Dispatchers need live queues, assignments, and exceptions in one screen tied to your systems."],
+        ["Mobile field job", "Consumer chat apps lose photo proof, GPS, and offline notes.", "Drivers or crews need a job list, capture proof on site, and sync when the phone is back online."]
+      ]
+    },
+    paragraphs: [
+      "A spreadsheet stops being enough when the same update is typed twice, when a photo has no job attached, or when the office cannot see who owns the next step."
+    ],
+    link_label: "See the office portal and driver app in one project",
+    link_path: case_study_path("shoreline-waste-logistics")
+  },
   builds: ["Customer portals", "Internal tools and dashboards", "Multi-company SaaS platforms", "iPhone and Android apps", "Integrations with the tools you already use"],
   calls: [
     ["Your tools stay", "We connect to them instead of asking you to switch."],
@@ -52,6 +68,7 @@
     [platform_modernization_path, "fa-wrench", "Platform Modernization"],
     [devops_engineering_path, "fa-code-fork", "DevOps Engineering"],
     [api_integrations_path, "fa-plug", "API Integrations"],
-    [contact_path, "fa-paint-brush", "UI/UX Design"],
-    [contact_path, "fa-mobile", "Mobile App Development"]
+    [industry_edtech_path, "fa-graduation-cap", "Education software"],
+    [contact_path, "fa-paint-brush", "UI/UX Design (enquiry)"],
+    [contact_path, "fa-mobile", "Mobile apps (enquiry)"]
   ] %>

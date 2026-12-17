@@ -20,14 +20,17 @@
             built: "A React Native client app, booking for classes and sessions, an AI instructor and a Next.js studio dashboard.",
             result: "One app for booking sessions and following an AI instructor between classes." %>
 
-  <section class="py-5 bg-white">
+  <section class="py-5 bg-white" id="dashboard-and-app">
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Studio dashboard beside a synthetic member app</h2>
+        <p class="large-para mb-3">Studio dashboard: Thursday 6pm reformer class with seats and instructor. Synthetic member app: “Sam Ortiz” books that class as one event; the next guided home practice is a separate event with its own completion state. ATP used the custom booking and practice stack described on this page; a new Mindbody (or similar) connection would need API access and rule checks before promising it. Hypothetical attendance figures elsewhere stay labeled as examples.</p>
+        <p class="mb-3"><%= link_to "Compare a new studio platform with adding an app", industry_fitness_studios_path, class: "service-card-link ajax" %></p>
         <p class="large-para mb-4">
           A related workflow example on sample data, separate from this client’s build: <%= link_to "“Attendance dropped. Is the member still practicing at home?”", "#members-slipping" %>
         </p>
         <p class="large-para mb-0">
-          ATP wanted members to do two things in the same app. They needed to book time at the studio, and they wanted guidance when they practiced between classes. The studio needed its own way to manage sessions, instructors and content without sending every schedule or content change back to a developer.
+          ATP wanted members to book studio time and get guidance between classes in the same app. The studio needed to manage sessions, instructors and content without sending every change back to a developer.
         </p>
       </div>
     </div>

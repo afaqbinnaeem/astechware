@@ -29,11 +29,46 @@
     <div class="container flow-lines-content">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block flow-lines-heading">One swap, two container movements<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
+        <p class="large-para mb-3">
+          Two-container swap diagram (illustrative):
+        </p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Container</th>
+                <th scope="col">Tied evidence</th>
+                <th scope="col">Rate / outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Leave replacement on site</td>
+                <td>C-22 stays</td>
+                <td>Site photo + scan</td>
+                <td>Dispatch sees which unit remains</td>
+              </tr>
+              <tr>
+                <td>2. Haul outgoing to scale</td>
+                <td>C-18 leaves</td>
+                <td>Scale ticket #T-914 (2.60 net tons)</td>
+                <td>Ticket must name C-18</td>
+              </tr>
+              <tr>
+                <td>3. Apply customer rate</td>
+                <td>Order for C-18</td>
+                <td>Rate: 2 t included, $80 / extra ton</td>
+                <td>0.60 t → $48 preview (illustrative)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p class="large-para mb-4">
           In this workflow, the driver would scan the outgoing container, record the replacement and attach a site photo, so dispatch can see which unit remains at the job. At the scale, the driver adds the ticket to the outgoing haul. Billing would see the ticket image, hauler, facility, ticket number, date and net tons beside the customer’s order, and an unreadable weight would go to review.
         </p>
         <p class="large-para mb-4">
-          The sample agreement includes two tons and charges $80 per additional ton. The ticket shows 2.60 net tons, so the invoice preview would show the 0.60-ton difference and the $48 charge, with the source ticket attached. The same facility ticket uploaded twice would be flagged as a duplicate. A disputed ticket would stay on hold while other approved charges remain available to billing, and a ticket that arrives weeks after the haul would still match to it, so a late weight charge can be billed with its evidence.
+          The sample agreement includes two tons and charges $80 per additional ton. The ticket shows 2.60 net tons, so the invoice preview would show the 0.60-ton difference and the $48 charge, with the source ticket attached. Those dollar amounts are illustrative only. The same facility ticket uploaded twice would be flagged as a duplicate. A mismatched ticket—for example ticket #T-914 naming container C-99 while the swap logged C-18—pauses review until billing confirms the haul. A disputed ticket would stay on hold while other approved charges remain available to billing, and a ticket that arrives weeks after the haul would still match to it, so a late weight charge can be billed with its evidence.
         </p>
         <p class="large-para mb-0">
           The same agreement includes seven rental days and charges $10 for each extra day. The sample counts the 3rd through the 13th and leaves out the 14th: 11 days on site, four days over the allowance, and a $40 charge. Weight adds $48. When both are approved, the extras are $88. The drop and swap photos mark the start and end of the rental.
@@ -58,8 +93,11 @@
         <p class="large-para mb-4">
           A photo at the job establishes which container the driver handled. The scale ticket establishes the measured weight. The contract establishes the charge. Keeping the three linked lets the office explain a bill from the original evidence, even after the dispatcher’s shift has ended.
         </p>
-        <p class="large-para mb-0">
-          <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> rolls cans to the curb and back, with a photo of each visit. This sample is a separate dumpster charge. Outgoing container C-18 goes to the scale. Replacement C-22 stays on site. The rate card and the ticket both use C-18 for the weight.
+        <p class="large-para mb-3">
+          <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> rolls cans to the curb and back, with a photo of each visit. This sample is a separate dumpster charge—not Shoreline’s service. Outgoing container C-18 goes to the scale. Replacement C-22 stays on site. The rate card and the ticket both use C-18 for the weight.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the container-availability example", case_study_path("rolloff-container-availability"), class: "service-card-link ajax" %> when the calendar says a box is free but the driver says it is still on site.
         </p>
       </div>
     </div>

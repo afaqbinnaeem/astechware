@@ -46,6 +46,27 @@
 </ul>
 <h2 id="buy-or-build">Buy or build?</h2>
 <p>A standard product works when your process is standard. Building your own makes sense when you receive requests from many firms in different formats, charge each client differently, work in several jurisdictions with different affidavit formats, or want to offer the platform to other serving companies.</p>
+<p>Scorecard for a vendor demo (print and fill):</p>
+<div class="table-responsive mb-4">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col">Area</th>
+        <th scope="col">Demo task</th>
+        <th scope="col">Pass?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Intake</td><td>Import one emailed PDF beside a draft job</td><td></td></tr>
+      <tr><td>Dispatch</td><td>Assign a server and show the job on a phone</td><td></td></tr>
+      <tr><td>Offline evidence</td><td>Log an attempt with no signal, then sync</td><td></td></tr>
+      <tr><td>Affidavit versions</td><td>Show raw note vs approved wording</td><td></td></tr>
+      <tr><td>Exports</td><td>Download a signed PDF and invoice file</td><td></td></tr>
+      <tr><td>Support</td><td>Name who fixes a failed sync and how fast</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Realistic vendor-demo task: feed a known wrong address and confirm office review catches it before the affidavit. A reason to buy an existing product: your intake formats and affidavit templates already match what the vendor ships, and you do not need multi-agency branding.</p>
 <p>We rebuilt <a href="/case-studies/serva-legal-process-serving">Serva Legal</a>'s operations that ran on Gmail, spreadsheets and a long script. The new platform reads requests from emails and PDFs, dispatches servers with GPS and photo logs, generates affidavits and creates invoices automatically. See our <a href="/solutions/legal">legal page</a> for how we approach these builds.</p>
 <% migration = published_guide_link("process-serving-software-migration-checklist", "Try the process serving migration checklist") %>
 <% if migration.present? %><p><%= migration %> before open files move to a new system.</p><% end %>

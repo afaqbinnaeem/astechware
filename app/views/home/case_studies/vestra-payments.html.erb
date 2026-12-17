@@ -22,7 +22,18 @@
 
   <%= render "home/case_studies/client_quote", slug: "vestra-payments" %>
 
-  <section class="py-5 bg-white" id="problem">
+  <section class="py-5 bg-white" id="allocation-sample">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Sample rent allocation</h2>
+        <p class="large-para mb-3">Starting amount $1,000. Allocations: $920 owner, $50 maintenance reserve, $30 platform fee. Sum $1,000. Any processor fee would show before payout eligibility. A delayed payout keeps the same allocation row beside a “pending → eligible” state so a property manager can explain the hold.</p>
+        <p class="large-para mb-3">Stripe Connect is named here because that Connect path was verified on this project.</p>
+        <p class="mb-0"><%= link_to "Discuss a payout workflow with separate balances", industry_financial_path, class: "service-card-link ajax" %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problem">
     <div class="container">
       <div class="row g-4 align-items-start">
         <div class="col-12 col-lg-7">

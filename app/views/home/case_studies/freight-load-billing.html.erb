@@ -45,6 +45,43 @@
         <p class="large-para mb-4">
           The load record itself would start from the rate confirmation. When one arrives by email as a PDF, we’d read the load number, pickup and delivery details, linehaul and listed accessorials, and a reviewer would check them beside the original before the load is created.
         </p>
+        <p class="large-para mb-3">Blank readiness checklist (print and fill):</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Present?</th>
+                <th scope="col">Next owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Delivery receipt</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+              <tr>
+                <td>Detention evidence</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+              <tr>
+                <td>Shipper approval</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+              <tr>
+                <td>Next owner named</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-4">
+          Case where the receipt arrives and detention is still open: signed POD for L-20419 is matched, so linehaul can move. Detention $120 stays held until the shipper’s approval arrives. Billing the shipper stays separate from approving a carrier invoice.
+        </p>
         <h3 class="h5 mt-4 mb-3">When the receivables are factored</h3>
         <p class="large-para mb-0">
           If the company factors its receivables, the approved invoice would go out as the packet the factoring company asks for, with the rate confirmation and signed receipt attached, and the factor’s advance would be recorded apart from the shipper’s payment. On the brokerage side, a hauling carrier that has assigned its receivables to a factor would show the factor as the payee.
@@ -60,8 +97,11 @@
         <p class="large-para mb-4">
           “Delivered,” “ready to bill” and “ready to pay the carrier” answer different questions. A single completed flag hides the exact document that would move the load forward. Giving each charge its own evidence and decision explains a delay to both dispatch and finance.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           This example uses sample transportation records. <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> keeps a curb visit and the monthly invoice on the same property.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the carrier invoice rate-check example", case_study_path("carrier-invoice-rate-check"), class: "service-card-link ajax" %> for the payables side of a disputed layover.
         </p>
       </div>
     </div>

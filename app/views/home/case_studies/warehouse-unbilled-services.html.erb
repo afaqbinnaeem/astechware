@@ -47,10 +47,48 @@
                 ["Signed WH-28 verified by billing", "$2,250", "$0", "$2,250"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          The listed total stays $2,250 either way. Before billing verifies the signature, $1,750 can go on a draft and $500 stays held. After that verification, the same $2,250 is ready for a draft and nothing in this sample is held. The draft is not cash collected. Importing the same export again would add $0. A task with no rate would stay unpriced.
+        <p class="large-para mt-4 mb-3">
+          The listed total stays $2,250 either way. Before billing verifies the signature, $1,750 can go on a draft and $500 stays held. After that verification, the same $2,250 is ready for a draft and nothing in this sample is held. The draft is not cash collected. Importing the same export again would add $0. A task with no rate would stay unpriced. Draftable work ($1,750) stays separate from held work ($500).
         </p>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mb-3">Source task IDs on the worked totals (scan → contract line):</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Task IDs</th>
+                <th scope="col">Scan event</th>
+                <th scope="col">Contract line</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>T-1001…T-1600</td><td>Relabel scan</td><td>Relabel @ $0.75</td><td>$450</td></tr>
+              <tr><td>T-2001…T-2100</td><td>Special handling scan</td><td>Special handling @ $5.00</td><td>$500 held</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-3">
+          After the missing approval (signed WH-28) arrives, held $500 joins draftable work; ready for a draft becomes $2,250.
+        </p>
+        <p class="large-para mb-3">Blank monthly reconciliation list:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Task type</th>
+                <th scope="col">Worked</th>
+                <th scope="col">Drafted</th>
+                <th scope="col">Held</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
           A separate contract reading, not this signature hold: if the 300 repacks are already included in another charge, the $600 leaves the draft. Ready for a draft would be $1,150, the $500 hold would remain, and the listed remainder would be $1,650. The 1,200 tasks were still completed. That reading replaces the base draft. It does not stack on the $2,250.
         </p>
       </div>
@@ -64,8 +102,11 @@
         <p class="large-para mb-4">
           We’d compare one closed month with the controller’s invoices and credits to see which missing charges the contract actually supports.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> keeps each curb visit and the monthly invoice on the same property.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the contribution-margin example", case_study_path("warehouse-customer-contribution"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

@@ -39,8 +39,6 @@
       ["Integrations", "Integrations"],
       ["Modernizing an existing system", "Modernizing an existing system"],
       ["A dedicated engineer", "A dedicated engineer"],
-      ["New product", "New product"],
-      ["Improving an existing system", "Improving an existing system"],
       ["Adding engineers to my team", "Adding engineers to my team"],
       ["Something else", "Something else"]
     ],
@@ -51,9 +49,11 @@
 <%# [[AHMAD: budget field yes/no]] — do not add budget select until confirmed %>
 <% if review %>
   <p class="mb-3">A general description is enough. Please leave out names, invoices, patient details, case records and passwords.</p>
+<% else %>
+  <p class="mb-3 small text-muted">Describe what staff retype today and which tools they already use. Leave out names, invoices, patient details, case records and passwords.</p>
 <% end %>
 <div class="col-12 mb-4">
-  <%= f.text_area :cover_letter, class: "form-control", placeholder: (review ? review.message_prompt : "Message*"), required: true, rows: 5, id: "#{id_prefix}_cover_letter", value: draft["cover_letter"] %>
+  <%= f.text_area :cover_letter, class: "form-control", placeholder: (review ? review.message_prompt : "What do staff retype, and which tools do they use?*"), required: true, rows: 5, id: "#{id_prefix}_cover_letter", value: draft["cover_letter"] %>
 </div>
 <% if recaptcha_site_key.present? %>
   <%= hidden_field_tag 'g-recaptcha-response', '', id: recaptcha_field_id %>

@@ -3,7 +3,6 @@
 class SitemapController < ApplicationController
   layout false
   skip_before_action :verify_authenticity_token
-  after_action :set_publishing_cache
 
   # Old case-study URLs that 301 elsewhere. Never list them.
   REDIRECTED_CASE_STUDY_SLUGS = %w[
@@ -158,11 +157,17 @@ class SitemapController < ApplicationController
     blog_articles_list.filter_map do |article|
       path = article[:path].call
       loc = path.blank? ? base : "#{base}#{path}"
-      lastmod = article[:updated_iso].presence || article[:date_iso].presence
-      next if lastmod.blank?
-
-      { loc: loc, lastmod: lastmod }
+      { loc: loc, lastmod: blog_lastmod(article) }
     end
+  end
+
+  def blog_lastmod(article)
+    dates = [article[:date_iso], article[:updated_iso]].filter_map do |value|
+      Date.iso8601(value.to_s)
+    rescue ArgumentError, TypeError
+      nil
+    end
+    (dates.max || Date.current).iso8601
   end
 
   def url_entry(base, path, *sources)
@@ -189,14 +194,5 @@ class SitemapController < ApplicationController
 
   def route_defined?(helper_name)
     Rails.application.routes.url_helpers.respond_to?(helper_name)
-  end
-
-  def set_publishing_cache
-    response.headers["Cache-Control"] = if response.status == 404
-      "no-store"
-    else
-      seconds = (Time.now.utc.next_day.beginning_of_day - Time.now.utc).ceil
-      "public, max-age=#{[seconds, 60].max}"
-    end
   end
 end

@@ -39,8 +39,14 @@
                 ["Contribution", "$4,000 · $1/order · 10%", "$7,000 · $3.50/order · 35%"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
+          Formula: contribution = fees − (labor + materials and other). Excluded cost categories: rent, corporate overhead, and shared IT — those stay out of this view. Contribution stays different from net profit.
+        </p>
+        <p class="large-para mb-3">
           A’s 900 hours split into 650 routine and 250 bundle rework. Next to that baseline, an optional $2 fee on 1,000 reworked orders would take A’s fees from $40,000 to $42,000 and contribution from $4,000 to $6,000, or $1.50 per order, at the same 4,000 orders and the same direct cost. That fee is a separate look. It does not stack on the $4,000, and nobody’s price changes until the account team decides.
+        </p>
+        <p class="large-para mb-0">
+          What-if row that flips the ranking: if A’s labor is restated at 1,050 h × $30 = $31,500 (operator checks source hours in the shift export), A’s contribution falls to −$500 while B stays at $7,000 — B ranks first. The operator checks source hours before treating that restatement as final.
         </p>
       </div>
     </div>
@@ -53,8 +59,11 @@
         <p class="large-para mb-4">
           We’d reconcile two customers’ invoices and shift records, then see whether a different allocation of shared labor changes the ranking.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "Shoreline Waste Solution", case_study_path("shoreline-waste-logistics"), class: "ajax" %> tracks curb routes, driver earnings and monthly invoices.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the unbilled warehouse work example", case_study_path("warehouse-unbilled-services"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

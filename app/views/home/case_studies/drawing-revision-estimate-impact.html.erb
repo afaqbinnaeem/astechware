@@ -39,8 +39,26 @@
                 ["Supplier quote Q-18", "Covers revision B", "Draft: Can you confirm 22 D4 openings against A-601 rev C?"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          Moving A-601 from page 42 to page 45 changes no quantity. The four extra openings are the difference between 18 and 22, counted once. 18 × $850 is $15,300. 22 × $850 is $18,700.
+        <p class="large-para mt-4 mb-3">
+          Moving A-601 from page 42 to page 45 changes no quantity. The four extra openings are the difference between 18 and 22, counted once. 18 × $850 is $15,300. 22 × $850 is $18,700. The +$3,400 stays labeled provisional until estimator sign-off.
+        </p>
+        <p class="large-para mb-3">Two synthetic schedule crops beside line 08-14 (illustrative text crops, not client drawings):</p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="border p-3 bg-white h-100">
+              <p class="small text-muted mb-2">Issued set · A-601 Rev B (crop)</p>
+              <p class="mb-0 font-monospace small">08-14 &nbsp; D4 &nbsp; qty 18 &nbsp; hollow metal</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border p-3 bg-white h-100">
+              <p class="small text-muted mb-2">Revised set · A-601 Rev C (crop)</p>
+              <p class="mb-0 font-monospace small">08-14 &nbsp; D4 &nbsp; qty 22 &nbsp; hollow metal</p>
+            </div>
+          </div>
+        </div>
+        <p class="large-para mb-0">
+          Estimator sign-off: pending for line 08-14. Note: Rev B (old sheet) is still attached to the package; draft quantity changes stay out of confirmed totals until the estimator clears the unpaired sheet and signs off.
         </p>
       </div>
     </div>
@@ -53,8 +71,11 @@
         <p class="large-para mb-4">
           We’d compare a past addendum with the estimator’s revision log and check that a moved sheet or a repeated schedule never doubles a quantity.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           The <%= link_to "Las Vegas contractor", case_study_path("construction-management-platform"), class: "ajax" %> confirms each price from the company’s price book. Tracing an addendum through those quantities would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "Read the construction estimating guide", blog_show_path("construction-estimating-automation"), class: "service-card-link ajax" %> for how schedule lines become estimate quantities before a revision arrives.
         </p>
       </div>
     </div>

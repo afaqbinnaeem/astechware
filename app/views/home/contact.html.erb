@@ -1,6 +1,6 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Book a 30-min Call with Ahmad Kamran",
+    title: "Discuss a Software Project with Ahmad Kamran",
     description: "Book a 30-minute call with A'sTechware founder Ahmad Kamran, or send a project message. We reply within one business day.",
     keywords: "contact A'sTechware, schedule consultation, hire software engineers, book a call, US UK Canada Australia"
   ) %>
@@ -13,13 +13,18 @@
         <h1 class="display-4 fw-bold mb-4" data-page-h1>
           Tell us what&apos;s slowing your team down
         </h1>
-        <p class="lead mb-5 hero-lead" style="max-width: 36rem">
+        <p class="lead mb-4 hero-lead" style="max-width: 40rem">
           <% if @review_offer %>
-            One conversation about this process, and one change your team can try. We work with teams in the US, UK, Canada and Australia.
+            One conversation about this process, and one recommendation your team can try. No written deliverable and no promised turnaround on this free review. We work with teams in the US, UK, Canada and Australia.
           <% else %>
-            Book a 30-minute call or send us a message. We reply within one business day. We work with teams in the US, UK, Canada and Australia.
+            Book a 30-minute call or send a project message. On the first call you leave with a clear next step: what we would build, what you would keep, and what to decide before any code starts. We reply within one business day. We work with teams in the US, UK, Canada and Australia.
           <% end %>
         </p>
+        <% unless @review_offer %>
+          <p class="mb-0">
+            <%= link_to "What happens before we start building", derisk_projects_path, class: "service-card-link ajax" %>
+          </p>
+        <% end %>
       </div>
     </div>
   </div>

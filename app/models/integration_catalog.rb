@@ -6,12 +6,30 @@ class IntegrationCatalog
     "quickbooks-online" => {
       name: "QuickBooks Online",
       title: "QuickBooks Online Integration",
-      meta_description: "A'sTechware builds QuickBooks Online integration for construction: per-company jobs, cost codes, invoices and payments, without duplicate numbering.",
+      seo_title: "QuickBooks Online Integration Services | A'sTechware",
+      meta_description: "A'sTechware connects job costs, bills and approvals to QuickBooks Online, with a person reviewing uncertain matches.",
+      proof_label: "See what three companies share and what stays separate",
+      proof_blog: "multi-company-construction-software-quickbooks",
+      proof_fallback: "/case-studies/construction-management-platform",
       intro: [
-        "We build QuickBooks Online sync layers where the accounting ledger stays authoritative and your operational system stops minting duplicate job, invoice, and cost code records.",
-        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts, atomic numbering, and Change Data Capture on the Item list.",
-        "The integration matches by QuickBooks internal ID, flags unmatched items for human mapping, and never auto-creates near-duplicate cost codes."
+        "Keep each bill in the right company's books. Before anything posts, the office picks the company, matches the cost code, and clears a duplicate check. Uncertain matches wait for a person.",
+        "Sample mapping exception: a bill for “Desert Framing LLC” arrives while the active company is “Valley GC Inc.” The draft stays held until someone switches company or remaps the vendor—sample names only.",
+        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts. The first month was checked line by line against the existing books before the office trusted automated posts."
       ],
+      operations: {
+        heading: "Jobs, bills, and payments",
+        table: {
+          headers: ["Record", "Direction", "Approval owner", "Retry"],
+          rows: [
+            ["Job / estimate", "Ops → QuickBooks", "Estimator confirms company and cost codes", "Lookup by QuickBooks ID before create"],
+            ["Vendor bill", "Ops → QuickBooks", "Controller clears unmatched vendor or amount", "Held row retries after mapping"],
+            ["Payment", "QuickBooks → Ops", "Bookkeeper confirms paid status on the job", "Webhook replay is idempotent"]
+          ]
+        },
+        paragraphs: [
+          "API adapters, OAuth, and Change Data Capture sit behind these checks. They do not replace company selection or the duplicate check."
+        ]
+      },
       use_cases: [
         "Multi-company construction platforms that need independent QuickBooks ledgers behind one application login",
         "Job costing when cost codes must be picked from a shared master list mirrored from QuickBooks Online",
@@ -56,12 +74,29 @@ class IntegrationCatalog
     "stripe" => {
       name: "Stripe & Stripe Connect",
       title: "Stripe & Stripe Connect Integration",
+      seo_title: "Stripe Connect Integration for Marketplace Payouts",
       meta_description: "A'sTechware builds Stripe and Stripe Connect for marketplaces: split payouts, Stripe Terminal, idempotent webhooks and ledger-first reconciliation.",
+      proof_label: "Follow a marketplace payout through Vestra",
+      proof_path: "/case-studies/vestra-payments",
       intro: [
-        "We integrate Stripe and Stripe Connect where money movement has to stay correct under retries, out-of-order webhooks, and partial outages, not where a button charges a card once.",
-        "We have shipped Stripe Connect split payouts for a PropTech marketplace (owner, reserve, and platform fee splits at the point of transaction) and card-present Stripe Terminal flows on a multi-tenant golf booking platform.",
-        "Both builds treat payments as ledger events: idempotency keys, webhook verification, and reconciliation queries instead of month-end spreadsheet fixes."
+        "Choose the path you need: platform payouts with Connect splits, a single merchant checkout, or a provider switch (that cutover lives on the payment migration page).",
+        "Sample allocation for platform payouts: $2,400 collected → $2,080 owner, $200 reserve, $120 platform fee. The three parts sum to the gross before payout.",
+        "A repeated payment notice with the same idempotency key updates the ledger once. We have shipped Connect splits on a PropTech marketplace and Stripe Terminal on a golf booking platform."
       ],
+      operations: {
+        heading: "Three Stripe choices",
+        table: {
+          headers: ["Path", "When it fits", "What you verify"],
+          rows: [
+            ["Platform payouts (Connect)", "One charge must fund several parties", "Split rules and who can release a held payout"],
+            ["Single merchant checkout", "You are the merchant of record", "PaymentIntent success and refund ownership"],
+            ["Provider switch", "Fees or features force a cutover", "Open authorizations—see the migration page"]
+          ]
+        },
+        paragraphs: [
+          "Processor migration decisions stay on their own page so an ongoing Stripe connection is not mixed with a cutover plan."
+        ]
+      },
       use_cases: [
         "Marketplace rent or service payments that split across owners, reserves, and platform fees at charge time",
         "Stripe Connect Custom or Express onboarding with KYC/KYB signals from Plaid or similar providers",
@@ -106,12 +141,29 @@ class IntegrationCatalog
     "payment-gateway-migration" => {
       name: "Payment Processor Migration",
       title: "Payment Processor Migration",
+      seo_title: "Payment Gateway Migration Services",
       meta_description: "A'sTechware plans payment processor migrations for booking and SaaS platforms: online and card-present cutover, webhooks and reconciliation.",
+      proof_label: "See how ongoing payment records are reconciled",
+      proof_path: "/integrations/stripe",
       intro: [
-        "Processor migrations fail when teams treat them as a config swap instead of a money-state problem: open authorizations, saved payment methods, historical reconciliation, and in-flight subscriptions all have to land cleanly.",
-        "Our shipped payment work on GolfPay360 (Stripe Terminal plus Clover and Square POS SDKs on a serverless booking stack) shows how we design rails, locks, and reconciliation so peak traffic does not double-charge.",
-        "We have built multi-processor payment rails (including processor migrations and greenfield Stripe/Clover/Square integrations) with parallel-run cutover plans when you need them."
+        "Cutover checklist for switch day: in-flight authorizations (processor dashboard + finance lead), open refunds (support + bookkeeper), and disputes (ops + counsel). Each item names the system of record and the person who can pause.",
+        "Sample go-or-pause: if settlement totals from the old processor and the new ledger disagree by more than the agreed threshold, pause new charges and finish in-flight refunds on the old rail.",
+        "GolfPay360 shows multi-processor rails (Stripe Terminal with other POS SDKs). Cite a migration result for a named client only after that client’s processor change is verified."
       ],
+      operations: {
+        heading: "Overlap responsibilities",
+        table: {
+          headers: ["Item", "System during overlap", "Person"],
+          rows: [
+            ["In-flight payments", "Old processor until capture completes", "Finance lead"],
+            ["Refunds", "Processor that took the original charge", "Support lead"],
+            ["Disputes", "Processor case tools + your ledger", "Ops + counsel"]
+          ]
+        },
+        paragraphs: [
+          "Ongoing Stripe Connect work stays on the Stripe page. This page is the cutover plan."
+        ]
+      },
       use_cases: [
         "Booking or SaaS platforms adding Stripe Terminal or a new processor alongside legacy POS SDKs",
         "Cutting card-present and online flows over without double bookings or double charges during peak events",
@@ -152,12 +204,27 @@ class IntegrationCatalog
     "twilio" => {
       name: "Twilio",
       title: "Twilio SMS, Voice & AI Phone Agents",
+      seo_title: "Twilio Integration for Calls, Texts & Booking",
       meta_description: "A'sTechware builds Twilio SMS, voice and phone-agent integration for clinics and home services, wired into the workflows your team already runs.",
+      proof_label: "Follow a technician’s photo to a manager’s draft",
+      proof_path: "/case-studies/red-dragon-hvac",
       intro: [
-        "We integrate Twilio where messaging or voice is part of a regulated or revenue-critical workflow, not as a one-off SMS alert bolted on at the end.",
-        "We have shipped Twilio programmable voice for HIPAA-ready clinic booking, MMS ingestion for HVAC technicians texting job photos, and Twilio SMS alerts on a real estate showing platform.",
-        "Patterns include BAA-covered telephony paths, approval gates before public posts, and de-identified LLM layers when voice agents reason over clinical intent."
+        "Missed call, booking confirmation, and field photo each land in a different inbox or record. A failed delivery alerts staff; a later reply follows the current booking owner if the appointment already changed."
       ],
+      operations: {
+        heading: "Where each reply goes",
+        table: {
+          headers: ["Event", "Receives the reply", "If delivery fails"],
+          rows: [
+            ["Missed call", "Front-desk callback queue", "Staff see an undelivered flag and call back manually"],
+            ["Booking confirmation", "Patient or customer record + SMS thread", "Office resends or phones; status stays unconfirmed"],
+            ["Field photo (MMS)", "Manager draft queue for that job", "Photo stays on the phone until retry succeeds"]
+          ]
+        },
+        paragraphs: [
+          "If the booking already moved to another slot before a late reply arrives, the reply attaches to the updated booking owner—not the cancelled slot."
+        ]
+      },
       use_cases: [
         "After-hours and overflow voice booking for clinics with transcripts routed to staff queues",
         "MMS-to-workflow ingestion so field staff text photos without installing another app",
@@ -202,12 +269,29 @@ class IntegrationCatalog
     "microsoft-365-outlook" => {
       name: "Microsoft 365 & Outlook",
       title: "Microsoft 365 & Outlook Email Automation",
+      seo_title: "Outlook Email Automation for Bills & Documents",
       meta_description: "A'sTechware builds Microsoft 365 and Outlook automation for construction: vendor bills from shared mailboxes matched to subcontracts and jobs.",
+      proof_label: "Connect job costs and bills to QuickBooks Online",
+      proof_path: "/integrations/quickbooks-online",
       intro: [
-        "Construction and ops teams drown in subcontract PDFs, insurance certificates, and vendor bills that arrive in Outlook long before they belong in a job ledger.",
-        "On the construction management platform we shipped, Microsoft 365 shared mailboxes feed vendor invoice ingestion matched to subcontracts, alongside QuickBooks Online sync per company.",
-        "The goal is email as an input channel with the same auditability as in-app records, not another inbox your PMs must search manually."
+        "Sample: a subcontractor PDF arrives in the shared mailbox. The draft extracts $18,400 and cannot match a job, so it stays unmatched. A forwarded duplicate of the same PDF is recognized and does not create a second draft.",
+        "The original email and attachment stay beside the draft. The controller approves a post to the job and to QuickBooks. Mailbox intake is separate from accounting sync."
       ],
+      operations: {
+        heading: "Empty mapping sheet (takeaway)",
+        table: {
+          headers: ["Mailbox field", "Job / subcontract field", "Owner"],
+          rows: [
+            ["Vendor name on PDF", "Vendor record", "AP lead"],
+            ["Amount", "Bill draft amount", "Controller"],
+            ["Job or PO reference", "Open subcontract", "PM"],
+            ["Attachment hash", "Duplicate check", "System + AP"]
+          ]
+        },
+        paragraphs: [
+          "Copy this sheet for your first discovery call. Fill it before promising automatic posts."
+        ]
+      },
       use_cases: [
         "Shared mailbox ingestion that attaches vendor bills to the correct job and subcontract",
         "Parsing subcontractor replies and insurance certificates into structured job records",
@@ -248,12 +332,20 @@ class IntegrationCatalog
     "google-business-profile" => {
       name: "Google Business Profile",
       title: "Google Business Profile Automation",
+      seo_title: "Google Business Profile Posting Automation",
       meta_description: "A'sTechware builds Google Business Profile integration for home services: job photos become local posts only after a manager approves them.",
+      proof_label: "Follow a technician’s photo to a manager’s draft",
+      proof_path: "/case-studies/red-dragon-hvac",
       intro: [
-        "Home services companies lose map-pack visibility when technicians complete great work but nobody publishes fresh, location-relevant proof.",
-        "For Red Dragon HVAC, a technician texts a job photo. The office receives a draft, and a manager approves it before anything is published.",
-        "Technicians only send a text; marketers approve; local SEO content stays accurate without spammy keyword stuffing."
+        "Photo → location check → draft caption → manager decision. Map ranking is not promised here; the verified example is approved posting from job photos.",
+        "Rejected image example: a draft that shows a house number is held back. The manager crops or rejects it, then approves a corrected version. Staff see draft, approved, and live states per branch."
       ],
+      operations: {
+        heading: "Branch, consent, and live confirmation",
+        paragraphs: [
+          "Branch selection picks which Google location receives the post. Consent covers customer-facing photos without plates, faces, or addresses. When Google accepts the post, the dashboard shows live; when it rejects media, the manager sees the error and can retry."
+        ]
+      },
       use_cases: [
         "Daily photo-verified Google posts from field crews without asking them to write copy",
         "Approval dashboards that block publishing until managers review Vision-generated captions",
@@ -294,12 +386,25 @@ class IntegrationCatalog
     "docusign" => {
       name: "DocuSign",
       title: "DocuSign Integration",
+      seo_title: "DocuSign Integration for Approval Workflows",
       meta_description: "A'sTechware builds DocuSign integration for legal and real estate: signing order, offer packages, and an audit trail on every document view.",
+      proof_label: "Follow one instruction through Serva Legal",
+      proof_path: "/case-studies/serva-legal-process-serving",
       intro: [
-        "DocuSign integrations fail when envelopes are treated as attachments instead of state machines tied to your database.",
-        "We have shipped a built-in signing tool for court-grade affidavits on Serva Legal, with the server signing first and the commissioner second.",
-        "Both tie webhook status back to operational records so staff cannot advance invoices, payments, or listing stages until signatures match business rules."
+        "Sample agreement: two signers, one correction to a date field before anyone signs, then a final signed copy. Changing a signed party or the dollar amount after send needs a new signature request; a typo fix before the first signature can stay on the same envelope when DocuSign allows correction.",
+        "Serva Legal used a built-in signing tool (server then commissioner), not a DocuSign deployment. That project is a related workflow example here, not proof of DocuSign in production."
       ],
+      operations: {
+        heading: "When a new signature request is required",
+        table: {
+          headers: ["Change", "Same envelope?", "Owner"],
+          rows: [
+            ["Typo before first signature", "Often yes, if the provider allows correct", "Sender"],
+            ["New signer or amount after send", "No—new request", "Sender + counsel"],
+            ["Void after partial sign", "Void then new request", "Ops"]
+          ]
+        }
+      },
       use_cases: [
         "Process serving affidavits with ordered signers and immutable audit logs",
         "Real estate offer packages with encrypted attachments and view tracking",
@@ -321,7 +426,7 @@ class IntegrationCatalog
       faqs: [
         {
           q: "Have you wired DocuSign into court or compliance workflows?",
-          a: "Yes, for Serva Legal: affidavits are signed in the platform's own signing tool, server then commissioner; signed PDFs return to law firms with evidence tied to attempt logs."
+          a: "We integrate DocuSign for approval workflows where envelopes must match your records. Serva Legal’s affidavits used a built-in signing tool (not DocuSign); that project is a related signing workflow, not a DocuSign deployment."
         },
         {
           q: "Can DocuSign gate payments or job status?",
@@ -340,12 +445,28 @@ class IntegrationCatalog
     "fhir-ehr" => {
       name: "FHIR & EHR",
       title: "FHIR & EHR Integration",
-      meta_description: "A'sTechware builds FHIR and EHR integration: bi-directional FHIR R4 sync, SMART on FHIR authorization, and adapters proven with athenahealth.",
+      seo_title: "FHIR & EHR Integration | A'sTechware",
+      meta_description: "A'sTechware connects clinic booking and provider-approved notes to athenahealth. Draft notes stay out of the chart until a provider signs them.",
+      proof_label: "Follow a visit from booking to sign-off",
+      proof_path: "/case-studies/private-clinic-booking-scribe",
       intro: [
-        "Healthcare integrations fail when teams treat FHIR like a REST CRUD exercise instead of a conflict, consent, and audit problem.",
-        "We shipped bi-directional FHIR R4 sync with athenahealth on a HIPAA-ready voice booking and AI scribe platform: SMART on FHIR authorization, adapter patterns for other FHIR-capable EHRs, and clinical notes that require provider approval before they touch the chart.",
-        "We describe the platform as HIPAA-ready, not HIPAA compliant. Your operational controls and BAAs still define compliance."
+        "Can your front desk trust the schedule it sees? For one clinic group, booking and visit notes are checked against athenahealth, and a draft note stays out of the chart until the provider signs it.",
+        "Delivered with athenahealth: bi-directional appointments and availability, provider-approved notes, SMART on FHIR. Other EHRs are adapters you can scope after access approval—not automatic."
       ],
+      operations: {
+        heading: "Plain-language record map for administrators",
+        table: {
+          headers: ["Record", "Source", "Destination", "Conflict owner"],
+          rows: [
+            ["Appointment slot", "Clinic app or athenahealth", "The other system", "Front-desk lead reviews same-slot conflicts"],
+            ["Draft visit note", "Scribe in clinic app", "Chart only after sign-off", "Provider"],
+            ["Patient identifiers", "EHR", "Stay out of model prompts", "Compliance lead"]
+          ]
+        },
+        paragraphs: [
+          "FHIR R4, SMART authorization, and failure recovery (queues, cached reads where safe, explicit fallback) sit in the technical list below. One scheduling conflict names the front-desk lead as review owner before a second write."
+        ]
+      },
       use_cases: [
         "Bi-directional appointment and availability sync between a patient-facing app and athenahealth",
         "Pushing provider-approved SOAP notes to the EHR after AI-assisted drafting",
@@ -390,12 +511,27 @@ class IntegrationCatalog
     "reso-mls" => {
       name: "MLS & RESO",
       title: "MLS & RESO Web API Integration",
+      seo_title: "MLS & RESO Web API Integration Services",
       meta_description: "A'sTechware builds MLS and RESO Web API integration so listing data reaches showing and offer workflows without retyping fields from the MLS.",
+      proof_label: "See how a seller approves a showing",
+      proof_path: "/case-studies/instashowing-real-estate",
       intro: [
-        "Showing and offer tools break when listing data is copied from MLS exports that are already stale.",
-        "On InstaShowing we integrated RESO Web API for MLS listing data and Twilio SMS alerts for showing requests and seller approvals.",
-        "We use adapter patterns so different boards or RESO variants map into one internal listing model your scheduling UI can trust."
+        "Listing becomes unavailable while a viewing request is open: the MLS status-change timestamp wins. Agents see the listing as unavailable; new showings pause; an open request waits for the listing agent to cancel or rebook. Verified coverage is the InstaShowing RESO path; other boards need access questions answered before scoping."
       ],
+      operations: {
+        heading: "Access questions before scoping a market",
+        table: {
+          headers: ["Question", "Why it matters"],
+          rows: [
+            ["Which board and contract grant RESO or API access?", "Keys and field maps differ by board"],
+            ["Who owns the showing when status flips?", "Pause rules need a named agent"],
+            ["How fresh must listing status be?", "TTL and change hooks set buyer expectations"]
+          ]
+        },
+        paragraphs: [
+          "Future connections stay labeled as adapters until that board’s access is confirmed. Verified coverage is not the same as every MLS."
+        ]
+      },
       use_cases: [
         "Pulling live listing fields into showing request and approval workflows",
         "Keeping agent-facing availability in sync with MLS status changes",

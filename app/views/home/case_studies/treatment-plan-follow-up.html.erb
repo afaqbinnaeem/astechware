@@ -41,8 +41,45 @@
                 ["Total", "24", "24"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
           The four “Provider confirmed no follow-up needed” rows are explicit decisions. A blank or missing instruction stays in care-team clarification. It is not treated as a discharge. The two unclear instructions stay with the care team. P-15 is booked at North. The set stays 24.
+        </p>
+        <p class="large-para mb-3">End-of-day worksheet for 12 May (synthetic names only). Scheduled, deferred, and staff-call stay distinct:</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Person</th>
+                <th scope="col">Status</th>
+                <th scope="col">Office note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alex Rivera</td>
+                <td>Scheduled</td>
+                <td>Next visit booked at North (P-15)</td>
+              </tr>
+              <tr>
+                <td>Jordan Lee</td>
+                <td>Deferred</td>
+                <td>Waits until after 15 May (P-14)</td>
+              </tr>
+              <tr>
+                <td>Sam Ortiz</td>
+                <td>Staff-call</td>
+                <td>Asked for a call on 12 May (P-16)</td>
+              </tr>
+              <tr>
+                <td>Casey Nguyen</td>
+                <td>Staff-call</td>
+                <td>Still due for follow-up</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
+          Two neutral follow-ups after staff review: “Hi Sam — the front desk can book your next visit when you are ready.” and “Hi Casey — reply with a preferred day and we will check availability.” When Sam books at South later that day, Sam leaves the staff-call list (due count 4 → 3). An unrelated booking does not remove Casey.
         </p>
       </div>
     </div>
@@ -55,8 +92,11 @@
         <p class="large-para mb-4">
           We’d have the coordinator use a fictional checkout list and both branch calendars to identify who still needs a call, then compare the two lists.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "private clinic project", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> keeps a signed note separate from a draft. Following an approved next step into scheduling would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See booking and visit notes for private clinics", industry_private_clinics_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

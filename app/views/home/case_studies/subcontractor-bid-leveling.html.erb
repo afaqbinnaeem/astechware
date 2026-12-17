@@ -38,8 +38,52 @@
                 ["Comparable total", "$95,000", "$89,000 · lowest comparable, estimator review", "$93,000"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
           The allowances come from separate quotes, and the estimator checks that another trade has not already carried them. Only a revised offer from the electrician changes A’s quoted $84,000. If a proposal said nothing about temporary power, A would show “Clarification needed” and would not be ranked.
+        </p>
+        <p class="large-para mb-3">Printable comparison (sample data · fill the empty scope-question field before award):</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Exclusion / allowance</th>
+                <th scope="col">Source quote</th>
+                <th scope="col">Adjustment</th>
+                <th scope="col">Scope question</th>
+                <th scope="col">Verifier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fixtures</td>
+                <td>Excluded on A</td>
+                <td><%= link_to "A, p. 4", "#same-scope", class: "ajax" %></td>
+                <td>+$7,500</td>
+                <td>&nbsp;</td>
+                <td>Estimator R. Hale</td>
+              </tr>
+              <tr>
+                <td>Temporary power</td>
+                <td>Excluded on A</td>
+                <td><%= link_to "A, p. 4", "#same-scope", class: "ajax" %></td>
+                <td>+$3,500</td>
+                <td>&nbsp;</td>
+                <td>Estimator R. Hale</td>
+              </tr>
+              <tr>
+                <td>Generator pad</td>
+                <td>Unconfirmed exclusion on B</td>
+                <td><%= link_to "B, p. 2", "#same-scope", class: "ajax" %></td>
+                <td>Open — not priced</td>
+                <td>&nbsp;</td>
+                <td>Estimator R. Hale (open)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
+          The generator-pad exclusion on B stays open until R. Hale confirms whether it is in scope. It is not folded into the comparable total while unverified.
         </p>
       </div>
     </div>
@@ -52,8 +96,11 @@
         <p class="large-para mb-4">
           We’d give the estimator one closed bid package and compare the flagged exclusions with the allowances they actually approved.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           Our <%= link_to "Las Vegas construction project", case_study_path("construction-management-platform"), class: "ajax" %> connects estimates to subcontracts. Comparing offers before award would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "Read the construction estimating guide", blog_show_path("construction-estimating-automation"), class: "service-card-link ajax" %> for how plan quantities become estimate lines before bids are leveled.
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Software Development & Automation Services",
+    title: "Custom Software, AI & Integration Services",
     description: "A'sTechware builds custom software, mobile apps, automation, AI agents and integrations for US, UK, Canadian and Australian teams. You own the code.",
     keywords: "software development services, automation services, AI agent development, custom software, platform modernization, API integrations, machine learning, DevOps"
   ) %>
@@ -44,13 +44,44 @@
         <h1 class="display-4 fw-bold mb-4" data-page-h1>
           Software, automation and AI services
         </h1>
-        <p class="lead mb-0 hero-lead" style="max-width: 36rem;">
+        <p class="lead mb-0 hero-lead" style="max-width: 40rem;">
           Custom software, web and mobile apps, automation, AI agents and integrations. Milestone delivery, and you own the code.
         </p>
       </div>
     </div>
   </div>
 </div>
+
+<section class="py-5 bg-light-grey" id="choose-a-path">
+  <div class="container">
+    <div class="col-12 col-lg-10 mx-auto">
+      <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Choose a path</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Connect a tool</h3>
+            <p class="mb-3 small">Keep the systems you have and stop retyping between them. Example: a subcontractor bill that posts into the right QuickBooks company.</p>
+            <%= link_to "API integrations →", api_integrations_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Add something missing</h3>
+            <p class="mb-3 small">A driver app, a booking screen or a review queue that your current stack does not have.</p>
+            <%= link_to "Custom software →", custom_software_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Replace a system in stages</h3>
+            <p class="mb-3 small">Move one route or module at a time while the old system keeps running.</p>
+            <%= link_to "Platform modernization →", platform_modernization_path, class: "service-card-link ajax" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="py-5 bg-white track-lines-section"  id="services">
   <%= render "shared/track_lines_background", tone: "white" %>

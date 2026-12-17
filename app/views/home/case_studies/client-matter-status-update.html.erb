@@ -42,8 +42,11 @@
                 ["Internal note", "Restricted", "Not included"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          Revoked access, a meeting moved after approval, or another matter for the same client blocks the release. An approval that no longer matches the matter does not go out. The private note stays off the preview.
+        <p class="large-para mt-4 mb-3">
+          One approved sentence in the fictional client preview: “We received your signed form on Monday. We’re checking the meeting time and will update you by 3 p.m. Tuesday.” Tentative dates and internal notes stay in the staff example only.
+        </p>
+        <p class="large-para mb-0">
+          Test: recipient access changes after approval (revoked portal access). The approved sentence is blocked from release until access is restored or a new recipient is approved. Revoked access, a meeting moved after approval, or another matter for the same client blocks the release. An approval that no longer matches the matter does not go out. The private note stays off the preview.
         </p>
       </div>
     </div>
@@ -56,8 +59,11 @@
         <p class="large-para mb-4">
           We’d use two fictional matters with a shared contact and inspect the exact message and attachments each recipient could see after an access change.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> keeps the office review beside the source notes before an affidavit. An approved client update would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See professional services intake patterns", industry_professional_services_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

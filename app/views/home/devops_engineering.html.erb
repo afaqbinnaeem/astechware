@@ -34,6 +34,16 @@
   h1: "DevOps, cloud and security",
   subtitle: "Cloud setup, deployments, monitoring and security reviews, so releases are routine and problems show up before customers notice.",
   audiences: ["Teams deploying by hand", "Startups getting ready to launch", "Companies dealing with outages"],
+  walkthrough: {
+    heading: "One deployment day",
+    paragraphs: [
+      "Before shipping: automated tests pass, the staging smoke check covers login and the critical path, and the change notes name who is on call. The person who merged the release answers the first alert; they page a second engineer if the threshold stays red.",
+      "What leads to reversal: error rate or latency on the watched endpoint crosses the agreed limit, or the smoke check fails after promote. Traffic or the release is rolled back to the last known good version.",
+      "Sample restore-test report (fictitious timings for illustration): backup taken at 02:00, restore drill started 10:05, database readable at 10:27, app smoke check green at 10:34. Goals such as “restore within an hour” stay separate from measured times on a real drill. Included support covers the pipeline, alerts, and restore drills agreed in the milestone; 24/7 on-call is only included when the scope says so."
+    ],
+    link_label: "How a catalog stayed searchable during stock updates",
+    link_path: case_study_path("restaurant-resource-rescue")
+  },
   builds: ["AWS, Google Cloud, Azure and DigitalOcean setup", "Automatic deployments", "Monitoring and alerts", "Backups and recovery", "A security review and hardening pass before launch", "Cloud cost reviews"],
   calls: [
     ["Everything lives in your own cloud account", nil],
@@ -41,8 +51,8 @@
     ["We test restoring backups", "Not just taking them."]
   ],
   case_studies: [
-    ["Legacy platform modernization", "word-of-mouth-modernization"],
     ["Marketplace search and stability rescue", "restaurant-resource-rescue"],
+    ["Legacy platform modernization", "word-of-mouth-modernization"],
     ["Route and proof-of-service platform", "shoreline-waste-logistics"]
   ],
   faqs: devops_faqs,

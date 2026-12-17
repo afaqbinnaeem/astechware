@@ -39,8 +39,22 @@
                 ["Supervisor verification", "Not recorded", "The photo does not close the issue"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
+        <p class="large-para mt-4 mb-3">
           Acknowledging revision 4 does not clear revision 5. A photo of the replacement box does not close the issue.
+        </p>
+        <p class="large-para mb-3">Mock phone view (illustrative) for the L2 / L4 conflict:</p>
+        <div class="border p-3 bg-white mb-4" style="max-width: 22rem">
+          <p class="small text-muted mb-2">Jobsite app · Lot 18 · Hall H2</p>
+          <ul class="mb-0 small">
+            <li>Lot: 18</li>
+            <li>Room: Hall H2</li>
+            <li>Release date: Wednesday, rev 5</li>
+            <li>Approval status: hold — supervisor not recorded</li>
+            <li>Offline / expired link: last sync Monday rev 4 · “Current release unverified”</li>
+          </ul>
+        </div>
+        <p class="large-para mb-0">
+          Handoff to the superintendent: installation stays on hold until the superintendent confirms the L4 replacement on site.
         </p>
       </div>
     </div>
@@ -53,8 +67,11 @@
         <p class="large-para mb-4">
           We’d walk one room with the foreman, disconnect the test device and check whether the crew can spot an out-of-date plan before installation.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           The <%= link_to "Las Vegas project", case_study_path("construction-management-platform"), class: "ajax" %> uses a site QR for site details and contacts.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See the drawing-revision estimate example", case_study_path("drawing-revision-estimate-impact"), class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

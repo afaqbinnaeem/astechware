@@ -7,8 +7,8 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Process Server & Legal Services Software",
-    description: "A'sTechware builds software for process servers: requests from email and PDFs, GPS proof, affidavits and invoices, checked by your team.",
+    title: "Custom Process Server Software Development | A'sTechware",
+    description: "A'sTechware builds process-serving software for intake, dispatch, GPS evidence, reviewed affidavits and invoicing. See the Canadian firm.",
     keywords: "process serving software, legal service companies software, legal operations software, GPS proof of service, affidavit software, process server invoicing"
   ) %>
   <script type="application/ld+json">
@@ -46,10 +46,15 @@
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
           Software for process servers and legal service companies
         </h1>
-        <p class="fw-semibold mb-4 hero-lead" style="max-width: 36rem">
-          Requests read from emails and PDFs, servers dispatched with GPS proof, affidavits and invoices done. Your team checks the work instead of typing it.
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
+          Start with the instruction your office already receives. Intake stays beside the original document. Dispatch sends the server out, and the affidavit and invoice come from the notes your team has reviewed.
         </p>
-        <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-lg rounded-pill px-5" %>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5">
+            Book a 30-min call
+          </a>
+          <%= link_to "Follow one instruction through Serva Legal", case_study_path("serva-legal-process-serving"), class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
       </div>
     </div>
   </div>
@@ -187,7 +192,12 @@
           <p class="large-para mb-3">
             Running a law firm? The same intake works for new inquiries: details land in a new matter, a reply goes out the same hour, and follow-ups keep going until someone answers, with a person checking before anything is filed.
           </p>
-          <%= link_to "See a sample law firm callback list", case_study_path("law-firm-inquiry-callbacks"), class: "service-card-link ajax" %>
+          <% intake = blog_article_by_slug("client-intake-automation-professional-services") %>
+          <% if intake.present? && blog_article_published?(intake) %>
+            <%= link_to "Follow an email and PDF through client intake", blog_show_path("client-intake-automation-professional-services"), class: "service-card-link ajax" %>
+          <% else %>
+            <%= link_to "See a sample law firm callback list", case_study_path("law-firm-inquiry-callbacks"), class: "service-card-link ajax" %>
+          <% end %>
         </div>
       </div>
     </div>

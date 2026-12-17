@@ -1,6 +1,6 @@
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Software & Automation Guides",
+    title: "Software Buying Guides for Operations Teams",
     description: "A'sTechware guides for teams in legal, healthcare, construction and logistics: what to automate, what to build, and what it takes to run it.",
     keywords: "AI blog, software engineering blog, workflow automation, production AI, platform engineering, technical insights"
   ) %>
@@ -21,8 +21,60 @@
     </div>
   </header>
 
+  <section class="py-5 bg-white border-bottom">
+    <div class="container">
+      <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Four starter paths</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Estimating</h3>
+            <p class="small mb-3">Can a plan PDF become a draft your estimator prices?</p>
+            <p class="mb-0 small">
+              <%= link_to "Guide", blog_show_path("construction-estimating-automation"), class: "ajax" %> ·
+              <%= link_to "Example", case_study_path("drawing-revision-estimate-impact"), class: "ajax" %> ·
+              <%= link_to "Construction", industry_construction_path, class: "ajax" %>
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Clinic booking</h3>
+            <p class="small mb-3">Does the front desk trust the schedule it sees?</p>
+            <p class="mb-0 small">
+              <%= link_to "Guide", blog_show_path("ai-scribe-for-clinics-soap-notes"), class: "ajax" %> ·
+              <%= link_to "Example", case_study_path("private-clinic-booking-scribe"), class: "ajax" %> ·
+              <%= link_to "Clinics", industry_private_clinics_path, class: "ajax" %>
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Process serving</h3>
+            <p class="small mb-3">What should a buying demo prove before you switch systems?</p>
+            <p class="mb-0 small">
+              <%= link_to "Guide", blog_show_path("process-server-software-guide"), class: "ajax" %> ·
+              <%= link_to "Example", case_study_path("serva-legal-process-serving"), class: "ajax" %> ·
+              <%= link_to "Legal", industry_legal_path, class: "ajax" %>
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Route planning</h3>
+            <p class="small mb-3">When a customer questions a stop, what can the office show?</p>
+            <p class="mb-0 small">
+              <%= link_to "Guide", blog_show_path("route-planning-software-service-businesses"), class: "ajax" %> ·
+              <%= link_to "Example", case_study_path("shoreline-waste-logistics"), class: "ajax" %> ·
+              <%= link_to "Logistics", industry_logistics_path, class: "ajax" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Featured Article -->
-  <section class="py-5 bg-white">
+  <section class="py-5 bg-light">
     <div class="container">
       <h2 class="visually-hidden">Featured article</h2>
       <%= render "blogs/blog_featured_card", article: blog_featured_article %>

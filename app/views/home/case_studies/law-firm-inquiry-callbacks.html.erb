@@ -40,8 +40,51 @@
                 ["Unassigned", "3", "3"]
               ],
               emphasize_last: true %>
-        <p class="large-para mt-4 mb-0">
-          The form, the autoresponder and the unanswered call are three events on one inquiry, so the count stays 63. Nine overdue plus three unassigned is 12. After IN-31, eight overdue plus three unassigned is 11. Reaching someone without a next step does not clear the task. A duplicate form adds an event, not a second task.
+        <p class="large-para mt-4 mb-3">
+          The form, the autoresponder and the unanswered call are three events on one inquiry, so the count stays 63. Nine overdue plus three unassigned is 12. After IN-31, eight overdue plus three unassigned is 11. The nine overdue and three unassigned stay distinct buckets. Reaching someone without a next step does not clear the task. A duplicate form adds an event, not a second task.
+        </p>
+        <p class="large-para mb-3">
+          Gap on IN-31: automated acknowledgment at 9:08 is not a completed call. The 9:45 attempt went unanswered. The callback is complete only after a conversation and an agreed next step.
+        </p>
+        <p class="large-para mb-3">Blank callback log (print and fill):</p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered bg-white mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Inquiry</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Due</th>
+                <th scope="col">Last attempt</th>
+                <th scope="col">Next action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="large-para mb-0">
+          Assigning one missed call: IN-42 (unassigned, missed at 10:05) is given to intake lead Priya Shah. Next action visible on the board: “Call back by 11:00 · confirm consult slot or note decline.” Until that action happens, IN-42 stays in the unassigned/overdue count.
         </p>
       </div>
     </div>
@@ -54,8 +97,11 @@
         <p class="large-para mb-4">
           We’d compare a week of anonymized events with the supervisor’s callback log and look for promises closed by an automatic reply.
         </p>
-        <p class="large-para mb-0">
+        <p class="large-para mb-3">
           <%= link_to "Serva", case_study_path("serva-legal-process-serving"), class: "ajax" %> takes an emailed job and puts it on a dispatch board. A callback queue for new inquiries would be a further step.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See professional services intake patterns", industry_professional_services_path, class: "service-card-link ajax" %>.
         </p>
       </div>
     </div>

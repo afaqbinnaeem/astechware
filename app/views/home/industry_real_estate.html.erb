@@ -7,7 +7,7 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Real Estate Software for Investors & Owners",
+    title: "Custom Real Estate Software for Brokers & Investors",
     description: "A'sTechware builds real estate software: deal analysis you can trace, maintenance requests coordinated, and showings and offers kept in one place.",
     keywords: "real estate software development, showing scheduling software, MLS integration, RESO Web API, real estate offer management, AI deal analyzer, proptech development"
   ) %>
@@ -59,7 +59,45 @@
 
 <div class="inner-sections real-estate-industry-page">
 
-  <section class="py-5 bg-white" id="problems">
+  <section class="py-5 bg-white" id="three-routes">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto mb-4">
+          <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Deals, showings, or rentals</h2>
+        </div>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Deals (investors)</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Outcome: an offer figure with comps you can inspect. Sample records on the deal page are labeled as a worked example.</p>
+            <p class="mb-0"><%= link_to "AI deal analyzer", case_study_path("ai-deal-analyzer"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Showings (brokers)</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Outcome: a seller-approved showing window without retyping the listing.</p>
+            <p class="mb-0"><%= link_to "InstaShowing", case_study_path("instashowing-real-estate"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="workflow-card p-4 h-100">
+            <h3 class="h6 mb-2">Rentals (owners)</h3>
+            <p class="mb-3 small" style="line-height: 1.7;">Outcome: a repair request with photos and an approval above your limit. Repair-approval previews use sample records.</p>
+            <p class="mb-0"><%= link_to "Sample repair approval over the limit", case_study_path("maintenance-invoice-over-approval"), class: "service-card-link ajax" %></p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-10 mx-auto">
+          <p class="mb-0"><%= link_to "See how a seller approves a showing", case_study_path("instashowing-real-estate"), class: "service-card-link ajax" %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="problems">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto mb-5">
