@@ -160,7 +160,7 @@
                     </div>
                   </div>
                   <p class="methodology-step-desc">
-                    For every AI system, governance is not a final checkbox. It is woven into development from the first sprint. This is what makes our systems safe for production and approved by compliance teams.
+                    For every AI system, governance is not a final checkbox. It is woven into development from the first sprint. We describe the review process for the current project when that project supports it, without presenting a universal compliance endorsement.
                   </p>
                   <ul class="methodology-step-list">
                     <li><i class="fa fa-check" aria-hidden="true"></i> Implement human in the loop protocols for critical decisions</li>
@@ -241,12 +241,68 @@
             </div>
 
           </div>
+
+          <div class="mt-5 pt-4" id="delivery-summary">
+            <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">How delivery is coordinated</h2>
+            <p class="large-para mb-3">
+              A dedicated project manager coordinates your work, and you see a demonstration each week. We agree on milestones and payments, provide source code access and use cloud infrastructure your company controls. Our team reviews code and performs dedicated quality assurance in staging before production. We offer NDAs, backup and disaster recovery planning, documentation, handover, replacement engineering cover and post-launch maintenance and support.
+            </p>
+            <p class="large-para mb-0">
+              After payment, you receive full intellectual property ownership of the custom work delivered under your agreement. The proposal identifies existing components, third-party licenses and the scope of ongoing support.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <section class="py-5 bg-light-grey" id="operations-first">
+  <section class="py-5 bg-light-grey" id="first-milestone">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">What would you accept as a working first milestone?</h2>
+        <p class="large-para mb-4">
+          Imagine one bill arriving for Company A while the reviewer has Company B open. Here&apos;s how a finance lead could test the first delivery using sample records. This is an illustrative acceptance test, not a historical client result.
+        </p>
+        <div class="table-scroll-region mb-4" tabindex="0" role="region" aria-label="Illustrative first milestone acceptance tests">
+          <p class="table-scroll-hint">Swipe sideways to see the full acceptance table.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered bg-white mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Test</th>
+                  <th scope="col">Buyer should observe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Company mismatch</td>
+                  <td>The bill stays available to review. Nothing posts to Company B.</td>
+                </tr>
+                <tr>
+                  <td>Authorized correction</td>
+                  <td>A reviewer chooses Company A, confirms the cost code and approves the bill.</td>
+                </tr>
+                <tr>
+                  <td>Retry after a delay</td>
+                  <td>The reviewer can see whether the original posting succeeded before trying again.</td>
+                </tr>
+                <tr>
+                  <td>Acceptance</td>
+                  <td>The finance lead compares the amount and reference in Company A with the source. Only one posting should exist.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="large-para mb-3">Agree who can approve the milestone and how any differences will be resolved.</p>
+        <p class="mb-0">
+          <%= link_to "See the contractor project scope that was actually delivered", case_study_path("construction-management-platform", anchor: "follow-the-line"), class: "service-card-link ajax" %>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="operations-first">
     <div class="container">
       <div class="text-center mb-5">
         <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Operations first, AI last</h2>
@@ -317,7 +373,7 @@
                   </div>
                 </div>
                 <h4 class="mb-2">No Lock In</h4>
-                <p class="mb-0">You own all code, infrastructure, and documentation from day one. Pause or stop at any milestone without losing work.</p>
+                <p class="mb-0">You get source access during development. After payment, you receive full intellectual property ownership of the custom work under your agreement. Pause or stop at any milestone without losing delivered work.</p>
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-4 branch-lines-card">

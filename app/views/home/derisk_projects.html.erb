@@ -1,12 +1,12 @@
 <% content_for :head do %>
   <% set_meta_tags(
     title: "Software Project Milestones, Ownership & Handover",
-    description: "A'sTechware uses milestone payments, full code ownership from day one, weekly visibility and clear exit points, so you can pause or hand the work off.",
+    description: "Agree milestones, release decisions, ownership after payment and handover before work begins. Print a buyer checklist or discuss requirements with A'sTechware.",
     keywords: "de-risk software projects, milestone payments, code ownership, engineering partner, software project risk, A'sTechware"
   ) %>
 <% end %>
 <!-- Hero Section -->
-<div class="hero-section hero-derisk-projects py-5">
+<div class="hero-section hero-derisk-projects py-5 no-print">
    <div class="container">
       <div class="row align-items-center min-vh-50">
          <div class="col-12 col-lg-8 text-start">
@@ -14,10 +14,12 @@
                How we de-risk software and automation projects
             </h1>
             <p class="lead mb-4 hero-lead" style="max-width: 40rem">
-               Before work begins, agree on what the first milestone must do, how you’ll test it and who owns the code. Here’s how we handle those decisions and what you receive at handover.
+               Before work begins, agree on what the first milestone must do, how you’ll test it and who owns the custom work after payment. Here’s how we handle those decisions and what you receive at handover.
             </p>
             <p class="mb-0">
                <%= link_to "Read the engineering methodology", methodology_path, class: "service-card-link ajax" %>
+               ·
+               <%= link_to "Inspect a sample first milestone", methodology_path(anchor: "first-milestone"), class: "service-card-link ajax" %>
             </p>
          </div>
       </div>
@@ -31,12 +33,82 @@
             <div class="col-12 col-lg-10 mx-auto">
                <div class="mb-5">
                   <p class="large-para mb-4">
-                     This page explains how every engagement at A&apos;sTechware is intentionally structured to reduce risk, protect your position, and earn trust step by step from day one.
+                     A dedicated project manager coordinates your work, and you see a demonstration each week. We agree on milestones and payments, provide source code access and use cloud infrastructure your company controls. Our team reviews code and performs dedicated quality assurance in staging before production. We offer NDAs, backup and disaster recovery planning, documentation, handover, replacement engineering cover and post-launch maintenance and support.
+                  </p>
+                  <p class="large-para mb-0">
+                     After payment, you receive full intellectual property ownership of the custom work delivered under your agreement. The proposal identifies existing components, third-party licenses and the scope of ongoing support.
                   </p>
                </div>
 
+               <!-- Buyer checklist -->
+               <div class="mb-5" id="buyer-checklist">
+                  <h2 class="heading-border mb-4 pb-3">What to agree before work begins</h2>
+                  <div class="workflow-card p-4">
+                     <dl class="buyer-checklist-list mb-0">
+                        <dt>Who decides what goes live?</dt>
+                        <dd>Name the business owner who accepts the work, the technical reviewer and the person who can approve or pause the release.</dd>
+                        <dt>What happens if scope changes?</dt>
+                        <dd>Record the change, cost and effect on the milestone. Agree what moves out or what extra work is required before proceeding.</dd>
+                        <dt>Who owns the software?</dt>
+                        <dd>Ask the project agreement to identify custom code, existing components, third-party licenses and the accounts your team controls. Include the transfer date and handover steps.</dd>
+                        <dt>How will sensitive records be handled?</dt>
+                        <dd>Identify the fields involved, where they are processed, which suppliers receive them, who needs access and how long copies are retained. Start the conversation with a fictional example.</dd>
+                        <dt>What should we test?</dt>
+                        <dd>Include a normal task, a mistake, a duplicate request and a failed connection. Agree who reviews exceptions before the launch decision.</dd>
+                        <dt>What if an engineer becomes unavailable?</dt>
+                        <dd>Ask who can take over, where current decisions are recorded and how another engineer can run the latest tested version.</dd>
+                        <dt>What if the release causes a problem?</dt>
+                        <dd>Agree on the warning signs, who can pause the rollout, how to restore service and how records created during the change will be reconciled.</dd>
+                        <dt>What support follows launch?</dt>
+                        <dd>Put the support window, escalation contact, response targets and exclusions in the proposal. Clarify which changes require a separate estimate.</dd>
+                        <dt>Can a different team maintain it later?</dt>
+                        <dd>Include repository access, deployment instructions, dependency renewals, known issues and an owner walkthrough in the handover plan.</dd>
+                     </dl>
+                  </div>
+               </div>
+
+               <!-- Printable overview -->
+               <div class="mb-5" id="buyer-overview">
+                  <div class="d-flex flex-column flex-sm-row flex-wrap align-items-sm-center justify-content-between gap-3 mb-4 no-print">
+                     <h2 class="heading-border mb-0 pb-3">Buyer overview</h2>
+                     <button type="button" class="btn btn-outline-primary rounded-pill" data-print-worksheet>
+                        Print or save overview
+                     </button>
+                  </div>
+                  <div class="workflow-card p-4 buyer-overview-sheet">
+                     <p class="h5 mb-2">A&apos;sTechware (AsTechware LLC)</p>
+                     <p class="mb-4">Custom software and workflow automation for operations-heavy teams, with weekly demos, milestone payments and handover you can maintain.</p>
+
+                     <h3 class="h6 text-uppercase text-muted mb-3">Four client projects</h3>
+                     <ul class="mb-4">
+                        <li><%= link_to "Construction — three companies’ bills stay separate", case_study_path("construction-management-platform") %> — https://astechware.com/case-studies/construction-management-platform</li>
+                        <li><%= link_to "Legal — emailed instruction to affidavit", case_study_path("serva-legal-process-serving") %> — https://astechware.com/case-studies/serva-legal-process-serving</li>
+                        <li><%= link_to "Logistics — curb visit records", case_study_path("shoreline-waste-logistics") %> — https://astechware.com/case-studies/shoreline-waste-logistics</li>
+                        <li><%= link_to "Healthcare — booking to approved visit note", case_study_path("private-clinic-booking-scribe") %> — https://astechware.com/case-studies/private-clinic-booking-scribe</li>
+                     </ul>
+
+                     <h3 class="h6 text-uppercase text-muted mb-3">Decisions to put in writing</h3>
+                     <ul class="mb-4">
+                        <li>Release owners and pause authority</li>
+                        <li>Scope-change cost and milestone impact</li>
+                        <li>Custom IP transfer after payment; accounts your team controls</li>
+                        <li>Sensitive-field handling with a fictional example first</li>
+                        <li>Tests for normal work, mistakes, duplicates and failed connections</li>
+                        <li>Cover if an engineer is unavailable</li>
+                        <li>Release problem signs, restore steps and record reconciliation</li>
+                        <li>Post-launch support window and exclusions</li>
+                        <li>Handover pack for another team</li>
+                     </ul>
+
+                     <p class="mb-0">
+                        Discuss requirements:
+                        <a href="https://astechware.com/contact">https://astechware.com/contact</a>
+                     </p>
+                  </div>
+               </div>
+
                <!-- Our Core Principles -->
-               <div class="mb-5 flow-lines-section">
+               <div class="mb-5 flow-lines-section no-print">
                   <%= render "shared/flow_lines_background", tone: "gradient" %>
                   <div class="flow-lines-content">
                   <h2 class="heading-border mb-4 pb-3 flow-lines-heading">Our core principles<span class="flow-lines-underline-ref" aria-hidden="true"></span></h2>
@@ -56,7 +128,7 @@
                      <div class="col-12 col-md-6">
                         <div class="workflow-card p-4 h-100">
                            <h4 class="mb-3">Client ownership over vendor lock in</h4>
-                           <p class="mb-0">You own everything we build code, infrastructure, and documentation from day one. Nothing is proprietary or held hostage.</p>
+                           <p class="mb-0">You get source access during development. After payment, you receive full intellectual property ownership of the custom work under your agreement.</p>
                         </div>
                      </div>
                      <div class="col-12 col-md-6">
@@ -66,125 +138,71 @@
                         </div>
                      </div>
                   </div>
-                  <p class="mt-4 mb-0">
-                     These principles guide how we work, whether we&apos;re building automation, AI assisted systems, or custom software platforms.
-                  </p>
                   </div>
                </div>
 
                <!-- How We Reduce Risk at Every Stage -->
-               <div class="mb-5">
+               <div class="mb-5 no-print">
                   <h2 class="heading-border mb-4 pb-3">How we reduce risk at every stage</h2>
-                  
-                  <!-- Section 1 -->
+
                   <div class="mb-5">
                      <div class="workflow-card p-4 mb-4">
                         <h3 class="h4 mb-3">1. Start small before committing big</h3>
-                        <p class="mb-3">
-                           We don&apos;t begin with large, open ended builds.
-                        </p>
-                        <p class="mb-3">
-                           Most engagements start with a low risk blueprint or initial system, designed to create clarity before major investment. This phase focuses on:
-                        </p>
+                        <p class="mb-3">We don&apos;t begin with large, open ended builds.</p>
+                        <p class="mb-3">Most engagements start with a low risk blueprint or initial system, designed to create clarity before major investment. This phase focuses on:</p>
                         <ul class="mb-3" style="padding-left: 1.5rem">
                            <li>Understanding your workflows, constraints, and goals</li>
                            <li>Identifying quick wins and higher impact opportunities</li>
                            <li>Defining scope, architecture, and realistic timelines</li>
                            <li>Surfacing risks early before time or money is wasted</li>
                         </ul>
-                        <p class="mb-0">
-                           This gives you a clear go / no go decision point based on real insight, not assumptions.
-                        </p>
+                        <p class="mb-0">This gives you a clear go / no go decision point based on real insight, not assumptions.</p>
                      </div>
                   </div>
 
-                  <!-- Section 2 -->
                   <div class="mb-5">
                      <div class="workflow-card p-4 mb-4">
                         <h3 class="h4 mb-3">2. Milestone based delivery with shared risk</h3>
-                        <p class="mb-3">
-                           All work is delivered in clearly defined milestones with agreed outcomes.
-                        </p>
-                        <p class="mb-3">
-                           Each milestone includes:
-                        </p>
+                        <p class="mb-3">All work is delivered in clearly defined milestones with agreed outcomes.</p>
                         <ul class="mb-3" style="padding-left: 1.5rem">
                            <li>A live demo of what&apos;s been built</li>
                            <li>A written summary of progress</li>
                            <li>Clear next steps and decisions</li>
                         </ul>
-                        <p class="mb-3">
-                           Payment is structured per milestone, not for the entire project upfront typically split between starting the milestone and completing it successfully.
-                        </p>
-                        <p class="mb-0">
-                           You&apos;re never paying in full for work you haven&apos;t seen.
-                        </p>
+                        <p class="mb-0">Payment is structured per milestone, not for the entire project upfront typically split between starting the milestone and completing it successfully.</p>
                      </div>
                   </div>
 
-                  <!-- Section 3 -->
                   <div class="mb-5">
                      <div class="workflow-card p-4 mb-4">
-                        <h3 class="h4 mb-3">3. Full client ownership from day one</h3>
-                        <p class="mb-3">
-                           You remain in control of your system at all times.
-                        </p>
-                        <p class="mb-3">
-                           From the start:
-                        </p>
+                        <h3 class="h4 mb-3">3. Access during development, ownership after payment</h3>
+                        <p class="mb-3">You remain in control of your system accounts and repositories while we build.</p>
                         <ul class="mb-3" style="padding-left: 1.5rem">
-                           <li>Code lives in your repositories</li>
-                           <li>Infrastructure runs in your cloud accounts</li>
-                           <li>No proprietary frameworks or hidden dependencies</li>
+                           <li>Code lives in repositories you control</li>
+                           <li>Infrastructure runs in cloud accounts your company controls</li>
+                           <li>Custom IP for the delivered work transfers after payment under your agreement</li>
                         </ul>
-                        <p class="mb-0">
-                           If priorities change, you keep everything delivered so far.
-                        </p>
+                        <p class="mb-0">If priorities change, you keep everything delivered so far for the paid milestones.</p>
                      </div>
                   </div>
 
-                  <!-- Section 4 -->
                   <div class="mb-5">
                      <div class="workflow-card p-4 mb-4">
                         <h3 class="h4 mb-3">4. Weekly visibility &amp; clear communication</h3>
-                        <p class="mb-3">
-                           You never have to wonder what&apos;s happening.
-                        </p>
-                        <p class="mb-3">
-                           We provide:
-                        </p>
-                        <ul class="mb-3" style="padding-left: 1.5rem">
+                        <ul class="mb-0" style="padding-left: 1.5rem">
                            <li>Regular demos or walkthroughs</li>
                            <li>Written updates with clear progress</li>
                            <li>Open discussion around tradeoffs and decisions</li>
                         </ul>
-                        <p class="mb-0">
-                           This keeps expectations aligned and prevents surprises.
-                        </p>
                      </div>
                   </div>
 
-                  <!-- Section 5 -->
                   <div class="mb-5">
                      <div class="workflow-card p-4 mb-4">
-                        <h3 class="h4 mb-3">5. Clear exit points no lock in</h3>
-                        <p class="mb-3">
-                           At the end of any milestone, you can:
-                        </p>
-                        <ul class="mb-4" style="padding-left: 1.5rem">
-                           <li>Continue</li>
-                           <li>Adjust direction</li>
-                           <li>Pause</li>
-                           <li>Stop entirely</li>
-                        </ul>
-                        <p class="mb-3">
-                           There are no penalties, no lock ins, and no pressure to continue.
-                        </p>
-                        <p class="mb-3">
-                           If an engagement ends:
-                        </p>
+                        <h3 class="h4 mb-3">5. Clear exit points</h3>
+                        <p class="mb-3">At the end of any milestone, you can continue, adjust direction, pause or stop.</p>
                         <ul class="mb-0" style="padding-left: 1.5rem">
-                           <li>You retain all delivered work</li>
+                           <li>You retain paid, delivered work</li>
                            <li>We provide clean documentation and handover</li>
                            <li>Another team can continue without dependency on us</li>
                         </ul>
@@ -192,7 +210,7 @@
                   </div>
                </div>
 
-               <div class="mb-5">
+               <div class="mb-5 no-print">
                   <h2 class="heading-border mb-4 pb-3">Handover checklist</h2>
                   <div class="workflow-card p-4">
                      <p class="mb-3">Before an engagement ends, we check these against the real contract:</p>
@@ -203,59 +221,27 @@
                         <li>Open dependencies and who renews them</li>
                      </ul>
                      <p class="mb-3">Sample acceptance test: the office posts one bill into the right company&apos;s QuickBooks and the totals match. If that test fails, the milestone stays open until it passes or you decide to stop.</p>
-                     <p class="mb-0"><%= link_to "See the build sequence on the methodology page", methodology_path, class: "service-card-link ajax" %></p>
+                     <p class="mb-0"><%= link_to "See the build sequence and sample first milestone", methodology_path(anchor: "first-milestone"), class: "service-card-link ajax" %></p>
                   </div>
                </div>
 
-               <!-- If Things Change Mid Project -->
-               <div class="mb-5">
+               <div class="mb-5 no-print">
                   <h2 class="heading-border mb-4 pb-3">If things change mid-project</h2>
                   <div class="workflow-card p-4">
-                     <p class="mb-3">
-                        Businesses evolve. Priorities shift.
-                     </p>
-                     <p class="mb-3">
-                        If that happens:
-                     </p>
-                     <ul class="mb-3" style="padding-left: 1.5rem">
+                     <p class="mb-3">Record the change, cost and effect on the milestone. Agree what moves out or what extra work is required before proceeding.</p>
+                     <ul class="mb-0" style="padding-left: 1.5rem">
                         <li>We reassess scope and direction together</li>
                         <li>We pause or re plan cleanly</li>
-                        <li>You retain full ownership of what&apos;s been built</li>
+                        <li>You retain ownership of custom work already paid for under the agreement</li>
                      </ul>
-                     <p class="mb-0">
-                        Our goal is to support your business not trap it.
-                     </p>
                   </div>
                </div>
 
-               <!-- What We Ask From Clients -->
-               <div class="mb-5">
-                  <h2 class="heading-border mb-4 pb-3">What we ask from clients</h2>
-                  <div class="workflow-card p-4">
-                     <p class="mb-3">
-                        Strong outcomes require partnership.
-                     </p>
-                     <p class="mb-3">
-                        Projects work best when clients:
-                     </p>
-                     <ul class="mb-3" style="padding-left: 1.5rem">
-                        <li>Designate one clear decision maker</li>
-                        <li>Provide timely feedback on demos</li>
-                        <li>Share business context honestly (we help translate this into requirements)</li>
-                     </ul>
-                     <p class="mb-0">
-                        You don&apos;t need to be technical we&apos;ll guide you.
-                     </p>
-                  </div>
-               </div>
-
-               <!-- Common Questions / FAQ Accordion -->
-               <div class="mb-5">
+               <div class="mb-5 no-print">
                <div class="text-center">
                   <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block">Frequently asked questions</h2>
                 </div>
                   <div class="accordion accordion-faq" id="faqAccordion">
-                     <!-- FAQ Item 1 -->
                      <div class="accordion-item border-0 shadow-sm mb-3">
                         <h3 class="accordion-header" id="faqHeading1">
                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="false" aria-controls="faqCollapse1">
@@ -265,99 +251,66 @@
                         </h3>
                         <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
                            <div class="accordion-body">
-                              <p class="mb-0">
-                                 No. Payments are structured per milestone, not for the entire project upfront.
-                              </p>
+                              <p class="mb-0">No. We agree on the scope, milestones and payment terms with you privately. Payments are structured per milestone.</p>
                            </div>
                         </div>
                      </div>
 
-                     <!-- FAQ Item 2 -->
                      <div class="accordion-item border-0 shadow-sm mb-3">
                         <h3 class="accordion-header" id="faqHeading2">
                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
-                              <span class="faq-question">What if we're not satisfied after a milestone?</span>
+                              <span class="faq-question">Who owns the software?</span>
                               <i class="fa fa-chevron-down faq-icon ms-auto" id="faqIcon2"></i>
                            </button>
                         </h3>
                         <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
                            <div class="accordion-body">
-                              <p class="mb-0">
-                                 You&apos;re not obligated to continue. Each milestone stands on its own.
-                              </p>
+                              <p class="mb-0">You get source access during development. After payment, you receive full intellectual property ownership of the custom work delivered under your agreement. Existing components and third-party licenses are identified in the proposal.</p>
                            </div>
                         </div>
                      </div>
 
-                     <!-- FAQ Item 3 -->
                      <div class="accordion-item border-0 shadow-sm mb-3">
                         <h3 class="accordion-header" id="faqHeading3">
                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
-                              <span class="faq-question">Who owns the code and system?</span>
+                              <span class="faq-question">Can another team take over later?</span>
                               <i class="fa fa-chevron-down faq-icon ms-auto" id="faqIcon3"></i>
                            </button>
                         </h3>
                         <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
                            <div class="accordion-body">
-                              <p class="mb-0">
-                                 You do always.
-                              </p>
+                              <p class="mb-0">Yes. Include repository access, deployment instructions, dependency renewals, known issues and an owner walkthrough in the handover plan.</p>
                            </div>
                         </div>
                      </div>
 
-                     <!-- FAQ Item 4 -->
                      <div class="accordion-item border-0 shadow-sm mb-3">
                         <h3 class="accordion-header" id="faqHeading4">
                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
-                              <span class="faq-question">Can another team take over later?</span>
+                              <span class="faq-question">What does a free workflow review include?</span>
                               <i class="fa fa-chevron-down faq-icon ms-auto" id="faqIcon4"></i>
                            </button>
                         </h3>
                         <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
                            <div class="accordion-body">
-                              <p class="mb-0">
-                                 Yes. Everything is documented and portable by design.
-                              </p>
-                           </div>
-                        </div>
-                     </div>
-
-                     <!-- FAQ Item 5 -->
-                     <div class="accordion-item border-0 shadow-sm mb-3">
-                        <h3 class="accordion-header" id="faqHeading5">
-                           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
-                              <span class="faq-question">Is this approach only for software builds?</span>
-                              <i class="fa fa-chevron-down faq-icon ms-auto" id="faqIcon5"></i>
-                           </button>
-                        </h3>
-                        <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
-                           <div class="accordion-body">
-                              <p class="mb-0">
-                                 No. The same structure applies to automation, AI assisted systems, and internal tools.
-                              </p>
+                              <p class="mb-0"><%= WorkflowOffer::CUSTOMER_PROMISE %></p>
                            </div>
                         </div>
                      </div>
                   </div>
                </div>
 
-               <!-- A Calm Way to Move Forward -->
-               <div class="mb-5">
+               <div class="mb-5 no-print">
                   <div class="card border-0 shadow-sm" style="background-color: #f8f9fa;">
                      <div class="card-body p-4 p-md-5">
-                        <h2 class="heading-border mb-4 pb-3">A calm way to move forward</h2>
+                        <h2 class="heading-border mb-4 pb-3">Discuss our project requirements</h2>
                         <p class="large-para mb-4">
-                           If this approach feels right, most clients start with a small, low risk blueprint and decide next steps based on real clarity not promises.
+                           Tell us what your team needs to change. You can also inspect the sample first milestone on the methodology page before we talk.
                         </p>
-                        <div class="text-center">
-                           <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg px-4 px-md-5">
-                              Start with a low risk system or automation blueprint →
-                           </a>
+                        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 justify-content-center">
+                           <%= link_to "Discuss our project requirements", contact_path, class: "btn btn-primary btn-lg px-4 ajax" %>
+                           <%= link_to "Sample first milestone", methodology_path(anchor: "first-milestone"), class: "btn btn-outline-primary btn-lg px-4 ajax" %>
                         </div>
-                        <p class="text-center mt-4 mb-0" style="font-style: italic">
-                           You don&apos;t need to fully trust us on day one.<br>Our process is designed so you don&apos;t have to.
-                        </p>
                      </div>
                   </div>
                </div>
@@ -368,34 +321,19 @@
 </div>
 
 <script>
-   // Handle FAQ accordion icon rotation
    document.addEventListener('DOMContentLoaded', function() {
      const faqAccordion = document.getElementById('faqAccordion');
-     
-     if (faqAccordion) {
-       // Get all collapse elements
-       const collapseElements = ['faqCollapse1', 'faqCollapse2', 'faqCollapse3', 'faqCollapse4', 'faqCollapse5'];
-       
-       collapseElements.forEach(function(collapseId, index) {
-         const collapse = document.getElementById(collapseId);
-         const iconId = 'faqIcon' + (index + 1);
-         const icon = document.getElementById(iconId);
-         
-         if (collapse && icon) {
-           collapse.addEventListener('show.bs.collapse', function() {
-             icon.classList.remove('fa chevron down');
-             icon.classList.add('fa chevron up');
-             icon.style.transform = 'rotate(180deg)';
-           });
-           
-           collapse.addEventListener('hide.bs.collapse', function() {
-             icon.classList.remove('fa chevron up');
-             icon.classList.add('fa chevron down');
-             icon.style.transform = 'rotate(0deg)';
-           });
-         }
+     if (!faqAccordion) return;
+     ['faqCollapse1', 'faqCollapse2', 'faqCollapse3', 'faqCollapse4'].forEach(function(collapseId, index) {
+       const collapse = document.getElementById(collapseId);
+       const icon = document.getElementById('faqIcon' + (index + 1));
+       if (!collapse || !icon) return;
+       collapse.addEventListener('show.bs.collapse', function() {
+         icon.style.transform = 'rotate(180deg)';
        });
-     }
+       collapse.addEventListener('hide.bs.collapse', function() {
+         icon.style.transform = 'rotate(0deg)';
+       });
+     });
    });
 </script>
-

@@ -15527,6 +15527,60 @@ body.case-studies-show .hero-section,
   .decision-stack-desktop {
     display: block !important;
   }
+
+  .no-print,
+  header,
+  nav,
+  .navbar,
+  .site-header,
+  .site-footer,
+  footer,
+  .chatbot-widget,
+  #chatbot,
+  form {
+    display: none !important;
+  }
+
+  #buyer-overview,
+  #buyer-checklist {
+    break-inside: avoid;
+  }
+
+  #buyer-overview h2,
+  #buyer-checklist h2,
+  .buyer-overview-sheet h3 {
+    break-after: avoid;
+  }
+
+  .buyer-checklist-list dt {
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+
+  .buyer-checklist-list dd {
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .buyer-overview-sheet a[href^="http"]::after {
+    content: "";
+  }
+}
+
+.buyer-checklist-list dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.buyer-checklist-list dd {
+  margin-left: 0;
+  margin-bottom: 0.75rem;
 }
 
 .sample-record-table {
