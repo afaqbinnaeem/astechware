@@ -9,8 +9,9 @@ RSpec.describe "Release 4 first visit and layout", type: :request do
     expect(response).to have_http_status(:ok)
     body = response.body
 
-    expect(body).to include("A general contractor runs three companies on one platform")
-    expect(body).to include("See how the contractor keeps the books separate")
+    expect(body).to include("One contractor runs three companies on one platform")
+    expect(body).to include("See the contractor project")
+    expect(body).to include("hero-industry-stage")
     expect(body).to include('id="featured-work"')
 
     verified_at = body.index("hero-verified-result")

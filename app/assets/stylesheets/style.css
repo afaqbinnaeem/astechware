@@ -15496,22 +15496,6 @@ body.case-studies-show .hero-section,
   scroll-margin-top: 6rem;
 }
 
-.hero-contractor-example {
-  background: rgba(36, 42, 59, 0.04);
-  border: 1px solid rgba(36, 42, 59, 0.08);
-  border-radius: 12px;
-}
-
-.hero-books-list li {
-  padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(36, 42, 59, 0.08);
-  color: var(--text-color);
-}
-
-.hero-books-list li:last-child {
-  border-bottom: 0;
-}
-
 @media print {
   .table-responsive,
   .sample-record-scroll,

@@ -83,9 +83,9 @@
   { key: "field-service", label: "Field service", src: "home/hero-industries/field-service.webp" },
   { key: "marketing", label: "Marketing", src: "home/hero-industries/marketing.webp" }
 ] %>
-<div class="hero-section py-4 py-lg-5">
+<div class="hero-section py-5">
   <div class="container">
-    <div class="row align-items-start hero-row">
+    <div class="row align-items-center min-vh-50 hero-row">
       <div class="col-12 col-lg-6 text-start">
         <p class="text-uppercase small fw-semibold mb-3 hero-eyebrow">
           AI, AUTOMATION &amp; CUSTOM SOFTWARE
@@ -93,32 +93,20 @@
         <h1 class="display-4 fw-bold mb-3" data-page-h1>
           Software that takes the busywork off <span class="hero-word" aria-live="off">legal teams</span>
         </h1>
-        <p class="lead mb-4 hero-lead" style="max-width: 40rem;">
+        <p class="lead mb-4 hero-lead" style="max-width: 42rem;">
           We build custom software and AI around the tools your team already uses. That might mean turning a plan into an estimate, a phone call into a booking, or an emailed request into a job your team can track.
         </p>
         <div class="d-flex flex-column flex-sm-row gap-3 justify-content-start align-items-stretch hero-cta-row">
-          <%= link_to "See client projects", "/#featured-work", class: "btn btn-primary btn-lg rounded-pill px-4 hero-btn-primary" %>
-          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 d-flex align-items-center justify-content-center hero-btn-outline ajax" %>
+          <%= link_to "Book a 30-min call", "https://calendly.com/ahmadkamran/new-meeting", target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-lg rounded-pill px-4 hero-btn-primary", style: "width: min(351px, 100%); max-width: 100%;" %>
+          <%= link_to "See the work we've delivered", case_studies_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 d-flex align-items-center justify-content-center hero-btn-outline ajax", style: "width: min(351px, 100%); max-width: 100%;" %>
         </div>
-        <div class="mt-4 hero-verified-result d-lg-none" style="max-width: 36rem;">
-          <p class="mb-2">A general contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.</p>
-          <p class="mb-0"><%= link_to "See how the contractor keeps the books separate", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %></p>
-        </div>
+        <p class="mt-4 mb-0 hero-verified-result" style="max-width: 36rem;">
+          One contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.
+          <%= link_to "See the contractor project", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %>.
+        </p>
       </div>
       <div class="col-12 col-lg-6 mt-4 mt-lg-0">
-        <div class="hero-contractor-example d-none d-lg-block p-4">
-          <p class="mb-3 hero-verified-result">A general contractor runs three companies on one platform. Each company’s bills go to its own QuickBooks account.</p>
-          <p class="mb-3"><%= link_to "See how the contractor keeps the books separate", case_study_path("construction-management-platform"), class: "ajax fw-semibold" %></p>
-          <figure class="hero-books-illustration mb-0">
-            <figcaption class="small text-muted mb-2">Illustrative company labels</figcaption>
-            <ul class="list-unstyled mb-0 hero-books-list">
-              <li><strong>Company A</strong> — its own QuickBooks books</li>
-              <li><strong>Company B</strong> — its own QuickBooks books</li>
-              <li><strong>Company C</strong> — its own QuickBooks books</li>
-            </ul>
-          </figure>
-        </div>
-        <div class="hero-industry-stage d-lg-none mt-4" aria-hidden="true">
+        <div class="hero-industry-stage" aria-hidden="true">
           <% hero_industries.each_with_index do |item, idx| %>
             <div class="hero-industry-slide<%= idx.zero? ? ' is-active' : '' %>" data-industry="<%= item[:key] %>">
               <%= render "shared/image_backdrop",

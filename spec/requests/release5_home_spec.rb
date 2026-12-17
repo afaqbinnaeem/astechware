@@ -31,14 +31,16 @@ RSpec.describe "Release 5 homepage and shared offer", type: :request do
     expect(body.index('id="home-faq"')).to be < body.index('id="contact_us"')
   end
 
-  it "uses Release 5 hero actions and contractor example" do
+  it "keeps the live hero CTAs, industry stage, and featured client cards" do
     get "/"
     doc = Nokogiri::HTML(response.body)
-    expect(response.body).to include("See client projects")
-    expect(response.body).to include('href="/#featured-work"')
-    expect(response.body).to include("Discuss a project")
-    expect(response.body).to include("See how the contractor keeps the books separate")
-    expect(response.body).to include("Illustrative company labels")
+    expect(response.body).to include("Book a 30-min call")
+    expect(response.body).to match(/See the work we(&#39;|&apos;|')ve delivered/)
+    expect(response.body).to include("See the contractor project")
+    expect(response.body).to include("hero-industry-stage")
+    expect(response.body).to include("hero-industry-slide")
+    expect(response.body).not_to include("Illustrative company labels")
+    expect(response.body).not_to include("hero-contractor-example")
     expect(response.body).to include("What we built for clients")
     expect(response.body).to include("Client project · Construction")
     expect(response.body).to include("Keeping three companies")

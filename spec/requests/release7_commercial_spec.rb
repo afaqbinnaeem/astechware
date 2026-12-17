@@ -7,7 +7,8 @@ RSpec.describe "Release 7 commercial pages and guides", type: :request do
     get "/"
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Software that takes the busywork off")
-    expect(response.body).to include("See client projects")
+    expect(response.body).to include("Book a 30-min call")
+    expect(response.body).to include("hero-industry-stage")
   end
 
   {

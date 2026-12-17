@@ -38,8 +38,9 @@ RSpec.describe "Release 6 company facts and reviews", type: :request do
   it "keeps homepage SEO and H1 snapshot intact" do
     get "/"
     expect(response.body).to match(/data-page-h1/)
-    expect(response.body).to include("See client projects")
-    expect(response.body).to include("Discuss a project")
+    expect(response.body).to include("Book a 30-min call")
+    expect(response.body).to match(/See the work we(&#39;|&apos;|')ve delivered/)
+    expect(response.body).to include("hero-industry-stage")
   end
 
   it "presents source-honest reviews with one Zach quotation" do
