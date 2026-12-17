@@ -567,7 +567,7 @@
     <%= form_for :form, url: submit_form_path, method: :post, class: 'contact-form home-contact-form', data: { turbo: false, remote: true } do |f| %>
       <div class="row g-4 align-items-start">
         <div class="col-12 col-lg-7">
-          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-home", submit_class: "btn btn-primary rounded-3 built-btn" %>
+          <%= render "shared/contact_form_fields", f: f, recaptcha_field_id: "g-recaptcha-response-home", submit_class: "btn btn-primary rounded-3 built-btn", id_prefix: "home", placement: "home" %>
         </div>
         <div class="col-12 col-lg-5">
           <%= render "shared/founder_book_box" %>

@@ -1,5 +1,6 @@
 class Form
-  attr_accessor :name, :email, :company_name, :cover_letter, :phone, :need_type, :project_type, :reason
+  attr_accessor :name, :email, :company_name, :cover_letter, :phone, :need_type, :project_type, :reason,
+                :utm_source, :utm_medium, :utm_campaign, :landing_path, :placement
 
   def initialize(form_params)
     @reason = form_params["reason"]
@@ -10,5 +11,14 @@ class Form
     @phone = form_params["phone"]
     @need_type = form_params["need_type"]
     @project_type = form_params["project_type"]
+    @utm_source = form_params["utm_source"]
+    @utm_medium = form_params["utm_medium"]
+    @utm_campaign = form_params["utm_campaign"]
+    @landing_path = form_params["landing_path"]
+    @placement = form_params["placement"]
+  end
+
+  def newsletter?
+    reason.to_s == "Newsletter"
   end
 end

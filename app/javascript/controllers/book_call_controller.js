@@ -6,16 +6,16 @@ export default class extends Controller {
     cardType: String
   }
 
-  track() {
+  track(event) {
+    if (event) event.bookCallTracked = true
     if (typeof window.gtag !== "function") return
 
-    const params = new URLSearchParams(window.location.search)
-    const payload = { page_slug: this.pageSlugValue }
+    const stored = window.astechCampaign || {}
+    const payload = { page_slug: this.pageSlugValue || window.location.pathname.replace(/^\//, "") || "home" }
     if (this.hasCardTypeValue && this.cardTypeValue) payload.card_type = this.cardTypeValue
-    const source = params.get("utm_source")
-    const campaign = params.get("utm_campaign")
-    if (source) payload.utm_source = source
-    if (campaign) payload.utm_campaign = campaign
+    ;["utm_source", "utm_medium", "utm_campaign", "landing_path"].forEach((key) => {
+      if (stored[key]) payload[key] = stored[key]
+    })
     window.gtag("event", "book_call_click", payload)
   }
 }

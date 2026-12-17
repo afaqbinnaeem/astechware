@@ -63,32 +63,104 @@ class HomeController < ApplicationController
   end
 
   def submit_form
-    # Verify reCAPTCHA if enabled
-    if recaptcha_enabled?
-      recaptcha_token = params['g-recaptcha-response']
-      verification_result = RecaptchaVerificationService.verify(
-        recaptcha_token,
-        request.remote_ip,
-        expected_action: 'contact'
-      )
-      
-      unless verification_result[:success]
-        redirect_path = request.referer&.include?('/contact') ? contact_path : root_path
-        redirect_to redirect_path, alert: "reCAPTCHA verification failed. Please try again."
-        return
-      end
+    attributes = form_params.to_h
+    remember_form_draft(attributes)
+    reservation = ContactSubmission.reserve(attributes["submission_id"])
+
+    case reservation
+    when :invalid
+      return redirect_form("Please use the form on the page and try again.")
+    when :duplicate
+      clear_form_draft
+      return redirect_form("We already received that message.", notice: true)
+    when :uncertain
+      return redirect_form("We could not confirm whether that message was sent. Please submit the form again.")
     end
 
-    @form = Form.new(form_params)
-    ContactFormMailer.submit_contact_form(@form).deliver
-    redirect_path = request.referer&.include?('/contact') ? contact_path : root_path
-    redirect_to redirect_path, notice: "Successfully Submitted Response."
+    if recaptcha_enabled? && !recaptcha_ok?
+      reservation.release
+      return redirect_form("reCAPTCHA verification failed. Please try again.")
+    end
+
+    @form = Form.new(attributes)
+    unless form_acceptable?(@form)
+      reservation.release
+      return redirect_form("Please check the highlighted fields and try again.")
+    end
+
+    begin
+      ContactFormMailer.submit_contact_form(@form).deliver_now
+    rescue StandardError
+      reservation.release
+      return redirect_form("We could not send that message. Please try again.")
+    end
+
+    reservation.complete
+    clear_form_draft
+    remember_lead(@form) unless @form.newsletter?
+    message = @form.newsletter? ? "Thanks. You are on the list." : "We received your message and will reply soon."
+    redirect_form(message, notice: true)
   end
 
   private
 
   def form_params
-    params.require(:form).permit(:reason, :name, :email, :company_name, :cover_letter, :phone, :need_type, :project_type)
+    permitted = params.require(:form).permit(
+      :reason, :name, :email, :company_name, :cover_letter, :phone, :need_type, :project_type,
+      :submission_id, :utm_source, :utm_medium, :utm_campaign, :landing_path, :placement
+    )
+    %w[utm_source utm_medium utm_campaign placement].each do |key|
+      permitted[key] = nil unless permitted[key].to_s.match?(/\A[a-z0-9][a-z0-9_-]{0,40}\z/i)
+    end
+    permitted["landing_path"] = nil unless permitted["landing_path"].to_s.match?(/\A\/[a-z0-9\/_-]*\z/i)
+    permitted
+  end
+
+  def form_acceptable?(form)
+    email = form.email.to_s
+    return false unless email.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/)
+    return true if form.newsletter?
+
+    form.name.present? && form.need_type.present? && form.cover_letter.present?
+  end
+
+  def remember_form_draft(attributes)
+    return if attributes["reason"].to_s == "Newsletter"
+
+    session[:form_draft] = attributes.slice("name", "email", "company_name", "cover_letter", "phone", "need_type")
+  end
+
+  def clear_form_draft
+    session.delete(:form_draft)
+  end
+
+  def remember_lead(form)
+    session[:emit_lead] = {
+      "lead_type" => "project",
+      "placement" => form.placement,
+      "landing_path" => form.landing_path,
+      "utm_source" => form.utm_source,
+      "utm_medium" => form.utm_medium,
+      "utm_campaign" => form.utm_campaign
+    }.compact
+  end
+
+  def redirect_form(message, notice: false)
+    redirect_path = request.referer&.include?("/contact") ? contact_path : root_path
+    if notice
+      redirect_to redirect_path, notice: message
+    else
+      redirect_to redirect_path, alert: message
+    end
+  end
+
+  def recaptcha_ok?
+    result = RecaptchaVerificationService.verify(
+      params["g-recaptcha-response"],
+      request.remote_ip,
+      expected_action: "contact"
+    )
+    result[:success]
   end
 
   def recaptcha_enabled?

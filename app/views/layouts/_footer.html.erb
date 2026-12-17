@@ -106,13 +106,19 @@
             Get insights on AI, platform engineering, and industry trends.
           </p>
           <%= form_for :form, url: submit_form_path, method: :post, html: { class: "footer-newsletter-form", data: { turbo: false } } do |f| %>
-            <%= f.hidden_field :reason, value: "Newsletter" %>
-            <%= f.hidden_field :name, value: "Newsletter Subscriber" %>
-            <%= f.hidden_field :company_name, value: "" %>
-            <%= f.hidden_field :cover_letter, value: "Newsletter signup" %>
+            <%= f.hidden_field :reason, value: "Newsletter", id: "newsletter_reason" %>
+            <%= f.hidden_field :name, value: "Newsletter Subscriber", id: "newsletter_name" %>
+            <%= f.hidden_field :company_name, value: "", id: "newsletter_company_name" %>
+            <%= f.hidden_field :cover_letter, value: "Newsletter signup", id: "newsletter_cover_letter" %>
+            <%= f.hidden_field :submission_id, value: SecureRandom.uuid, id: "newsletter_submission_id" %>
+            <%= f.hidden_field :placement, value: "newsletter", id: "newsletter_placement" %>
+            <%= f.hidden_field :utm_source, id: "newsletter_utm_source" %>
+            <%= f.hidden_field :utm_medium, id: "newsletter_utm_medium" %>
+            <%= f.hidden_field :utm_campaign, id: "newsletter_utm_campaign" %>
+            <%= f.hidden_field :landing_path, id: "newsletter_landing_path" %>
             <div class="input-group">
-              <%= f.email_field :email, class: "form-control footer-newsletter-input flex-grow-1", placeholder: "Your email", required: true, "aria-label": "Email for newsletter" %>
-              <%= f.submit "Subscribe", class: "btn btn-primary footer-newsletter-btn" %>
+              <%= f.email_field :email, class: "form-control footer-newsletter-input flex-grow-1", placeholder: "Your email", required: true, "aria-label": "Email for newsletter", id: "newsletter_email" %>
+              <%= f.submit "Subscribe", class: "btn btn-primary footer-newsletter-btn", id: "newsletter_submit" %>
             </div>
           <% end %>
         </div>

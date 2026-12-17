@@ -4,7 +4,8 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h1>Hi, <%= @form.name %>! Has sent a Query.</h1>
+    <h1><%= @form.newsletter? ? "Newsletter signup" : "Project enquiry" %></h1>
+    <p>From: <%= @form.name %></p>
     <h3>Email: <%= @form.email %></h3>
     <% if @form.phone.present? %>
       <h3>Phone: <%= @form.phone %></h3>
@@ -18,5 +19,14 @@
     <% end %>
     <h3>Message</h3>
     <p><%= @form.cover_letter %></p>
+    <% if @form.utm_source.present? || @form.utm_medium.present? || @form.utm_campaign.present? %>
+      <h3>Campaign</h3>
+      <p>
+        <%= [@form.utm_source, @form.utm_medium, @form.utm_campaign].compact.join(" / ") %>
+        <% if @form.landing_path.present? %>
+          from <%= @form.landing_path %>
+        <% end %>
+      </p>
+    <% end %>
   </body>
 </html>

@@ -139,6 +139,10 @@
   </head>
 
   <body class="<%= [("case-study-page" if request.path.start_with?("/case-studies/")), ("home-page" if request.path == "/")].compact.join(" ") %>">
+    <% lead_event = session.delete(:emit_lead) %>
+    <% if lead_event.is_a?(Hash) %>
+      <script type="application/json" id="lead-event"><%= raw json_escape(lead_event.to_json) %></script>
+    <% end %>
     <div id="wrapper" class="site-wrapper">
       <%= render 'layouts/header' %>
       <main id="main-content">

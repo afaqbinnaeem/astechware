@@ -1037,6 +1037,79 @@ function onBeforeCache() {
   destroyQuoteLine()
 }
 
+function storedCampaign() {
+  try {
+    return JSON.parse(sessionStorage.getItem("astech_campaign") || "null")
+  } catch (error) {
+    return null
+  }
+}
+
+function rememberCampaign() {
+  const params = new URLSearchParams(window.location.search)
+  const incoming = {}
+  ;["utm_source", "utm_medium", "utm_campaign"].forEach((key) => {
+    const value = params.get(key)
+    if (value && /^[a-z0-9][a-z0-9_-]{0,40}$/i.test(value)) incoming[key] = value
+  })
+  if (!Object.keys(incoming).length || storedCampaign()) {
+    window.astechCampaign = storedCampaign() || {}
+    return
+  }
+  if (/^\/[a-z0-9/_-]*$/i.test(window.location.pathname)) incoming.landing_path = window.location.pathname
+  sessionStorage.setItem("astech_campaign", JSON.stringify(incoming))
+  window.astechCampaign = incoming
+}
+
+function fillCampaignFields(form) {
+  const stored = storedCampaign() || {}
+  ;["utm_source", "utm_medium", "utm_campaign", "landing_path"].forEach((key) => {
+    const field = form.querySelector(`[name="form[${key}]"]`)
+    if (field && !field.value && stored[key]) field.value = stored[key]
+  })
+}
+
+function emitLead() {
+  const node = document.getElementById("lead-event")
+  if (!node || node.dataset.emitted === "1") return
+  node.dataset.emitted = "1"
+  if (typeof window.gtag !== "function") return
+  let payload
+  try {
+    payload = JSON.parse(node.textContent)
+  } catch (error) {
+    return
+  }
+  if (!payload || payload.lead_type !== "project") return
+  window.gtag("event", "generate_lead", payload)
+}
+
+function trackCalendarClick(event) {
+  if (event.bookCallTracked) return
+  const link = event.target.closest && event.target.closest('a[href*="calendly.com/ahmadkamran/new-meeting"]')
+  if (!link || link.dataset.controller === "book-call") return
+  event.bookCallTracked = true
+  if (typeof window.gtag !== "function") return
+  const stored = storedCampaign() || {}
+  const payload = { page_slug: window.location.pathname.replace(/^\//, "") || "home" }
+  ;["utm_source", "utm_medium", "utm_campaign", "landing_path"].forEach((key) => {
+    if (stored[key]) payload[key] = stored[key]
+  })
+  window.gtag("event", "book_call_click", payload)
+}
+
 document.addEventListener("DOMContentLoaded", onPageReady)
 document.addEventListener("turbo:load", onPageReady)
 document.addEventListener("turbo:before-cache", onBeforeCache)
+document.addEventListener("DOMContentLoaded", rememberCampaign)
+document.addEventListener("turbo:load", rememberCampaign)
+document.addEventListener("DOMContentLoaded", emitLead)
+document.addEventListener("turbo:load", emitLead)
+document.addEventListener("click", trackCalendarClick)
+document.addEventListener("submit", (event) => {
+  const form = event.target
+  if (!form.matches || !form.matches("form.contact-form, form.footer-newsletter-form")) return
+  fillCampaignFields(form)
+  const button = form.querySelector("[type=submit]")
+  if (button) button.disabled = true
+})
