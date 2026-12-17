@@ -101,31 +101,48 @@
           <p class="large-para mb-3">
             Synthetic subcontract SC-441 · electrical · approved amount $95,000. Approved change orders add $8,600. Prior bills posted: $40,000. Remaining balance before this review: $63,600.
           </p>
-          <div class="table-responsive mb-4">
-            <table class="table table-bordered bg-white mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">Bill line</th>
-                  <th scope="col">Amount</th>
-                  <th scope="col">Check</th>
-                  <th scope="col">Outcome</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Progress billing · period 3</td>
-                  <td>$12,000</td>
-                  <td>Within remaining balance</td>
-                  <td>Clears to QuickBooks (company books for this job)</td>
-                </tr>
-                <tr>
-                  <td>Extra fixtures not on approved change</td>
-                  <td>$2,400</td>
-                  <td>No matching approved change</td>
-                  <td>Held — AP lead M. Ortiz clears or rejects</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="decision-stack decision-stack-mobile mb-4" aria-label="Sample bill review outcomes">
+            <div class="decision-stack-item">
+              <dt>Progress billing · period 3</dt>
+              <dd><strong>Amount:</strong> $12,000</dd>
+              <dd><strong>Reason:</strong> Within remaining balance</dd>
+              <dd><strong>Outcome:</strong> Clears to QuickBooks (company books for this job)</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>Extra fixtures not on approved change</dt>
+              <dd><strong>Amount:</strong> $2,400</dd>
+              <dd><strong>Reason:</strong> No matching approved change</dd>
+              <dd><strong>Outcome:</strong> Held — AP lead M. Ortiz clears or rejects</dd>
+            </div>
+          </div>
+          <div class="table-scroll-region decision-stack-desktop mb-4" tabindex="0" role="region" aria-label="Sample bill review table">
+            <p class="table-scroll-hint">Swipe sideways to see amount, reason and outcome.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered bg-white mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Bill line</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Check</th>
+                    <th scope="col">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Progress billing · period 3</td>
+                    <td>$12,000</td>
+                    <td>Within remaining balance</td>
+                    <td>Clears to QuickBooks (company books for this job)</td>
+                  </tr>
+                  <tr>
+                    <td>Extra fixtures not on approved change</td>
+                    <td>$2,400</td>
+                    <td>No matching approved change</td>
+                    <td>Held — AP lead M. Ortiz clears or rejects</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <p class="large-para mb-3">
             What reaches QuickBooks: only cleared lines for the correct company file. The extra $2,400 stays on hold until the reviewer can match it to an approved change. Verified scope for this pattern is the <%= link_to "Las Vegas three-company project", case_study_path("construction-management-platform"), class: "ajax" %>.

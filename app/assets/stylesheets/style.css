@@ -112,6 +112,31 @@ a:hover {
   color: rgba(255, 255, 255, 0.51);
 }
 
+/* Inline links on light backgrounds: navy + underline for contrast */
+.inner-sections a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.carousel-control-prev):not(.carousel-control-next),
+.hero-section a:not(.btn):not(.nav-link),
+.entry-content a:not(.btn),
+.large-para a,
+.hero-lead a,
+.hero-verified-result a,
+.service-card-link,
+.blog-breadcrumb a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.inner-sections a:not(.btn):not(.nav-link):hover,
+.hero-section a:not(.btn):not(.nav-link):hover,
+.entry-content a:not(.btn):hover,
+.large-para a:hover,
+.hero-lead a:hover,
+.hero-verified-result a:hover,
+.service-card-link:hover,
+.blog-breadcrumb a:hover {
+  color: var(--site-color);
+}
+
 /* ----- Heading ladder (same on every page) ----- */
 h1,
 h2,
@@ -9522,7 +9547,14 @@ section#problems .row.g-4 {
 }
 
 /* ===== Blog Post Template ===== */
-.blog-post-page .blog-post-hero { height: 280px; object-fit: cover; width: 100%; background: #f0f0f0; }
+.blog-post-page .blog-post-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  background: #f0f0f0;
+}
 .blog-post-page .blog-post-badge { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 .blog-post-page .blog-author-block { border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 1rem 0; }
 .blog-post-page .blog-toc { font-size: 0.9rem; background: #f8f9fa; border-radius: 8px; padding: 1rem 1.25rem; }
@@ -15356,6 +15388,123 @@ body:not(.home-page) :is(
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+}
+
+/* Horizontal tables: swipe cue + focusable region without duplicate text */
+.table-scroll-region {
+  position: relative;
+  max-width: 100%;
+}
+
+.table-scroll-region[tabindex="0"]:focus {
+  outline: 2px solid var(--site-color);
+  outline-offset: 2px;
+}
+
+.table-scroll-region .table-responsive,
+.table-scroll-region.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll-hint {
+  display: none;
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-color);
+}
+
+@media (max-width: 767.98px) {
+  .table-scroll-hint {
+    display: block;
+  }
+
+  .decision-stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .decision-stack-item {
+    border: 1px solid rgba(36, 42, 59, 0.12);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    background: #fff;
+  }
+
+  .decision-stack-item dt {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+  }
+
+  .decision-stack-item dd {
+    margin: 0 0 0.35rem;
+  }
+
+  .decision-stack-item dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .decision-stack-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .decision-stack-mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .tools-platforms-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tools-platform-card {
+    min-width: 0;
+    height: auto;
+  }
+
+  .tools-platform-card :is(h2, h3, h4, .tools-platform-card-title, .h3, .h4, .h5) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Shorter gap from headline to first useful record */
+.case-study-page .hero-section,
+.integrations-show-page .hero-section,
+body.case-studies-show .hero-section,
+.service-page-hero.industry-landing-hero {
+  padding-top: 2rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.case-study-page .hero-section .min-vh-50,
+.integrations-show-page .hero-section .min-vh-50,
+.service-page-hero .min-vh-50 {
+  min-height: 0;
+}
+
+#contact_us {
+  scroll-margin-top: 6rem;
+}
+
+@media print {
+  .table-responsive,
+  .sample-record-scroll,
+  .table-scroll-region .table-responsive {
+    overflow: visible !important;
+  }
+
+  .table-scroll-hint,
+  .decision-stack-mobile {
+    display: none !important;
+  }
+
+  .decision-stack-desktop {
+    display: block !important;
+  }
 }
 
 .sample-record-table {

@@ -15,11 +15,19 @@
         </h1>
         <p class="lead mb-4 hero-lead" style="max-width: 40rem">
           <% if @review_offer %>
-            One conversation about this process, and one recommendation your team can try. No written deliverable and no promised turnaround on this free review. We work with teams in the US, UK, Canada and Australia.
+            Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. No written deliverable and no promised turnaround on this free review. We work with teams in the US, UK, Canada and Australia.
           <% else %>
             Book a 30-minute call or send a project message. On the first call you leave with a clear next step: what we would build, what you would keep, and what to decide before any code starts. We reply within one business day. We work with teams in the US, UK, Canada and Australia.
           <% end %>
         </p>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 mb-4">
+          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-4">
+            Book a 30-minute call
+          </a>
+          <a href="#contact_us" class="btn btn-outline-primary btn-lg rounded-pill px-4">
+            Send a project message
+          </a>
+        </div>
         <% unless @review_offer %>
           <p class="mb-0">
             <%= link_to "What happens before we start building", derisk_projects_path, class: "service-card-link ajax" %>
@@ -35,7 +43,7 @@
     <%= render "shared/untangle_line_background", tone: "gradient" %>
     <div class="container untangle-line-content">
       <div class="text-center mb-4">
-        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block"><%= @review_offer ? @review_offer.name : "Tell us about your project" %></h2>
+        <h2 class="heading-border heading-center mb-3 pb-3 d-inline-block" id="contact-form-heading"><%= @review_offer ? @review_offer.name : "Tell us about your project" %></h2>
       </div>
       <% if params[:review].present? && @review_offer.blank? %>
         <p class="text-center">That review is not available. You can send this as a project enquiry instead.</p>

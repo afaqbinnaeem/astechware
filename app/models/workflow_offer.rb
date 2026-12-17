@@ -30,7 +30,7 @@ class WorkflowOffer
         ["subcontractor-invoice-checks-before-quickbooks", "Check a bill against the remaining subcontract balance"],
         ["scanned-construction-plans-estimate-review", "See how to check a scanned takeoff"]
       ],
-      aside: "Looking at estimating instead? Use Discuss a project. One conversation covers this bill check and one change your team can try."
+      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. Looking at estimating instead? Use Discuss a project."
     ),
     "healthcare" => Offer.new(
       key: "healthcare",
@@ -50,7 +50,7 @@ class WorkflowOffer
         ["ai-receptionist-for-clinics", "Try five questions for a booking demo"],
         ["athenahealth-booking-sync-conflicts", "Check what happens when two patients want one slot"]
       ],
-      aside: "One conversation covers this booking step and one change your team can try. For a larger clinic system, use Discuss a project."
+      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. For a larger clinic system, use Discuss a project."
     ),
     "logistics" => Offer.new(
       key: "logistics",
@@ -70,7 +70,7 @@ class WorkflowOffer
         ["vacation-rental-trash-service-calendar", "Work through a changed rental checkout"],
         ["offline-driver-app-route-change-test", "Check how a driver app handles lost signal"]
       ],
-      aside: "One conversation covers this route change and one change your team can try. For a larger dispatch system, use Discuss a project."
+      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. For a larger dispatch system, use Discuss a project."
     ),
     "legal" => Offer.new(
       key: "legal",
@@ -90,7 +90,7 @@ class WorkflowOffer
         ["process-serving-software-migration-checklist", "Check open files before switching systems"],
         ["client-intake-automation-professional-services", "Follow an email and PDF through client intake"]
       ],
-      aside: "One conversation covers this handoff and one change your team can try. The law-firm callback example on this page is a separate sample. For other work, use Discuss a project."
+      aside: "Bring one recurring task to a free conversation. During the call, we’ll suggest one change your team can try. The law-firm callback example on this page is a separate sample. For other work, use Discuss a project."
     )
   }.freeze
 

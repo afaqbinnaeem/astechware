@@ -138,7 +138,7 @@
 
   </head>
 
-  <body class="<%= [("case-study-page" if request.path.start_with?("/case-studies/")), ("home-page" if request.path == "/")].compact.join(" ") %>">
+  <body class="<%= [("case-study-page" if request.path.start_with?("/case-studies/")), ("integrations-show-page" if request.path.start_with?("/integrations/") && request.path != "/integrations"), ("home-page" if request.path == "/")].compact.join(" ") %>">
     <% lead_event = session.delete(:emit_lead) %>
     <% if lead_event.is_a?(Hash) %>
       <script type="application/json" id="lead-event"><%= raw json_escape(lead_event.to_json) %></script>
