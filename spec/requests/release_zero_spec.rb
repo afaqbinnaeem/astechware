@@ -37,6 +37,8 @@ RSpec.describe "Release 0 website fixes", type: :request do
     expect(response.body).to include("private-clinic-booking-scribe")
     expect(response.body).not_to include("court-ready")
     expect(response.body).to include("https://calendly.com/ahmadkamran/new-meeting")
+    expect(response.body).to include("enterprise-cta-btn")
+    expect(response.body).to match(/enterprise-cta-btn[^>]*>Discuss a project</)
 
     get "/solutions/legal"
     expect(response.body).to include("law-firm-inquiry-callbacks")

@@ -98,9 +98,7 @@
           </div>
         </li>
         <li class="enterprise-nav-item enterprise-nav-cta">
-          <a href="https://calendly.com/ahmadkamran/new-meeting" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill px-4 enterprise-cta-btn">
-            Book a 30-min call
-          </a>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-primary rounded-pill px-4 enterprise-cta-btn ajax" %>
         </li>
         <% if ENV["SKIP_DB"] != "true" && current_user.present? %>
           <li class="enterprise-nav-item"><%= link_to "Dashboard", dashboard_index_path, class: "enterprise-nav-link ajax" %></li>
