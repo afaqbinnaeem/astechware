@@ -1069,6 +1069,9 @@ function fillCampaignFields(form) {
   })
 }
 
+// Analytics boundaries (non-sensitive only):
+// offer_select = offer click; form_start = first field focus; generate_lead = accepted project submit.
+// book_call_click = calendar open only — never count as a lead. Never send names, emails, free text, PHI.
 function trackOffer(industry) {
   if (!industry || !/^[a-z]{1,20}$/.test(industry)) return
   try {

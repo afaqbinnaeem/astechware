@@ -517,9 +517,12 @@ h1.display-5 {
   padding: 8px 0;
 }
 
-.enterprise-nav-logo img {
+.enterprise-nav-logo img,
+.site-logo {
   max-height: 40px;
   width: auto;
+  height: auto;
+  aspect-ratio: 369 / 204;
 }
 
 .enterprise-nav-menu {
