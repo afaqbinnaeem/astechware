@@ -1,32 +1,24 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
-  </head>
-  <body>
-    <h1><%= @form.newsletter? ? "Newsletter signup" : (@form.review_label.presence || "Project enquiry") %></h1>
-    <p>From: <%= @form.name %></p>
-    <h3>Email: <%= @form.email %></h3>
-    <% if @form.phone.present? %>
-      <h3>Phone: <%= @form.phone %></h3>
+<h1><%= @form.newsletter? ? "Newsletter signup" : (@form.review_label.presence || "Project enquiry") %></h1>
+<p>From: <%= @form.name %></p>
+<h3>Email: <%= @form.email %></h3>
+<% if @form.phone.present? %>
+  <h3>Phone: <%= @form.phone %></h3>
+<% end %>
+<h3>Company name: <%= @form.company_name %></h3>
+<% if @form.need_type.present? %>
+  <h3>What do you need?: <%= @form.need_type %></h3>
+<% end %>
+<% if @form.project_type.present? %>
+  <h3>Project type: <%= @form.project_type %></h3>
+<% end %>
+<h3>Message</h3>
+<p><%= @form.cover_letter %></p>
+<% if @form.utm_source.present? || @form.utm_medium.present? || @form.utm_campaign.present? %>
+  <h3>Campaign</h3>
+  <p>
+    <%= [@form.utm_source, @form.utm_medium, @form.utm_campaign].compact.join(" / ") %>
+    <% if @form.landing_path.present? %>
+      from <%= @form.landing_path %>
     <% end %>
-    <h3>Company name: <%= @form.company_name %></h3>
-    <% if @form.need_type.present? %>
-      <h3>What do you need?: <%= @form.need_type %></h3>
-    <% end %>
-    <% if @form.project_type.present? %>
-      <h3>Project type: <%= @form.project_type %></h3>
-    <% end %>
-    <h3>Message</h3>
-    <p><%= @form.cover_letter %></p>
-    <% if @form.utm_source.present? || @form.utm_medium.present? || @form.utm_campaign.present? %>
-      <h3>Campaign</h3>
-      <p>
-        <%= [@form.utm_source, @form.utm_medium, @form.utm_campaign].compact.join(" / ") %>
-        <% if @form.landing_path.present? %>
-          from <%= @form.landing_path %>
-        <% end %>
-      </p>
-    <% end %>
-  </body>
-</html>
+  </p>
+<% end %>
