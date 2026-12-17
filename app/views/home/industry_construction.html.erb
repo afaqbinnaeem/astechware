@@ -7,8 +7,8 @@
 
 <% content_for :head do %>
   <% set_meta_tags(
-    title: "Custom Construction Software Development | A'sTechware",
-    description: "A'sTechware builds construction software for estimates, subcontractor bills and one QuickBooks account per company. See the three-company project.",
+    title: "Custom Construction Software Development",
+    description: "Build estimates from plan PDFs, check subcontractor bills and keep each company’s QuickBooks account separate. See how one contractor runs three companies.",
     keywords: "construction software development, AI construction estimating, contractor management software, QuickBooks construction integration, subcontract management, construction estimating software"
   ) %>
   <script type="application/ld+json">
@@ -86,7 +86,7 @@
       <div class="row">
         <div class="col-12 col-lg-10 mx-auto">
           <p class="large-para mb-3">Sample estimate line: 08-14 hollow metal doors — qty 12 — draft unit price blank until the estimator enters $1,850. Approved scope carries that line into the door subcontract. A later bill for 14 doors is held for review because the quantity exceeds the approved scope.</p>
-          <p class="large-para mb-3">Three companies already share one platform with separate QuickBooks books on the featured project above.</p>
+          <p class="large-para mb-3">See how one contractor keeps three companies on one platform, each with its own QuickBooks account. <%= link_to "Read the contractor project", case_study_path("construction-management-platform"), class: "ajax" %>.</p>
           <p class="mb-0"><%= link_to "Read the estimating guide from plan PDFs", blog_show_path("construction-estimating-automation"), class: "service-card-link ajax" %></p>
         </div>
       </div>
@@ -128,7 +128,7 @@
             </table>
           </div>
           <p class="large-para mb-3">
-            What reaches QuickBooks: only cleared lines for the correct company file. The held $2,400 stays out until M. Ortiz clears it. Verified scope for this pattern is the <%= link_to "Las Vegas three-company project", case_study_path("construction-management-platform"), class: "ajax" %>. Extra duplicate-line rules stay proposed until the project team confirms them.
+            What reaches QuickBooks: only cleared lines for the correct company file. The extra $2,400 stays on hold until the reviewer can match it to an approved change. Verified scope for this pattern is the <%= link_to "Las Vegas three-company project", case_study_path("construction-management-platform"), class: "ajax" %>.
           </p>
           <p class="large-para mb-3">Blank bill-review worksheet:</p>
           <div class="table-responsive mb-0">

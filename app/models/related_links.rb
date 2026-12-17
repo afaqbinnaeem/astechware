@@ -375,7 +375,7 @@ class RelatedLinks
       { label: "Financial / fintech", path: :industry_financial_path },
       { label: "Vestra payments case study", path: -> { case_study_path("vestra-payments") } },
       { label: "GolfPay360 case study", path: -> { case_study_path("golfpay360-tee-time-booking") } },
-      { label: "Payment gateway migration", path: "/integrations/payment-gateway-migration" }
+      { label: "Plan a provider switch", path: "/integrations/payment-gateway-migration" }
     ],
     "integrations/twilio" => [
       { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } },
@@ -411,7 +411,7 @@ class RelatedLinks
       { label: "Custom software", path: :custom_software_path }
     ],
     "integrations/payment-gateway-migration" => [
-      { label: "Stripe integration", path: "/integrations/stripe" },
+      { label: "Explore Stripe Connect payouts", path: "/integrations/stripe" },
       { label: "Financial / fintech", path: :industry_financial_path },
       { label: "Vestra payments case study", path: -> { case_study_path("vestra-payments") } }
     ]

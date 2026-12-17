@@ -6,8 +6,8 @@ class IntegrationCatalog
     "quickbooks-online" => {
       name: "QuickBooks Online",
       title: "QuickBooks Online Integration",
-      seo_title: "QuickBooks Online Integration Services | A'sTechware",
-      meta_description: "A'sTechware connects job costs, bills and approvals to QuickBooks Online, with a person reviewing uncertain matches.",
+      seo_title: "QuickBooks Online Integration Services",
+      meta_description: "Connect approved bills and job costs to the right QuickBooks Online company. See how the team reviews an uncertain match before posting.",
       proof_label: "See what three companies share and what stays separate",
       proof_blog: "multi-company-construction-software-quickbooks",
       proof_fallback: "/case-studies/construction-management-platform",
@@ -79,7 +79,7 @@ class IntegrationCatalog
       proof_label: "Follow a marketplace payout through Vestra",
       proof_path: "/case-studies/vestra-payments",
       intro: [
-        "Choose the path you need: platform payouts with Connect splits, a single merchant checkout, or a provider switch (that cutover lives on the payment migration page).",
+        "Choose the path you need: platform payouts with Connect splits, a single merchant checkout, or a provider switch.",
         "Sample allocation for platform payouts: $2,400 collected → $2,080 owner, $200 reserve, $120 platform fee. The three parts sum to the gross before payout.",
         "A repeated payment notice with the same idempotency key updates the ledger once. We have shipped Connect splits on a PropTech marketplace and Stripe Terminal on a golf booking platform."
       ],
@@ -90,11 +90,11 @@ class IntegrationCatalog
           rows: [
             ["Platform payouts (Connect)", "One charge must fund several parties", "Split rules and who can release a held payout"],
             ["Single merchant checkout", "You are the merchant of record", "PaymentIntent success and refund ownership"],
-            ["Provider switch", "Fees or features force a cutover", "Open authorizations—see the migration page"]
+            ["Provider switch", "Fees or features force a cutover", "Open authorizations—plan the switch separately"]
           ]
         },
         paragraphs: [
-          "Processor migration decisions stay on their own page so an ongoing Stripe connection is not mixed with a cutover plan."
+          "Plan a provider switch on the payment migration page when fees or features force a cutover."
         ]
       },
       use_cases: [
@@ -148,7 +148,7 @@ class IntegrationCatalog
       intro: [
         "Cutover checklist for switch day: in-flight authorizations (processor dashboard + finance lead), open refunds (support + bookkeeper), and disputes (ops + counsel). Each item names the system of record and the person who can pause.",
         "Sample go-or-pause: if settlement totals from the old processor and the new ledger disagree by more than the agreed threshold, pause new charges and finish in-flight refunds on the old rail.",
-        "GolfPay360 shows multi-processor rails (Stripe Terminal with other POS SDKs). Cite a migration result for a named client only after that client’s processor change is verified."
+        "GolfPay360 supported multiple payment processors. For a provider switch, first list open authorizations, refunds and unsettled transactions."
       ],
       operations: {
         heading: "Overlap responsibilities",
@@ -161,7 +161,7 @@ class IntegrationCatalog
           ]
         },
         paragraphs: [
-          "Ongoing Stripe Connect work stays on the Stripe page. This page is the cutover plan."
+          "Explore Stripe Connect payouts when the work is an ongoing Stripe connection rather than a cutover."
         ]
       },
       use_cases: [
@@ -445,8 +445,8 @@ class IntegrationCatalog
     "fhir-ehr" => {
       name: "FHIR & EHR",
       title: "FHIR & EHR Integration",
-      seo_title: "FHIR & EHR Integration | A'sTechware",
-      meta_description: "A'sTechware connects clinic booking and provider-approved notes to athenahealth. Draft notes stay out of the chart until a provider signs them.",
+      seo_title: "FHIR & EHR Integration Services",
+      meta_description: "Connect booking and provider-approved notes to athenahealth over FHIR. See what shipped and which permissions to check for another EHR.",
       proof_label: "Follow a visit from booking to sign-off",
       proof_path: "/case-studies/private-clinic-booking-scribe",
       intro: [

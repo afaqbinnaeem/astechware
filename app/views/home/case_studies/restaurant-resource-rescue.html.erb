@@ -26,8 +26,7 @@
     <div class="container">
       <div class="col-12 col-lg-10 mx-auto">
         <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Old wait vs indexed lookup</h2>
-        <p class="large-para mb-3">Old path: a catalog request could wait on the same work that refreshed supplier stock. New path: lookup runs on its own index while stock refresh continues in the background. If stock changes between search and checkout, the buyer still sees the last indexed figure until the next import; checkout uses the freshest available quantity check when that step runs.</p>
-        <p class="large-para mb-3">Endpoint performance numbers publish only after a retest under comparable conditions with sample size, percentile, date, and cache state. Endpoint timings stay separate from whole-page speed.</p>
+        <p class="large-para mb-3">Search uses an index while stock refresh continues in the background. Checkout checks stock when that step runs. If stock changes between search and checkout, the buyer still sees the last indexed figure until the next import.</p>
         <p class="mb-3"><%= link_to "Discuss a slow feature in a live SaaS platform", industry_b2b_saas_path, class: "service-card-link ajax" %></p>
         <p class="large-para mb-4">
           A related workflow example on sample data, separate from this client’s build: <%= link_to "“An emailed order in the customer’s own part numbers”", "#customer-priced-order" %>
