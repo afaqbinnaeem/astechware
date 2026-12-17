@@ -645,12 +645,15 @@ module ApplicationHelper
       rest = articles.reject { |article| launch_slugs.include?(article[:slug]) || article[:slug] == "ai-receptionist-for-clinics" }
       rest << by_slug.fetch("ai-receptionist-for-clinics")
       launch + rest
-    }.each_with_index.map { |article, index|
-      publish_on = blog_publish_date(article, index)
+    }.map { |article|
+      planned = blog_publish_date(article)
+      visible = blog_visible_date(article) || planned
+      editorial = blog_editorial_updated_on(article)
       article.merge(
-        publish_on: publish_on.iso8601,
-        date_iso: publish_on.iso8601,
-        date: publish_on.strftime("%-d %b %Y"),
+        publish_on: planned&.iso8601,
+        date_iso: visible&.iso8601,
+        date: visible&.strftime("%-d %b %Y"),
+        updated_iso: editorial&.iso8601,
         author_name: "Ahmad Kamran",
         image: "blogs/covers/#{article[:category_slug]}.svg",
         image_alt: "#{article[:category]} guide"
@@ -663,19 +666,74 @@ module ApplicationHelper
   end
 
 
-  # Three guides share launch day. Everything else is three a week, starting the following week.
-  BLOG_LAUNCH_ON = Date.new(2026, 11, 29)
-  BLOG_LAUNCH_SLUGS = %w[
-    ai-scribe-for-clinics-soap-notes
-    process-server-software-guide
-    construction-estimating-automation
+  # Planned dates are pinned per slug so catalogue order cannot move them.
+  # Guides already public on 17 December 2026 stay public. Later slugs stay
+  # held until removed from BLOG_HELD_SLUGS, even after their planned date.
+  # A slug with no pinned date stays unpublished. Set BLOG_FIRST_PUBLIC_ON
+  # when a held guide is released after its planned date.
+  BLOG_PUBLISH_ON = {
+    "ai-scribe-for-clinics-soap-notes" => Date.new(2026, 11, 29),
+    "process-server-software-guide" => Date.new(2026, 11, 29),
+    "construction-estimating-automation" => Date.new(2026, 11, 29),
+    "automate-affidavit-of-service" => Date.new(2026, 12, 6),
+    "multi-company-construction-software-quickbooks" => Date.new(2026, 12, 8),
+    "route-planning-software-service-businesses" => Date.new(2026, 12, 10),
+    "proof-of-service-app-photo-gps" => Date.new(2026, 12, 13),
+    "google-business-profile-hvac-job-photos" => Date.new(2026, 12, 15),
+    "home-service-business-automation" => Date.new(2026, 12, 17),
+    "reso-web-api-mls-integration" => Date.new(2026, 12, 20),
+    "real-estate-deal-analysis-automation" => Date.new(2026, 12, 22),
+    "stripe-connect-split-payouts-marketplace" => Date.new(2026, 12, 24),
+    "payment-gateway-migration-guide" => Date.new(2026, 12, 27),
+    "prevent-double-booking-saas" => Date.new(2026, 12, 29),
+    "legacy-saas-modernization-without-downtime" => Date.new(2026, 12, 31),
+    "fhir-ehr-integration-guide" => Date.new(2027, 1, 3),
+    "hipaa-ready-software-vendor-questions" => Date.new(2027, 1, 5),
+    "client-intake-automation-professional-services" => Date.new(2027, 1, 7),
+    "quickbooks-automation-accounting-firms" => Date.new(2027, 1, 10),
+    "custom-lms-vs-off-the-shelf" => Date.new(2027, 1, 12),
+    "ai-grading-feedback-what-to-automate" => Date.new(2027, 1, 14),
+    "fitness-studio-booking-app" => Date.new(2027, 1, 17),
+    "class-booking-memberships-waitlists" => Date.new(2027, 1, 19),
+    "ai-receptionist-for-clinics" => Date.new(2027, 1, 21)
+  }.freeze
+
+  BLOG_HELD_SLUGS = %w[
+    reso-web-api-mls-integration
+    real-estate-deal-analysis-automation
+    stripe-connect-split-payouts-marketplace
+    payment-gateway-migration-guide
+    prevent-double-booking-saas
+    legacy-saas-modernization-without-downtime
+    fhir-ehr-integration-guide
+    hipaa-ready-software-vendor-questions
+    client-intake-automation-professional-services
+    quickbooks-automation-accounting-firms
+    custom-lms-vs-off-the-shelf
+    ai-grading-feedback-what-to-automate
+    fitness-studio-booking-app
+    class-booking-memberships-waitlists
+    ai-receptionist-for-clinics
   ].freeze
 
-  def blog_publish_date(article, index)
-    return BLOG_LAUNCH_ON if BLOG_LAUNCH_SLUGS.include?(article[:slug])
+  BLOG_FIRST_PUBLIC_ON = {}.freeze
+  BLOG_EDITORIAL_UPDATED_ON = {}.freeze
 
-    week, slot = (index - BLOG_LAUNCH_SLUGS.length).divmod(3)
-    BLOG_LAUNCH_ON + 7 + (week * 7) + [0, 2, 4][slot]
+  def blog_publish_date(article, _index = nil)
+    BLOG_PUBLISH_ON[article[:slug].to_s]
+  end
+
+  def blog_visible_date(article)
+    BLOG_FIRST_PUBLIC_ON[article[:slug].to_s]
+  end
+
+  def blog_editorial_updated_on(article)
+    BLOG_EDITORIAL_UPDATED_ON[article[:slug].to_s]
+  end
+
+  def blog_held?(article)
+    slug = article[:slug].to_s
+    BLOG_HELD_SLUGS.include?(slug) || !BLOG_PUBLISH_ON.key?(slug)
   end
 
   # Old URLs whose target is a guide that is not live yet go to that guide's niche page.
@@ -690,6 +748,8 @@ module ApplicationHelper
   end
 
   def blog_article_published?(article)
+    return false if blog_held?(article)
+
     raw = article[:publish_on].presence || article[:date_iso]
     return false if raw.blank?
 

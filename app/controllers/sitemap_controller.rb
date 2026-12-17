@@ -155,10 +155,12 @@ class SitemapController < ApplicationController
 
   def blog_urls(base)
     blog_articles_list.filter_map do |article|
-      slug = article[:slug].to_s
       path = article[:path].call
-      body = "app/views/blogs/bodies/_#{slug.tr('-', '_')}.html.erb"
-      url_entry(base, path, "app/views/blogs/show.html.erb", body)
+      loc = path.blank? ? base : "#{base}#{path}"
+      lastmod = article[:updated_iso].presence || article[:date_iso].presence
+      next if lastmod.blank?
+
+      { loc: loc, lastmod: lastmod }
     end
   end
 
