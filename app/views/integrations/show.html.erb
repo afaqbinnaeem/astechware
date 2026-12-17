@@ -66,8 +66,13 @@
             <% proof_href = guide.present? && blog_article_published?(guide) ? blog_show_path(entry[:proof_blog]) : entry[:proof_fallback] %>
           <% end %>
           <% if proof_href.present? %>
-            <p class="mb-0"><%= link_to entry[:proof_label], proof_href, class: "service-card-link ajax" %></p>
+            <p class="<%= Array(entry[:related_links]).any? ? 'mb-3' : 'mb-0' %>"><%= link_to entry[:proof_label], proof_href, class: "service-card-link ajax" %></p>
           <% end %>
+        <% end %>
+        <% Array(entry[:related_links]).each_with_index do |link, idx| %>
+          <p class="<%= idx == Array(entry[:related_links]).size - 1 ? 'mb-0' : 'mb-2' %>">
+            <%= link_to link[:label], link[:path], class: "service-card-link ajax" %>
+          </p>
         <% end %>
       </div>
     </div>

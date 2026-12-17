@@ -241,7 +241,13 @@ class HomeController < ApplicationController
   def industry_construction
   end
 
+  def construction_subcontractor_invoice_automation
+  end
+
   def industry_logistics
+  end
+
+  def logistics_can_valet_software
   end
 
   def industry_home_services

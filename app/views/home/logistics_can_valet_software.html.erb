@@ -1,0 +1,135 @@
+<% content_for :head do %>
+  <% set_meta_tags(
+    title: "Custom Can Valet Software for Vacation Rental Routes",
+    description: "Connect rental bookings to can-to-curb visits, route changes and driver photos. See what the dispatcher needs when checkout moves.",
+    canonical: logistics_can_valet_software_url,
+    keywords: "can valet software, vacation rental trash service, route planning driver app, curb visit photo proof"
+  ) %>
+<% end %>
+
+<div class="hero-section py-5 service-page-hero industry-landing-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-3 small">
+      <%= link_to "Solutions", services_path, class: "ajax" %>
+      <span class="mx-1">/</span>
+      <%= link_to "Logistics", industry_logistics_path, class: "ajax" %>
+      <span class="mx-1">/</span>
+      <span>Can valet software</span>
+    </nav>
+    <div class="row align-items-center min-vh-50">
+      <div class="col-12 col-lg-8 text-start">
+        <h1 class="display-4 fw-bold mb-3" data-page-h1>
+          When checkout moves, which stops should your driver make?
+        </h1>
+        <p class="fw-semibold mb-4 hero-lead" style="max-width: 40rem">
+          Your team has already planned Saturday. Then a guest leaves on Friday. The dispatcher needs to move the right visit, cancel the obsolete stop and confirm what reached the driver.
+        </p>
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+          <%= link_to "Walk through a route change", industry_logistics_path(anchor: "dispatch-review"), class: "btn btn-primary btn-lg rounded-pill px-5 ajax" %>
+          <%= link_to "Discuss a project", contact_path, class: "btn btn-outline-primary btn-lg rounded-pill px-4 ajax" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inner-sections">
+  <section class="py-5 bg-white" id="sample-route-change">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">Try a sample route change</h2>
+        <p class="large-para mb-3">Illustrative sample records. Keep this worksheet separate from the Shoreline client story below.</p>
+
+        <div class="workflow-card p-4 mb-4" id="can-valet-decision-worksheet">
+          <div class="decision-stack decision-stack-mobile mb-4" aria-label="Sample route change decisions">
+            <div class="decision-stack-item">
+              <dt>Checkout changes from Saturday to Friday</dt>
+              <dd><strong>Driver view:</strong> The previous route is still on the device</dd>
+              <dd><strong>Question:</strong> Has the driver received the revised stop?</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>Dispatch approves the change</dt>
+              <dd><strong>Driver view:</strong> Friday appears and the old visit is removed</dd>
+              <dd><strong>Question:</strong> Is there only one active task for the visit?</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>The can is inaccessible</dt>
+              <dd><strong>Driver view:</strong> The driver records a reason and photo</dd>
+              <dd><strong>Question:</strong> Should the office rebook or contact the customer?</dd>
+            </div>
+            <div class="decision-stack-item">
+              <dt>The visit record comes back after a delay</dt>
+              <dd><strong>Driver view:</strong> The device shows that the record synced</dd>
+              <dd><strong>Question:</strong> Can the office match it to the correct visit?</dd>
+            </div>
+          </div>
+          <div class="table-scroll-region decision-stack-desktop mb-3" tabindex="0" role="region" aria-label="Sample route change table">
+            <p class="table-scroll-hint">Swipe sideways to see the full decision table.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered bg-white mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Office view</th>
+                    <th scope="col">Driver view</th>
+                    <th scope="col">Question to settle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Checkout changes from Saturday to Friday</td>
+                    <td>The previous route is still on the device</td>
+                    <td>Has the driver received the revised stop?</td>
+                  </tr>
+                  <tr>
+                    <td>Dispatch approves the change</td>
+                    <td>Friday appears and the old visit is removed</td>
+                    <td>Is there only one active task for the visit?</td>
+                  </tr>
+                  <tr>
+                    <td>The can is inaccessible</td>
+                    <td>The driver records a reason and photo</td>
+                    <td>Should the office rebook or contact the customer?</td>
+                  </tr>
+                  <tr>
+                    <td>The visit record comes back after a delay</td>
+                    <td>The device shows that the record synced</td>
+                    <td>Can the office match it to the correct visit?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-secondary rounded-pill" data-print-worksheet>Print this worksheet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light-grey" id="what-photo-proves">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What does the photo prove?</h2>
+        <p class="large-para mb-0">
+          It helps the office check a curb visit. Waste collection is handled separately. Whether the customer is charged depends on the service agreement.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="shoreline-need">
+    <div class="container">
+      <div class="col-12 col-lg-10 mx-auto">
+        <h2 class="heading-border heading-center mb-4 pb-3 d-inline-block">What did Shoreline need?</h2>
+        <p class="large-para mb-3">
+          Shoreline Waste Solution needed rental bookings, route planning and a driver app to work together. The office can check a visit photo when a customer calls. Delivered scope is can-to-curb only—not municipal collection or roll-off hauling.
+        </p>
+        <p class="mb-0">
+          <%= link_to "See Shoreline’s booking and route system", case_study_path("shoreline-waste-logistics"), class: "service-card-link ajax" %>
+          · <a href="https://clutch.co/profile/astechware" target="_blank" rel="noopener noreferrer" class="service-card-link">View A’sTechware on Clutch</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= render "shared/workflow_offer", offer: WorkflowOffer.find("logistics") %>
+</div>

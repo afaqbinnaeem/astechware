@@ -14,7 +14,11 @@ class IntegrationCatalog
       intro: [
         "The total can be right while the company is wrong. Before posting a bill, the connection needs to match the company, vendor, job and cost code. An uncertain match should go back to a reviewer.",
         "Sample decision: Company B is active, but Company A signed the subcontract. Show the mismatch before anything is sent. After the correction, confirm the company and posting reference. Sample names only.",
-        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts. Review a contractor invoice workflow on the construction page, or send a general integration enquiry."
+        "On a Las Vegas general contractor platform we shipped, three legally separate companies share one login with per-company QuickBooks accounts. Review a contractor invoice workflow on the construction page, explore subcontractor invoice automation, or send a general integration enquiry."
+      ],
+      related_links: [
+        { label: "Review a contractor invoice workflow", path: "/solutions/construction#invoice-review" },
+        { label: "See the subcontractor invoice checks", path: "/solutions/construction/subcontractor-invoice-automation" }
       ],
       operations: {
         heading: "Jobs, bills, and payments",
