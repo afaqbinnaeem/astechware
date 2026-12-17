@@ -1,4 +1,6 @@
 class BlogsController < ApplicationController
+  after_action :set_publishing_cache
+
   def index; end
 
   def show
@@ -8,5 +10,16 @@ class BlogsController < ApplicationController
       return
     end
     # Meta and body are rendered in show.html.erb
+  end
+
+  private
+
+  def set_publishing_cache
+    response.headers["Cache-Control"] = if response.status == 404
+      "no-store"
+    else
+      seconds = (Time.now.utc.next_day.beginning_of_day - Time.now.utc).ceil
+      "public, max-age=#{[seconds, 60].max}"
+    end
   end
 end

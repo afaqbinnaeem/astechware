@@ -1,0 +1,27 @@
+<p>Your estimator finds 23 doors in a draft takeoff. The door schedule lists 22. Asking the software to run the whole plan set again may produce a different number, but it still leaves the estimator with the same question. <strong>Which opening caused the difference?</strong></p>
+<p>For a scanned drawing set, one of the most useful deliverables is a list of quantities that an estimator can trace back to the drawing. Ask for that before asking how quickly the software reads a file.</p>
+<h2 id="reconstruct-one-extra-door">Reconstruct one extra door</h2>
+<p>Consider a fictional 100-page PDF. Page 42 contains a floor plan, page 45 a door schedule and page 78 an enlarged entrance detail. The same entrance, E-04, appears in all three.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Reconstruct one extra door">
+<table class="table table-striped align-middle">
+<thead><tr><th scope="col">Source</th><th scope="col">What the reviewer sees</th><th scope="col">How it affects the count</th></tr></thead>
+<tbody>
+<tr><th scope="row">Page 42, level 1 plan</th><td>E-04 at the east entrance</td><td>Locates the opening</td></tr>
+<tr><th scope="row">Page 45, schedule</th><td>E-04, type D4</td><td>Confirms its type</td></tr>
+<tr><th scope="row">Page 78, entrance detail</th><td>E-04 with hardware notes</td><td>Adds detail to the same opening</td></tr>
+</tbody>
+</table>
+</div>
+<p>If the extraction process has counted the enlarged detail as another opening, one physical door has become two estimate lines. The reviewer should be able to see both references before combining them.</p>
+<p>Now put another E-04 in a different building. Removing every repeated label would undercount that job. The building, level, location and current revision all matter.</p>
+<h2 id="review-a-large-scanned-set-in-four-passes">Review a large scanned set in four passes</h2>
+<ol>
+  <li><strong>Sort the sheets.</strong> Separate plans, schedules, details, notes and superseded sheets. Keep the original PDF page and printed sheet identifier together.</li>
+  <li><strong>Read one trade at a time.</strong> Take a single schedule and compare it with the corresponding area of the plan. Mark unreadable symbols for an estimator.</li>
+  <li><strong>Check the boundaries between batches.</strong> If one batch ends on page 45 and another starts there, the same row may appear twice. Preserve both source references while the estimator resolves them.</li>
+  <li><strong>Review revisions separately.</strong> A corrected sheet can move to a different PDF page. Check its printed number and revision before accepting a changed quantity.</li>
+</ol>
+<h2 id="what-should-the-estimator-see-before-pricing">What should the estimator see before pricing?</h2>
+<p>Ask for a review list with a proposed quantity, source sheets, possible duplicate, open question and final estimator decision. Try one line with an unreadable dimension. The software should make it easy to leave that line unresolved.</p>
+<p>For a different example, <a href="/case-studies/drawing-revision-estimate-impact">see how an addendum changes the openings in an estimate</a>. That walkthrough uses sample data. In <a href="/case-studies/construction-management-platform">a delivered contractor platform</a>, the estimator retained control over pricing.</p>
+<p>If you are evaluating a tool, start with the <a href="/blogs/construction-estimating-automation">guide to estimates from plan PDFs</a>. For a custom workflow, <a href="/solutions/construction">tell us how your estimating team checks a plan set</a>.</p>

@@ -126,14 +126,14 @@ module ApplicationHelper
       {
         slug: "ai-receptionist-for-clinics",
         path: -> { blog_show_path("ai-receptionist-for-clinics") },
-        title: "AI receptionist for clinics: what it does, what it costs to run, and what to check",
-        seo_title: "AI Receptionist for Clinics: A Buyer's Guide",
-        meta_description: "A'sTechware: What an AI receptionist for clinics does: answering calls, booking patients and handing off to staff, plus the costs to run it.",
+        title: "Can an AI receptionist book a real clinic appointment?",
+        seo_title: "AI Receptionists for Clinics That Use an EHR",
+        meta_description: "Try a fictional after-hours call and five practical questions to check whether a clinic receptionist can confirm, change and cancel an appointment.",
         keywords: "AI receptionist for clinics, AI phone answering for medical practice, after-hours clinic calls, voice AI appointment booking, virtual receptionist clinic",
         category: "Private clinics",
         category_slug: "private-clinics",
-        excerpt_short: "What an AI receptionist for clinics does: answering calls, booking patients and handing off to staff, plus the costs to run it and the checks before you buy.",
-        excerpt_long: "A clinic's phone rings most when the front desk is busiest. Calls after 5pm go to voicemail, and many of those patients book somewhere else. An AI receptionist for clinics answers every call, books into your real schedule and hands anything clinical to a person. Here is what it does, what it costs to run and what to check before you buy or build one.",
+        excerpt_short: "Try a fictional after-hours call and five practical questions to check whether a clinic receptionist can confirm, change and cancel an appointment.",
+        excerpt_long: "Try a fictional after-hours call and five practical questions to check whether a clinic receptionist can confirm, change and cancel an appointment.",
         read_time: "6 min",
         date: "8 Feb 2026", date_iso: "2026-02-08",
         image_alt: "Clinic front desk phone with an AI receptionist booking an appointment",
@@ -513,14 +513,14 @@ module ApplicationHelper
       {
         slug: "client-intake-automation-professional-services",
         path: -> { blog_show_path("client-intake-automation-professional-services") },
-        title: "Client intake automation for professional services firms",
-        seo_title: "Client Intake Automation for Service Firms",
-        meta_description: "A'sTechware: Client intake automation for professional services: reading emails and documents, filling your system, and checking conflicts.",
+        title: "Who owns the next reply when a client emails a PDF?",
+        seo_title: "Client Intake Automation for Emails and PDFs",
+        meta_description: "Follow one client request through forwarded emails, a corrected PDF and a personal reply. Try a checklist for finding requests without an owner.",
         keywords: "client intake automation, law firm intake automation, accounting firm client onboarding, document intake automation, professional services workflow automation",
-        category: "Professional services",
-        category_slug: "professional-services",
-        excerpt_short: "Client intake automation for professional services firms: reading emails and documents, filling your system, checking conflicts and keeping a person in charge.",
-        excerpt_long: "New work arrives at most firms as an email with attachments, a web form, or a phone call. Someone reads it, types the details into the practice system, checks for conflicts, asks for what's missing and sends an engagement letter. Client intake automation does the reading and typing so your team can focus on the decisions.",
+        category: "Legal & process serving",
+        category_slug: "legal",
+        excerpt_short: "Follow one client request through forwarded emails, a corrected PDF and a personal reply. Try a checklist for finding requests without an owner.",
+        excerpt_long: "Follow one client request through forwarded emails, a corrected PDF and a personal reply. Try a checklist for finding requests without an owner.",
         read_time: "6 min",
         date: "14 Jun 2026", date_iso: "2026-06-14",
         image_alt: "New client email and documents being read into a firm's intake form for review",
@@ -634,6 +634,92 @@ module ApplicationHelper
         integration_path: "/integrations/stripe",
         author_name: "Ahmad Kamran", author_title: "Founder, A'sTechware"
       },
+      {
+        slug: "subcontractor-invoice-checks-before-quickbooks",
+        path: -> { blog_show_path("subcontractor-invoice-checks-before-quickbooks") },
+        title: "How to check a subcontractor invoice before it reaches QuickBooks",
+        seo_title: "Subcontractor Invoice Checks Before QuickBooks",
+        meta_description: "Use a worked example to compare a subcontractor bill with approved changes and earlier invoices. See who should review a $1,500 difference.",
+        keywords: "subcontractor invoice check, construction bill review, QuickBooks subcontractor bill, subcontract balance",
+        category: "Construction",
+        category_slug: "construction",
+        excerpt_short: "Use a worked example to compare a subcontractor bill with approved changes and earlier invoices. See who should review a $1,500 difference.",
+        excerpt_long: "Use a worked example to compare a subcontractor bill with approved changes and earlier invoices. See who should review a $1,500 difference.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/construction-management-platform",
+        integration_path: "/integrations/quickbooks-online"
+      },
+      {
+        slug: "vacation-rental-trash-service-calendar",
+        path: -> { blog_show_path("vacation-rental-trash-service-calendar") },
+        title: "When checkout moves, which trash service visits move with it?",
+        seo_title: "Vacation Rental Trash Service Scheduling",
+        meta_description: "Test a seven-day can-valet calendar with a changed checkout, a cancellation and a driver already on the road. See which tasks should stay put.",
+        keywords: "vacation rental trash schedule, can valet calendar, checkout route change, dispatch schedule",
+        category: "Logistics & field service",
+        category_slug: "logistics",
+        excerpt_short: "Test a seven-day can-valet calendar with a changed checkout, a cancellation and a driver already on the road. See which tasks should stay put.",
+        excerpt_long: "Test a seven-day can-valet calendar with a changed checkout, a cancellation and a driver already on the road. See which tasks should stay put.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/shoreline-waste-logistics"
+      },
+      {
+        slug: "process-serving-software-migration-checklist",
+        path: -> { blog_show_path("process-serving-software-migration-checklist") },
+        title: "Moving a process serving firm off spreadsheets without losing open work",
+        seo_title: "Process Serving Software Migration Checklist",
+        meta_description: "Compare instructions, attachments, assignments and invoices before switching process serving systems. Use a four-file migration exercise.",
+        keywords: "process serving software migration, open file comparison, affidavit system switch",
+        category: "Legal & process serving",
+        category_slug: "legal",
+        excerpt_short: "Compare instructions, attachments, assignments and invoices before switching process serving systems. Use a four-file migration exercise.",
+        excerpt_long: "Compare instructions, attachments, assignments and invoices before switching process serving systems. Use a four-file migration exercise.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/serva-legal-process-serving"
+      },
+      {
+        slug: "scanned-construction-plans-estimate-review",
+        path: -> { blog_show_path("scanned-construction-plans-estimate-review") },
+        title: "Why did the same door appear twice in a scanned estimate?",
+        seo_title: "How to Review a Scanned Construction Takeoff",
+        meta_description: "Trace a duplicate opening across a floor plan, a door schedule and a detail sheet. Use four checks before your estimator prices a scanned plan set.",
+        keywords: "scanned construction plans, duplicate takeoff, estimate review, plan PDF quantities",
+        category: "Construction",
+        category_slug: "construction",
+        excerpt_short: "Trace a duplicate opening across a floor plan, a door schedule and a detail sheet. Use four checks before your estimator prices a scanned plan set.",
+        excerpt_long: "Trace a duplicate opening across a floor plan, a door schedule and a detail sheet. Use four checks before your estimator prices a scanned plan set.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/construction-management-platform"
+      },
+      {
+        slug: "athenahealth-booking-sync-conflicts",
+        path: -> { blog_show_path("athenahealth-booking-sync-conflicts") },
+        title: "Two people want the same slot. What reaches athenahealth?",
+        seo_title: "Testing athenahealth Booking Conflicts",
+        meta_description: "Run four booking tests with a fictional schedule. Check which request succeeded, how a delayed response is resolved and what the front desk sees.",
+        keywords: "athenahealth booking sync, clinic double booking, FHIR appointment conflict",
+        category: "Private clinics",
+        category_slug: "private-clinics",
+        excerpt_short: "Run four booking tests with a fictional schedule. Check which request succeeded, how a delayed response is resolved and what the front desk sees.",
+        excerpt_long: "Run four booking tests with a fictional schedule. Check which request succeeded, how a delayed response is resolved and what the front desk sees.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/private-clinic-booking-scribe",
+        integration_path: "/integrations/fhir-ehr"
+      },
+      {
+        slug: "offline-driver-app-route-change-test",
+        path: -> { blog_show_path("offline-driver-app-route-change-test") },
+        title: "How to test an offline driver app when dispatch changes a route",
+        seo_title: "Offline Driver App Tests for Route Operators",
+        meta_description: "Use three test stops to check offline photos, reassigned work and blocked visits. See what dispatch needs when the driver reconnects.",
+        keywords: "offline driver app, route change test, dispatch lost signal, field service app",
+        category: "Logistics & field service",
+        category_slug: "logistics",
+        excerpt_short: "Use three test stops to check offline photos, reassigned work and blocked visits. See what dispatch needs when the driver reconnects.",
+        excerpt_long: "Use three test stops to check offline photos, reassigned work and blocked visits. See what dispatch needs when the driver reconnects.",
+        read_time: "6 min",
+        case_study_path: "/case-studies/shoreline-waste-logistics"
+      },
     ].then { |articles|
       launch_slugs = %w[
         ai-scribe-for-clinics-soap-notes
@@ -702,7 +788,13 @@ module ApplicationHelper
     "ai-grading-feedback-what-to-automate" => Date.new(2027, 1, 14),
     "fitness-studio-booking-app" => Date.new(2027, 1, 17),
     "class-booking-memberships-waitlists" => Date.new(2027, 1, 19),
-    "ai-receptionist-for-clinics" => Date.new(2027, 1, 21)
+    "ai-receptionist-for-clinics" => Date.new(2026, 12, 30),
+    "subcontractor-invoice-checks-before-quickbooks" => Date.new(2026, 12, 21),
+    "vacation-rental-trash-service-calendar" => Date.new(2026, 12, 23),
+    "process-serving-software-migration-checklist" => Date.new(2026, 12, 28),
+    "scanned-construction-plans-estimate-review" => Date.new(2027, 1, 4),
+    "athenahealth-booking-sync-conflicts" => Date.new(2027, 1, 11),
+    "offline-driver-app-route-change-test" => Date.new(2027, 1, 14)
   }.freeze
 
   BLOG_HELD_SLUGS = %w[
@@ -714,13 +806,11 @@ module ApplicationHelper
     legacy-saas-modernization-without-downtime
     fhir-ehr-integration-guide
     hipaa-ready-software-vendor-questions
-    client-intake-automation-professional-services
     quickbooks-automation-accounting-firms
     custom-lms-vs-off-the-shelf
     ai-grading-feedback-what-to-automate
     fitness-studio-booking-app
     class-booking-memberships-waitlists
-    ai-receptionist-for-clinics
   ].freeze
 
   BLOG_FIRST_PUBLIC_ON = {}.freeze
@@ -754,8 +844,16 @@ module ApplicationHelper
     blog_category(article[:category_slug])&.dig(:path) || "/blogs"
   end
 
+  def blog_article_complete?(article)
+    slug = article[:slug].to_s
+    return false if article[:title].blank? || article[:meta_description].blank?
+
+    Rails.root.join("app/views/blogs/bodies/_#{slug.tr('-', '_')}.html.erb").file?
+  end
+
   def blog_article_published?(article)
     return false if blog_held?(article)
+    return false unless blog_article_complete?(article)
 
     raw = article[:publish_on].presence || article[:date_iso]
     return false if raw.blank?
@@ -1240,6 +1338,10 @@ module ApplicationHelper
     Array(links).filter_map do |entry|
       href = resolve_related_link_path(entry[:path])
       next if href.blank?
+      if href.start_with?("/blogs/") && href != "/blogs"
+        slug = href.split("/").last
+        next unless blog_articles_list.any? { |article| article[:slug] == slug }
+      end
 
       entry.merge(href: href)
     end

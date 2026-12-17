@@ -133,6 +133,7 @@ class RelatedLinks
       { label: "Platform modernization", path: :platform_modernization_path }
     ],
     "solutions/professional-services" => [
+      { label: "See how to assign an incoming request", path: "/blogs/client-intake-automation-professional-services" },
       { label: "Construction software", path: :industry_construction_path },
       { label: "Logistics automation", path: :industry_logistics_path },
       { label: "Shoreline logistics case study", path: -> { case_study_path("shoreline-waste-logistics") } },
@@ -399,6 +400,7 @@ class RelatedLinks
       { label: "Real estate solutions", path: :industry_real_estate_path }
     ],
     "integrations/fhir-ehr" => [
+      { label: "Test a booking conflict before rollout", path: "/blogs/athenahealth-booking-sync-conflicts" },
       { label: "Healthcare AI engineering", path: :industry_healthcare_path },
       { label: "Private clinics", path: :industry_private_clinics_path },
       { label: "Medical voice AI case study", path: -> { case_study_path("private-clinic-booking-scribe") } }

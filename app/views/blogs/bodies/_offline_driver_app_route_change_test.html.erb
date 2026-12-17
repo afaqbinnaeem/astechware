@@ -1,0 +1,25 @@
+<p>A driver loses signal at stop 14. Dispatch moves stop 15 to a different truck. Ten minutes later the first driver finishes stop 14, takes a photo and heads toward the old stop 15.</p>
+<p>A software demo that only shows a route loading in airplane mode misses the difficult part. <strong>What does the office see when the driver reconnects, and who resolves work that changed while the phone was offline?</strong></p>
+<h2 id="set-up-a-three-stop-field-test">Set up a three-stop field test</h2>
+<p>Use test addresses and a parked vehicle. Give the driver a route with three tasks and ask a dispatcher to work from a separate screen. Record what each person can see at the beginning. The following is a fictional acceptance exercise for a route operator.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Set up a three-stop field test">
+<table class="table table-striped align-middle">
+<thead><tr><th scope="col">Stop</th><th scope="col">Driver action without signal</th><th scope="col">Office action during the gap</th></tr></thead>
+<tbody>
+<tr><th scope="row">14</th><td>Finish the visit and save a test photo</td><td>Check whether the office still shows the last known status</td></tr>
+<tr><th scope="row">15</th><td>Open the original instructions</td><td>Reassign the stop to another test driver</td></tr>
+<tr><th scope="row">16</th><td>Mark access blocked and add a reason</td><td>Add a customer update with new access instructions</td></tr>
+</tbody>
+</table>
+</div>
+<p>Before restoring service, close and reopen the app. Ask the driver to identify work saved on the phone and work already confirmed by the office. If the two look identical, the driver has no reliable way to decide whether a photo needs attention.</p>
+<h2 id="look-for-three-outcomes-after-reconnection">Look for three outcomes after reconnection</h2>
+<ol>
+  <li><strong>The completed visit survives.</strong> Dispatch can find the photo under stop 14 and distinguish when the driver recorded it from when the office received it. Repeat the upload test and check that the same visit is counted once.</li>
+  <li><strong>The old assignment is visible as a conflict.</strong> If the first driver did no work at stop 15, the new assignment should be clear. If both drivers report a visit, preserve both accounts for review before anyone decides how to handle the customer.</li>
+  <li><strong>The blocked stop has an owner.</strong> The updated instruction at stop 16 does not erase the earlier blocked attempt. Dispatch can decide whether a return trip is needed and who will take it.</li>
+</ol>
+<h2 id="a-useful-question-before-buying-a-driver-app">A useful question before buying a driver app</h2>
+<p>Ask the vendor to show the dispatcher’s screen for a failed photo upload after the stop status has already arrived. Can the office see that the visit record is incomplete? Can the driver retry the photo without repeating the entire task?</p>
+<p>For a real example of visit evidence, <a href="/case-studies/shoreline-waste-logistics">Shoreline Waste Solution</a> uses a driver app with GPS-checked photos for curb visits. Its monthly invoices follow service agreements. The test above is a proposed buying exercise, separate from that deployment.</p>
+<p>See <a href="/blogs/proof-of-service-app-photo-gps">what a photo and GPS record can establish</a>, or <a href="/solutions/logistics#dispatch-review">walk through a route change with A’sTechware</a>.</p>

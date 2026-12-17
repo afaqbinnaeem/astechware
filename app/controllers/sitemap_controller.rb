@@ -3,6 +3,7 @@
 class SitemapController < ApplicationController
   layout false
   skip_before_action :verify_authenticity_token
+  after_action :set_publishing_cache
 
   # Old case-study URLs that 301 elsewhere. Never list them.
   REDIRECTED_CASE_STUDY_SLUGS = %w[
@@ -188,5 +189,14 @@ class SitemapController < ApplicationController
 
   def route_defined?(helper_name)
     Rails.application.routes.url_helpers.respond_to?(helper_name)
+  end
+
+  def set_publishing_cache
+    response.headers["Cache-Control"] = if response.status == 404
+      "no-store"
+    else
+      seconds = (Time.now.utc.next_day.beginning_of_day - Time.now.utc).ceil
+      "public, max-age=#{[seconds, 60].max}"
+    end
   end
 end

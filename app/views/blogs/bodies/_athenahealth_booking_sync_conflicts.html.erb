@@ -1,0 +1,24 @@
+<p>The phone rings just as someone on the website selects the last available appointment. Both see 10 am. A few seconds later, the front desk needs to know who has the slot and what the other person was told.</p>
+<p>If you are connecting online booking to athenahealth, ask the implementation team to demonstrate two separate decisions. <strong>Which request did the booking application accept? What appointment actually appeared in the clinic schedule?</strong></p>
+<p>An answer to the first question leaves the second open until the connection has been checked.</p>
+<h2 id="ask-for-a-timed-demonstration">Ask for a timed demonstration</h2>
+<p>Use an authorized test environment with fictional appointments. Choose one provider, one location and an appointment type with a single available slot. The examples below describe a proposed acceptance test. Actual behavior depends on the clinic configuration and connection.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Ask for a timed demonstration">
+<table class="table table-striped align-middle">
+<thead><tr><th scope="col">Test</th><th scope="col">Action</th><th scope="col">What the practice manager checks</th></tr></thead>
+<tbody>
+<tr><th scope="row">Competing requests</th><td>Submit the same slot through phone and web</td><td>Only the accepted booking is described as confirmed</td></tr>
+<tr><th scope="row">Schedule changed</th><td>A staff member fills the slot before the online request finishes</td><td>The caller gets an alternative or a clear follow-up</td></tr>
+<tr><th scope="row">Response delayed</th><td>Simulate losing the response after submitting the request</td><td>Staff can see an unresolved item and check its status</td></tr>
+<tr><th scope="row">Cancellation</th><td>Cancel the confirmed test appointment</td><td>Staff can identify the original record and verify the change</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ask the vendor to show both screens after each test. Write down the appointment reference, the last confirmed state and the member of staff who owns any follow-up.</p>
+<h2 id="the-hardest-case-is-a-missing-answer">The hardest case is a missing answer</h2>
+<p>Suppose the booking application sends a request and the connection times out. Two outcomes can look identical to the receptionist. The clinic schedule may have accepted the booking and lost the response, or the request may never have reached it.</p>
+<p>Before anyone submits a second booking, the office needs a way to reconcile the first request. Ask the team how they find a matching record, what they show when the match is uncertain and how they keep two staff members from acting on the same exception.</p>
+<p>An example staff message is “Confirmation pending. Check request DEMO-17 before booking another slot.” A named owner and a time for the next check make that message actionable.</p>
+<h2 id="what-one-project-test-actually-proved">What one project test actually proved</h2>
+<p>For <a href="/case-studies/private-clinic-booking-scribe">a private clinic group</a>, A’sTechware tested ten simultaneous requests for a single slot in the booking application. Exactly one was allowed to succeed at the local reservation step. That result covers a specific test in the application. Each clinic connection still needs its own end-to-end checks.</p>
+<p>For your next demo, bring the four rows above and ask the vendor to mark each as demonstrated, unresolved or outside scope. See <a href="/integrations/fhir-ehr">how we approach EHR integrations</a> or <a href="/solutions/private-clinics#clinic-review">review the booking process your front desk uses</a>.</p>

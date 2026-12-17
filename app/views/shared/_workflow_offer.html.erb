@@ -14,8 +14,8 @@
           <p class="mt-4 mb-4">
             <%= link_to offer.proof_label, offer.proof_path, class: "fw-semibold ajax" %>
           </p>
-          <% if offer.guide_slug.present? %>
-            <% guide = published_guide_link(offer.guide_slug, offer.guide_label, class: "fw-semibold") %>
+          <% Array(offer.guides).each do |slug, label| %>
+            <% guide = published_guide_link(slug, label, class: "fw-semibold") %>
             <% if guide.present? %>
               <p class="mb-4"><%= guide %></p>
             <% end %>
